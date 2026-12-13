@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import os
@@ -17,7 +18,6 @@ WATCHLIST = {
         "House",
     ],
     "politicians": [
-        # Full or partial case-insensitive names (Senators or Representatives)
         "Tommy Tuberville",
         "Nancy Pelosi",
         "Markwayne Mullin",
@@ -172,7 +172,7 @@ def get_embed_color(tx_type: str) -> int:
     return 0x5865F2      # Discord Blurple
 
 
-def send_discord_alert(trade: dict, chamber: str, party_code: str, reasons: list[str]) -> None:
+def send_discord_alert(trade: dict, chamber: str, party_code: str, reasons: list[str], is_test: bool = False) -> None:
     politician = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
     district = (trade.get("district") or "").strip()
     meta_parts = [chamber]
@@ -192,9 +192,11 @@ def send_discord_alert(trade: dict, chamber: str, party_code: str, reasons: list
     link = trade.get("link") or ""
     trigger_text = ", ".join(reasons)[:256]
 
-    print(f"\n[ALERT] [{chamber}] {politician} | {ticker} | {tx_type} | {amount}")
+    prefix = "[TEST] " if is_test else ""
+    print(f"\n{prefix}[ALERT] [{chamber}] {politician} | {ticker} | {tx_type} | {amount}")
 
     if not DISCORD_WEBHOOK_URL:
+        print("[!] DISCORD_WEBHOOK_URL is not set; skipping HTTP post.")
         return
 
     fields = [
@@ -210,12 +212,15 @@ def send_discord_alert(trade: dict, chamber: str, party_code: str, reasons: list
     if link:
         fields.append({"name": "Official Filing", "value": f"[View {chamber} PTR]({link})", "inline": False})
 
+    title_prefix = "🧪 [TEST] " if is_test else "🚨 "
+    footer_suffix = " • Test Alert" if is_test else ""
+
     embed = {
-        "title": f"🚨 Congress Watchlist Alert — {ticker}"[:256],
+        "title": f"{title_prefix}Congress Watchlist Alert — {ticker}"[:256],
         "description": f"**Matched:** {trigger_text}",
         "color": get_embed_color(tx_type),
         "fields": fields,
-        "footer": {"text": f"U.S. {chamber} Financial Disclosure"},
+        "footer": {"text": f"U.S. {chamber} Financial Disclosure{footer_suffix}"},
     }
 
     payload = {
@@ -226,9 +231,33 @@ def send_discord_alert(trade: dict, chamber: str, party_code: str, reasons: list
     try:
         resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=10)
         resp.raise_for_status()
-        time.sleep(0.5)  # Stay well below Discord's 5 requests / 2s webhook rate limit
+        print("[✓] Discord embed delivered successfully.")
+        time.sleep(0.5)
     except requests.RequestException as e:
         print(f"[!] Discord webhook delivery failed: {e}")
+
+
+def run_test_alert() -> None:
+    """Send a synthetic trade alert to verify Discord webhook formatting."""
+    sample_trade = {
+        "firstName": "Tommy",
+        "lastName": "Tuberville",
+        "symbol": "NVDA",
+        "assetDescription": "NVIDIA Corporation - Common Stock",
+        "type": "Purchase",
+        "amount": "$50,001 - $100,000",
+        "owner": "Self",
+        "transactionDate": "2026-12-10",
+        "disclosureDate": "2026-12-13",
+        "link": "https://efdsearch.senate.gov/search/",
+    }
+    send_discord_alert(
+        trade=sample_trade,
+        chamber="Senate",
+        party_code="R",
+        reasons=["Senate: Tommy Tuberville", "Ticker: $NVDA"],
+        is_test=True,
+    )
 
 
 def check_for_new_trades(party_map: dict) -> None:
@@ -280,6 +309,18 @@ def check_for_new_trades(party_map: dict) -> None:
 
 
 if __name__ == "__main__":
-    print("Loading congressional directory & checking Senate + House disclosures...")
-    congress_parties = fetch_party_map()
-    check_for_new_trades(congress_parties)
+    parser = argparse.ArgumentParser(description="Monitor U.S. Senate and House stock disclosures.")
+    parser.add_argument(
+        "--test",
+        action="store_true",
+        help="Send a sample Discord alert immediately without modifying seen_congress_trades.json.",
+    )
+    args = parser.parse_args()
+
+    if args.test:
+        print("Running in --test mode...")
+        run_test_alert()
+    else:
+        print("Loading congressional directory & checking Senate + House disclosures...")
+        congress_parties = fetch_party_map()
+        check_for_new_trades(congress_parties)
