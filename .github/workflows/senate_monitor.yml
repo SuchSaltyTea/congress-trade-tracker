@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
+    inputs:
+      test_mode:
+        description: 'Send a sample Discord test alert'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,9 +35,16 @@ jobs:
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python senate_tracker.py
+          TEST_MODE: ${{ inputs.test_mode }}
+        run: |
+          if [ "$TEST_MODE" = "true" ]; then
+            python senate_tracker.py --test
+          else
+            python senate_tracker.py
+          fi
 
       - name: Save updated state file to repository
+        if: ${{ inputs.test_mode != true }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
