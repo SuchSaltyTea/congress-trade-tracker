@@ -11,32 +11,20 @@ DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "")
 STATE_FILE = "seen_congress_trades.json"
 
 # --- WATCHLIST FILTERS ---
-# Leave any list empty ([]) to ignore that filter dimension.
+# Configured to alert on ALL new Senate & House disclosures over $100,000.
 WATCHLIST = {
     "chambers": [
         "Senate",
         "House",
     ],
-    "politicians": [
-        "Tommy Tuberville",
-        "Nancy Pelosi",
-        "Markwayne Mullin",
-    ],
-    "tickers": [
-        "NVDA",
-        "MSFT",
-        "PLTR",
-    ],
-    "parties": [
-        # Accepted values: "D" / "Democrat", "R" / "Republican", "I" / "Independent"
-    ],
-    "transaction_types": [
-        # E.g., ["Purchase"] to ignore sales, or leave empty for all types
-    ],
-    "min_amount": 15001,  # Minimum lower-bound trade size in USD (0 = all sizes)
+    "politicians": [],        # Empty = all Senators & Representatives
+    "tickers": [],            # Empty = all stocks & assets
+    "parties": [],            # Empty = all parties (D, R, I)
+    "transaction_types": [],  # Empty = all actions (Purchase, Sale, Exchange)
+    "min_amount": 100001,     # Minimum lower-bound trade size in USD ($100,001+ bracket)
 }
 
-# "ANY" = alert if trade matches AT LEAST ONE active watchlist (politicians OR tickers OR parties)
+# "ANY" = alert if trade matches AT LEAST ONE active watchlist (or all if empty)
 # "ALL" = alert only if trade matches EVERY active watchlist simultaneously
 MATCH_MODE = "ANY"
 
@@ -155,7 +143,7 @@ def matches_watchlist(trade: dict, chamber: str, party_map: dict) -> tuple[bool,
             matched_reasons.append(f"Party: {party_code}")
 
     if not active_checks:
-        return True, [f"All {chamber} Trades"]
+        return True, [f"All {chamber} Trades ($100,001+)"]
 
     if MATCH_MODE.upper() == "ALL":
         return all(active_checks), matched_reasons
@@ -216,8 +204,8 @@ def send_discord_alert(trade: dict, chamber: str, party_code: str, reasons: list
     footer_suffix = " • Test Alert" if is_test else ""
 
     embed = {
-        "title": f"{title_prefix}Congress Watchlist Alert — {ticker}"[:256],
-        "description": f"**Matched:** {trigger_text}",
+        "title": f"{title_prefix}Congress Trade Alert — {ticker}"[:256],
+        "description": f"**Filter:** {trigger_text}",
         "color": get_embed_color(tx_type),
         "fields": fields,
         "footer": {"text": f"U.S. {chamber} Financial Disclosure{footer_suffix}"},
@@ -245,7 +233,7 @@ def run_test_alert() -> None:
         "symbol": "NVDA",
         "assetDescription": "NVIDIA Corporation - Common Stock",
         "type": "Purchase",
-        "amount": "$50,001 - $100,000",
+        "amount": "$100,001 - $250,000",
         "owner": "Self",
         "transactionDate": "2026-12-10",
         "disclosureDate": "2026-12-13",
@@ -255,7 +243,7 @@ def run_test_alert() -> None:
         trade=sample_trade,
         chamber="Senate",
         party_code="R",
-        reasons=["Senate: Tommy Tuberville", "Ticker: $NVDA"],
+        reasons=["All Senate Trades ($100,001+)"],
         is_test=True,
     )
 
