@@ -321,7 +321,7 @@ def get_legislator_directory(state: dict) -> dict:
 
     leg_map = dict(cache.get("map", {}))
     try:
-        resp = requests.get(LEGISLATOR_CURRENT_URL, timeout=20)
+        resp = requests.get(LEGISLATORS_CURRENT_URL, timeout=20)
         resp.raise_for_status()
         legislators = resp.json()
         if isinstance(legislators, list):
@@ -340,7 +340,6 @@ def get_legislator_directory(state: dict) -> dict:
 
                 info = {"party": party, "chamber": chamber, "district": district}
 
-                # Index both official_full and first+last so slight name variations match
                 official = (name_obj.get("official_full") or "").strip().lower()
                 first_last = f"{name_obj.get('first', '')} {name_obj.get('last', '')}".strip().lower()
                 if official:
