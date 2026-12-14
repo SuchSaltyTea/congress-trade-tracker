@@ -1,27 +1,28 @@
 import argparse
 from collections import Counter
-import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import io
 import json
 import os
 import re
 import time
+import xml.etree.ElementTree as ET
+import zipfile
 import requests
 
-# --- RUNTIME CONFIGURATION (NO API KEY NEEDED) ---
+# --- RUNTIME CONFIGURATION (DIRECT .GOV SOURCES — NO API KEY NEEDED) ---
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "")
 DISCORD_ROLE_ID = os.getenv("DISCORD_ROLE_ID", "")  # Numeric Discord Role ID (e.g., "123456789012345678")
 STATE_FILE = "seen_congress_trades.json"
 
 MAX_SEEN_IDS = 2500
-LEGISLATOR_CACHE_TTL_SECONDS = 7 * 24 * 3600  # Refresh official Congress roster once every 7 days
+LEGISLATOR_CACHE_TTL_SECONDS = 7 * 24 * 3600
 CLUSTER_WINDOW_DAYS = 30
 CLUSTER_MIN_MEMBERS = 3
 WEEKLY_SUMMARY_DAYS = 7
 WEEKLY_TOP_N = 10
-WHALE_PING_MIN_AMOUNT = 500001  # Ping role for $500,001+ brackets (or set to 500000)
+WHALE_PING_MIN_AMOUNT = 500001  # Ping role for $500,001+ brackets
 
 # --- WATCHLIST FILTERS ---
 WATCHLIST = {
@@ -34,7 +35,7 @@ WATCHLIST = {
     "parties": [],            # Empty = all parties (D, R, I)
     "transaction_types": [],  # Empty = all actions (Purchase, Sale, Exchange)
     "min_amount": 100001,     # Minimum lower-bound trade size in USD ($100,001+ bracket)
-    "require_valid_ticker": True,  # Skip rows with missing / "--" / "N/A" tickers
+    "require_valid_ticker": True,
     "exclude_asset_keywords": [
         "treasury",
         "u.s. t-bill",
@@ -48,20 +49,15 @@ WATCHLIST = {
     ],
 }
 
-# "ANY" = alert if trade matches AT LEAST ONE active watchlist (or all if empty)
-# "ALL" = alert only if trade matches EVERY active watchlist simultaneously
 MATCH_MODE = "ANY"
 
-# Free, keyless public congressional trade feeds (updated multiple times daily)
-PRIMARY_TRADES_JSON_URL = "https://www.capitolstockwatch.com/data/trades.json"
-FALLBACK_TRADES_CSV_URL = "https://www.capitolstockwatch.com/data/open-data/congress_trades_latest.csv"
-
-# Free, keyless official roster of sitting Senators & Representatives (for party + district metadata)
+# Official .gov endpoints
 LEGISLATORS_CURRENT_URL = (
     "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.json"
 )
+SENATE_EFD_HOME = "https://efdsearch.senate.gov/search/home/"
+SENATE_EFD_DATA = "https://efdsearch.senate.gov/search/report/data/"
 
-# Expanded congressional committee mappings (119th Congress)
 COMMITTEE_DIRECTORY = {
     # --- U.S. SENATORS ---
     "roger wicker": ["Senate Armed Services (Chair)", "Commerce & Science"],
@@ -226,11 +222,11 @@ def save_state(state: dict) -> None:
         json.dump(state, f, indent=2)
 
 
-# --- HELPERS: DATES, AMOUNTS, PARTIES, TICKERS ---
+# --- HELPERS ---
 def parse_date_safe(date_str: str):
     if not date_str:
         return None
-    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%Y/%m/%d"):
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%Y/%m/%d", "%m/%d/%y"):
         try:
             return datetime.strptime(date_str.strip()[:10], fmt).replace(tzinfo=timezone.utc)
         except ValueError:
@@ -264,15 +260,6 @@ def normalize_party(raw_party: str) -> str:
     return p
 
 
-def normalize_chamber(raw_chamber: str) -> str:
-    c = (raw_chamber or "").strip().lower()
-    if "sen" in c:
-        return "Senate"
-    if "house" in c or "rep" in c:
-        return "House"
-    return raw_chamber.strip().title() if raw_chamber else "Congress"
-
-
 def is_valid_equity_ticker(ticker: str) -> bool:
     if not ticker:
         return False
@@ -289,7 +276,6 @@ def is_excluded_asset(asset_desc: str) -> bool:
 
 
 def parse_amount_bounds(amount_str: str) -> tuple[int, int]:
-    """Extract (lower_bound, upper_bound) integers from strings like '$500,001 - $1,000,000'."""
     if not amount_str:
         return 0, 0
     numbers = [int(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", str(amount_str))]
@@ -308,12 +294,8 @@ def format_compact_usd(value: int) -> str:
     return f"${value:,}"
 
 
-# --- FREE KEYLESS CONGRESS LEGISLATOR DIRECTORY ---
+# --- CONGRESS LEGISLATOR DIRECTORY ---
 def get_legislator_directory(state: dict) -> dict:
-    """
-    Fetch current U.S. Senators & Representatives from unitedstates/congress-legislators (free, no key).
-    Maps lowercase full name -> {"party": "D"|"R"|"I", "chamber": "Senate"|"House", "district": str}.
-    """
     cache = state.get("legislator_cache", {})
     now = time.time()
     if cache.get("map") and (now - cache.get("updated_at", 0)) < LEGISLATOR_CACHE_TTL_SECONDS:
@@ -339,7 +321,6 @@ def get_legislator_directory(state: dict) -> dict:
                 district = f"{state_code}{dist_num:02d}" if (chamber == "House" and isinstance(dist_num, int)) else state_code
 
                 info = {"party": party, "chamber": chamber, "district": district}
-
                 official = (name_obj.get("official_full") or "").strip().lower()
                 first_last = f"{name_obj.get('first', '')} {name_obj.get('last', '')}".strip().lower()
                 if official:
@@ -367,9 +348,185 @@ def lookup_member_meta(member_name: str, leg_map: dict) -> dict:
     return {}
 
 
-# --- LIVE MARKET QUOTE ENRICHMENT (YAHOO FINANCE V8) ---
+# --- OFFICIAL .GOV SCRAPERS (SENATE EFD + HOUSE CLERK) ---
+def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports: int = 25) -> list[dict]:
+    """Query official U.S. Senate eFD (efdsearch.senate.gov) Periodic Transaction Reports."""
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+        "Referer": SENATE_EFD_HOME,
+    })
+
+    try:
+        home_resp = session.get(SENATE_EFD_HOME, timeout=20)
+        home_resp.raise_for_status()
+        match = re.search(r'name="csrfmiddlewaretoken"\s+value="([^"]+)"', home_resp.text)
+        if not match:
+            print("[!] Senate eFD: Could not locate CSRF token.")
+            return []
+        csrf_token = match.group(1)
+
+        # Accept the statutory prohibition agreement
+        agree_resp = session.post(
+            SENATE_EFD_HOME,
+            data={"prohibition_agreement": "1", "csrfmiddlewaretoken": csrf_token},
+            timeout=20,
+        )
+        agree_resp.raise_for_status()
+        csrftoken_cookie = session.cookies.get("csrftoken", csrf_token)
+
+        start_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%m/%d/%Y 00:00:00")
+        end_date = datetime.now(timezone.utc).strftime("%m/%d/%Y 23:59:59")
+
+        data_resp = session.post(
+            SENATE_EFD_DATA,
+            headers={"X-CSRFToken": csrftoken_cookie, "X-Requested-With": "XMLHttpRequest"},
+            data={
+                "start": "0",
+                "length": str(max_reports),
+                "report_types": "[11]",  # 11 = Periodic Transaction Report (PTR)
+                "filer_types": "[1]",    # 1 = Senator
+                "submitted_start_date": start_date,
+                "submitted_end_date": end_date,
+                "candidate_state": "",
+                "senator_state": "",
+                "office_id": "",
+                "first_name": "",
+                "last_name": "",
+            },
+            timeout=25,
+        )
+        data_resp.raise_for_status()
+        rows = data_resp.json().get("data", [])
+        print(f"[✓] Senate eFD returned {len(rows)} recent PTR filing(s).")
+
+        extracted_trades = []
+        for row in rows:
+            # row format: [first_name, last_name, office, link_html, date_received]
+            if len(row) < 5:
+                continue
+            first_name = re.sub(r"<[^>]+>", "", row[0]).strip()
+            last_name = re.sub(r"<[^>]+>", "", row[1]).strip()
+            member = f"{first_name} {last_name}".strip()
+            href_match = re.search(r'href="([^"]+)"', row[3])
+            rel_link = href_match.group(1) if href_match else ""
+            full_link = f"https://efdsearch.senate.gov{rel_link}" if rel_link.startswith("/") else rel_link
+            disc_dt = parse_date_safe(row[4])
+            disc_date = disc_dt.strftime("%Y-%m-%d") if disc_dt else row[4].strip()
+
+            meta = lookup_member_meta(member, leg_map)
+            party = meta.get("party", "")
+            district = meta.get("district", "")
+
+            # Parse HTML table filings directly (paper/scanned PDFs cannot be parsed without OCR)
+            if "/ptr/" in full_link:
+                try:
+                    ptr_resp = session.get(full_link, timeout=15)
+                    ptr_resp.raise_for_status()
+                    tr_blocks = re.findall(r"<tr[^>]*>(.*?)</tr>", ptr_resp.text, flags=re.S | re.I)
+                    for tr in tr_blocks:
+                        tds = [
+                            re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", td)).strip()
+                            for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)
+                        ]
+                        # PTR table columns: [#, tx_date, owner, ticker, asset_name, asset_type, tx_type, amount, comment]
+                        if len(tds) >= 8 and tds[0].isdigit():
+                            tx_dt = parse_date_safe(tds[1])
+                            tx_date = tx_dt.strftime("%Y-%m-%d") if tx_dt else tds[1]
+                            extracted_trades.append({
+                                "member": member,
+                                "chamber": "Senate",
+                                "party": party,
+                                "district": district,
+                                "symbol": tds[3].upper(),
+                                "assetDescription": tds[4],
+                                "type": tds[6],
+                                "amount": tds[7],
+                                "owner": tds[2] or "Self",
+                                "transactionDate": tx_date,
+                                "disclosureDate": disc_date,
+                                "link": full_link,
+                            })
+                    time.sleep(0.3)
+                except Exception as ptr_err:
+                    print(f"[!] Could not parse Senate PTR {full_link}: {ptr_err}")
+
+        print(f"[✓] Extracted {len(extracted_trades)} individual Senate trade row(s).")
+        return extracted_trades
+
+    except Exception as e:
+        print(f"[!] Senate eFD scrape failed: {e}")
+        return []
+
+
+def fetch_house_clerk_filings(leg_map: dict, lookback_days: int = 14) -> list[dict]:
+    """
+    Fetch recent Periodic Transaction Report filings from official U.S. House Clerk ZIP index.
+    Note: House PTRs are published as PDFs; this extracts every newly filed PTR metadata record
+    from the official XML index so new House filings are never missed.
+    """
+    year = datetime.now(timezone.utc).year
+    url = f"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip"
+    headers = {"User-Agent": "Mozilla/5.0 (CongressTradeTracker/1.0)"}
+
+    try:
+        resp = requests.get(url, headers=headers, timeout=25)
+        resp.raise_for_status()
+        with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
+            xml_names = [n for n in zf.namelist() if n.lower().endswith(".xml")]
+            if not xml_names:
+                return []
+            xml_bytes = zf.read(xml_names[0])
+
+        root = ET.fromstring(xml_bytes)
+        cutoff = datetime.now(timezone.utc) - timedelta(days=lookback_days)
+        filings = []
+
+        for member_el in root.findall(".//Member"):
+            filing_type = (member_el.findtext("FilingType") or "").strip().upper()
+            if filing_type != "P":  # P = Periodic Transaction Report
+                continue
+            filing_date_raw = (member_el.findtext("FilingDate") or "").strip()
+            disc_dt = parse_date_safe(filing_date_raw)
+            if not disc_dt or disc_dt < cutoff:
+                continue
+
+            first = (member_el.findtext("First") or "").strip()
+            last = (member_el.findtext("Last") or "").strip()
+            member = f"{first} {last}".strip()
+            doc_id = (member_el.findtext("DocID") or "").strip()
+            state_dst = (member_el.findtext("StateDst") or "").strip()
+            ptr_link = f"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{doc_id}.pdf" if doc_id else ""
+
+            meta = lookup_member_meta(member, leg_map)
+            filings.append({
+                "member": member,
+                "chamber": "House",
+                "party": meta.get("party", ""),
+                "district": state_dst or meta.get("district", ""),
+                "symbol": "PTR",
+                "assetDescription": f"House Periodic Transaction Report (Doc #{doc_id} — open PDF for line items)",
+                "type": "PTR Filing",
+                "amount": "$100,001+ (See PDF)",
+                "owner": "Member/Spouse",
+                "transactionDate": disc_dt.strftime("%Y-%m-%d"),
+                "disclosureDate": disc_dt.strftime("%Y-%m-%d"),
+                "link": ptr_link,
+                "is_house_index": True,
+            })
+
+        filings.sort(key=lambda x: x.get("disclosureDate", ""), reverse=True)
+        print(f"[✓] House Clerk XML index returned {len(filings)} recent PTR filing(s).")
+        return filings
+
+    except Exception as e:
+        print(f"[!] House Clerk XML fetch failed: {e}")
+        return []
+
+
+# --- LIVE MARKET QUOTE ENRICHMENT ---
 def fetch_live_quote(ticker: str) -> dict | None:
-    if not is_valid_equity_ticker(ticker):
+    if not is_valid_equity_ticker(ticker) or ticker == "PTR":
         return None
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=5d&interval=1d"
     headers = {"User-Agent": "Mozilla/5.0"}
@@ -391,7 +548,7 @@ def fetch_live_quote(ticker: str) -> dict | None:
         return None
 
 
-# --- PURCHASE HISTORY (USED FOR CLUSTER DETECTION + WEEKLY SUMMARY) ---
+# --- PURCHASE HISTORY ---
 def record_and_check_cluster(
     state: dict,
     trade: dict,
@@ -399,19 +556,18 @@ def record_and_check_cluster(
     party_code: str,
     trade_id: str,
 ) -> int:
-    """Record equity purchases in rolling 30-day ledger and return 30-day distinct buyer count."""
     ticker = (trade.get("symbol") or "").strip().upper()
     tx_type = (trade.get("type") or "").strip()
     asset_desc = trade.get("assetDescription") or ""
 
-    if not is_valid_equity_ticker(ticker):
+    if not is_valid_equity_ticker(ticker) or ticker == "PTR":
         return 0
     if is_excluded_asset(asset_desc):
         return 0
     if "purchase" not in tx_type.lower() and "buy" not in tx_type.lower():
         return 0
 
-    member = trade.get("member") or f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
+    member = trade.get("member") or "Unknown"
     tx_date = trade.get("transactionDate") or ""
     disc_date = trade.get("disclosureDate") or ""
     amount_str = trade.get("amount") or "Unknown"
@@ -456,104 +612,13 @@ def record_and_check_cluster(
     return len(distinct_buyers)
 
 
-# --- FREE KEYLESS CONGRESSIONAL DATA FETCHING ---
-def normalize_trade_record(raw: dict, leg_map: dict) -> dict:
-    """Normalize CapitolStockWatch JSON/CSV fields into a consistent internal schema."""
-    member = (
-        raw.get("politician")
-        or raw.get("member")
-        or raw.get("name")
-        or raw.get("representative")
-        or f"{raw.get('firstName', '')} {raw.get('lastName', '')}".strip()
-    ).strip()
-
-    meta = lookup_member_meta(member, leg_map)
-    chamber = normalize_chamber(raw.get("chamber") or raw.get("house") or meta.get("chamber", ""))
-    party = normalize_party(raw.get("party") or meta.get("party", ""))
-    district = (raw.get("district") or raw.get("state") or meta.get("district") or "").strip()
-
-    raw_tx = (raw.get("transaction_type") or raw.get("type") or raw.get("tx_type") or "").strip()
-    tx_upper = raw_tx.upper()
-    if tx_upper in {"P", "BUY", "PURCHASE"}:
-        tx_type = "Purchase"
-    elif tx_upper in {"S", "SELL", "SALE"}:
-        tx_type = "Sale"
-    elif tx_upper.startswith("S ("):
-        tx_type = "Sale (Partial)"
-    elif tx_upper in {"E", "EXCHANGE"}:
-        tx_type = "Exchange"
-    else:
-        tx_type = raw_tx.title() if raw_tx else "Unknown"
-
-    ticker = (raw.get("ticker") or raw.get("symbol") or "").strip().upper()
-    asset_desc = (raw.get("asset_description") or raw.get("assetDescription") or raw.get("asset_name") or "").strip()
-    amount = (raw.get("amount") or raw.get("amount_range") or "").strip()
-    owner = (raw.get("owner") or raw.get("asset_owner") or "Self").strip()
-    tx_date = (raw.get("transaction_date") or raw.get("transactionDate") or "").strip()
-    disc_date = (raw.get("filing_date") or raw.get("disclosure_date") or raw.get("disclosureDate") or "").strip()
-    link = (raw.get("ptr_link") or raw.get("link") or raw.get("filing_url") or raw.get("source_url") or "").strip()
-
-    return {
-        "member": member,
-        "chamber": chamber,
-        "party": party,
-        "district": district,
-        "symbol": ticker,
-        "assetDescription": asset_desc,
-        "type": tx_type,
-        "amount": amount,
-        "owner": owner,
-        "transactionDate": tx_date,
-        "disclosureDate": disc_date,
-        "link": link,
-    }
-
-
-def fetch_congress_trades(leg_map: dict, max_rows: int = 250) -> list[dict]:
-    """Fetch recent Senate + House disclosures from free CapitolStockWatch JSON (with CSV fallback)."""
-    headers = {"User-Agent": "Mozilla/5.0 (CongressTradeTracker/1.0)"}
-
-    # 1. Try Primary Raw JSON Feed
-    try:
-        resp = requests.get(PRIMARY_TRADES_JSON_URL, headers=headers, timeout=25)
-        resp.raise_for_status()
-        payload = resp.json()
-        records = payload if isinstance(payload, list) else (
-            payload.get("trades") or payload.get("data") or []
-        )
-        if isinstance(records, list) and records:
-            normalized = [normalize_trade_record(r, leg_map) for r in records[:max_rows]]
-            print(f"[✓] Loaded {len(normalized)} congressional disclosures from CapitolStockWatch JSON.")
-            return normalized
-    except Exception as e:
-        print(f"[!] Primary JSON feed failed ({e}); switching to bi-hourly CSV feed...")
-
-    # 2. Fallback to Bi-Hourly CSV Feed
-    try:
-        csv_resp = requests.get(FALLBACK_TRADES_CSV_URL, headers=headers, timeout=25)
-        csv_resp.raise_for_status()
-        reader = csv.DictReader(io.StringIO(csv_resp.text))
-        rows = []
-        for idx, row in enumerate(reader):
-            if idx >= max_rows:
-                break
-            rows.append(normalize_trade_record(row, leg_map))
-        if rows:
-            print(f"[✓] Loaded {len(rows)} congressional disclosures from CapitolStockWatch CSV.")
-            return rows
-    except Exception as csv_err:
-        print(f"[!] Fallback CSV feed failed: {csv_err}")
-
-    return []
-
-
 # --- WATCHLIST FILTERING ---
 def generate_trade_id(trade: dict) -> str:
     raw = (
         f"{trade.get('chamber', '')}_{trade.get('member', '')}_"
         f"{trade.get('symbol', '')}_{trade.get('transactionDate', '')}_"
         f"{trade.get('disclosureDate', '')}_{trade.get('type', '')}_"
-        f"{trade.get('amount', '')}_{trade.get('owner', '')}"
+        f"{trade.get('amount', '')}_{trade.get('link', '')}"
     )
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
@@ -564,21 +629,26 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
     if allowed_chambers and chamber.lower() not in allowed_chambers:
         return False, []
 
-    lower_amt, _ = parse_amount_bounds(trade.get("amount", ""))
-    if lower_amt < WATCHLIST.get("min_amount", 0):
-        return False, []
+    is_house_index = bool(trade.get("is_house_index"))
 
-    allowed_tx = [t.strip().lower() for t in WATCHLIST.get("transaction_types", []) if t.strip()]
-    tx_type = (trade.get("type") or "").strip().lower()
-    if allowed_tx and not any(t in tx_type for t in allowed_tx):
-        return False, []
+    if not is_house_index:
+        lower_amt, _ = parse_amount_bounds(trade.get("amount", ""))
+        if lower_amt < WATCHLIST.get("min_amount", 0):
+            return False, []
 
-    ticker = (trade.get("symbol") or "").strip().upper()
-    if WATCHLIST.get("require_valid_ticker", False) and not is_valid_equity_ticker(ticker):
-        return False, []
+        allowed_tx = [t.strip().lower() for t in WATCHLIST.get("transaction_types", []) if t.strip()]
+        tx_type = (trade.get("type") or "").strip().lower()
+        if allowed_tx and not any(t in tx_type for t in allowed_tx):
+            return False, []
 
-    if is_excluded_asset(trade.get("assetDescription") or ""):
-        return False, []
+        ticker = (trade.get("symbol") or "").strip().upper()
+        if WATCHLIST.get("require_valid_ticker", False) and not is_valid_equity_ticker(ticker):
+            return False, []
+
+        if is_excluded_asset(trade.get("assetDescription") or ""):
+            return False, []
+    else:
+        ticker = "PTR"
 
     politician_name = trade.get("member") or "Unknown"
     politician_lower = politician_name.lower()
@@ -595,7 +665,7 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
             matched_reasons.append(f"{chamber}: {politician_name}")
 
     target_tickers = {t.strip().upper() for t in WATCHLIST.get("tickers", []) if t.strip()}
-    if target_tickers:
+    if target_tickers and not is_house_index:
         hit = ticker in target_tickers
         active_checks.append(hit)
         if hit:
@@ -609,7 +679,8 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
             matched_reasons.append(f"Party: {party_code}")
 
     if not active_checks:
-        return True, [f"All {chamber} Equities ($100,001+)"]
+        label = "House PTR PDF Filing" if is_house_index else f"All {chamber} Equities ($100,001+)"
+        return True, [label]
 
     if MATCH_MODE.upper() == "ALL":
         return all(active_checks), matched_reasons
@@ -619,13 +690,13 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
 # --- DISCORD EMBED & ROLE PING DELIVERY ---
 def get_embed_color(tx_type: str, is_cluster: bool = False, is_whale: bool = False) -> int:
     if is_cluster or is_whale:
-        return 0xF1C40F  # Gold highlight for high-priority alerts
+        return 0xF1C40F
     lower = tx_type.lower()
     if "purchase" in lower or "buy" in lower:
-        return 0x2ECC71  # Green
+        return 0x2ECC71
     if "sale" in lower or "sell" in lower:
-        return 0xE74C3C  # Red
-    return 0x5865F2      # Discord Blurple
+        return 0xE74C3C
+    return 0x5865F2
 
 
 def send_discord_alert(
@@ -657,7 +728,8 @@ def send_discord_alert(
     link = trade.get("link") or ""
     trigger_text = ", ".join(reasons)[:256]
 
-    lower_usd, upper_usd = parse_amount_bounds(amount)
+    is_house_index = bool(trade.get("is_house_index"))
+    lower_usd, upper_usd = (0, 0) if is_house_index else parse_amount_bounds(amount)
     is_cluster = cluster_count >= CLUSTER_MIN_MEMBERS
     is_whale = lower_usd >= WHALE_PING_MIN_AMOUNT
 
@@ -673,7 +745,7 @@ def send_discord_alert(
             est_shares = f" (~{low_sh:,}–{high_sh:,} sh)" if high_sh > low_sh else f" (~{low_sh:,} sh)"
         market_value = f"${price:,.2f} ({sign}{pct:.2f}%){est_shares}"
     else:
-        market_value = "Quote unavailable"
+        market_value = "See PDF filing" if is_house_index else "Quote unavailable"
 
     committees = lookup_committees(politician)
     committee_str = ", ".join(committees) if committees else "Not in major oversight list"
@@ -688,7 +760,7 @@ def send_discord_alert(
     banner_block = ("\n" + "\n".join(banners)) if banners else ""
 
     prefix = "[TEST] " if is_test else ""
-    print(f"\n{prefix}[ALERT] [{chamber}] {politician} | {ticker} | {tx_type} | {amount} | {lag_badge}")
+    print(f"\n{prefix}[ALERT] [{chamber}] {politician} | {ticker} | {tx_type} | {amount}")
 
     if not DISCORD_WEBHOOK_URL:
         print("[!] DISCORD_WEBHOOK_URL is not set; skipping HTTP post.")
@@ -707,17 +779,17 @@ def send_discord_alert(
     ]
 
     if link:
-        fields.append({"name": "Official Filing", "value": f"[View {chamber} PTR]({link})", "inline": False})
+        fields.append({"name": "Official Filing", "value": f"[View Official {chamber} PTR]({link})", "inline": False})
 
     title_prefix = "🧪 [TEST] " if is_test else ("🔥 " if (is_cluster or is_whale) else "🚨 ")
     footer_suffix = " • Test Alert" if is_test else ""
 
     embed = {
-        "title": f"{title_prefix}Congress Trade Alert — {ticker}"[:256],
+        "title": f"{title_prefix}Congress Disclosure — {politician} ({ticker})"[:256],
         "description": f"**Filter:** {trigger_text}{banner_block}",
         "color": get_embed_color(tx_type, is_cluster=is_cluster, is_whale=is_whale),
         "fields": fields,
-        "footer": {"text": f"U.S. {chamber} Financial Disclosure{footer_suffix}"},
+        "footer": {"text": f"Official U.S. {chamber} Financial Disclosure (.gov){footer_suffix}"},
     }
 
     payload = {
@@ -748,21 +820,14 @@ def send_discord_alert(
 
 # --- WEEKLY DIGEST SUMMARY ---
 def send_weekly_summary(is_test: bool = False) -> None:
-    """Compile and post a 7-day Discord digest of the largest congressional equity purchases."""
     state = load_state()
     leg_map = get_legislator_directory(state)
 
     if not is_test:
-        trades = fetch_congress_trades(leg_map, max_rows=300)
-        for trade in reversed(trades):
+        senate_trades = fetch_senate_efd_trades(leg_map, lookback_days=14, max_reports=30)
+        for trade in reversed(senate_trades):
             trade_id = generate_trade_id(trade)
-            record_and_check_cluster(
-                state,
-                trade,
-                trade.get("chamber", "Congress"),
-                trade.get("party", ""),
-                trade_id,
-            )
+            record_and_check_cluster(state, trade, "Senate", trade.get("party", ""), trade_id)
         save_state(state)
 
     cutoff_ts = time.time() - (WEEKLY_SUMMARY_DAYS * 86400)
@@ -782,8 +847,8 @@ def send_weekly_summary(is_test: bool = False) -> None:
                 "disc_date": "2026-12-12",
             },
             {
-                "member": "Nancy Pelosi",
-                "chamber": "House",
+                "member": "Mark Warner",
+                "chamber": "Senate",
                 "party": "D",
                 "ticker": "MSFT",
                 "amount": "$250,001 - $500,000",
@@ -791,17 +856,6 @@ def send_weekly_summary(is_test: bool = False) -> None:
                 "upper_usd": 500000,
                 "tx_date": "2026-12-09",
                 "disc_date": "2026-12-11",
-            },
-            {
-                "member": "Mark Warner",
-                "chamber": "Senate",
-                "party": "D",
-                "ticker": "PLTR",
-                "amount": "$100,001 - $250,000",
-                "lower_usd": 100001,
-                "upper_usd": 250000,
-                "tx_date": "2026-12-08",
-                "disc_date": "2026-12-10",
             },
         ]
     else:
@@ -815,20 +869,7 @@ def send_weekly_summary(is_test: bool = False) -> None:
                 weekly_buys.append(item)
 
     if not weekly_buys:
-        print(f"[✓] No congressional equity purchases recorded in the last {WEEKLY_SUMMARY_DAYS} days.")
-        if not DISCORD_WEBHOOK_URL:
-            return
-        empty_embed = {
-            "title": "📊 Weekly Congress Purchase Digest",
-            "description": f"No qualifying U.S. Senate or House equity purchases were disclosed over the past {WEEKLY_SUMMARY_DAYS} days.",
-            "color": 0x5865F2,
-            "footer": {"text": "U.S. Congress Weekly Summary"},
-        }
-        requests.post(
-            DISCORD_WEBHOOK_URL,
-            json={"username": "Congress Trade Tracker", "embeds": [empty_embed], "allowed_mentions": {"parse": []}},
-            timeout=10,
-        )
+        print(f"[✓] No Senate HTML equity purchases recorded in the last {WEEKLY_SUMMARY_DAYS} days.")
         return
 
     ranked_buys = sorted(
@@ -840,10 +881,8 @@ def send_weekly_summary(is_test: bool = False) -> None:
     total_count = len(ranked_buys)
     total_lower = sum(x.get("lower_usd", 0) for x in ranked_buys)
     total_upper = sum(x.get("upper_usd", 0) for x in ranked_buys)
-    senate_count = sum(1 for x in ranked_buys if x.get("chamber", "").lower() == "senate")
-    house_count = sum(1 for x in ranked_buys if x.get("chamber", "").lower() == "house")
-
     top_trades = ranked_buys[:WEEKLY_TOP_N]
+
     quote_cache = {}
     for item in top_trades:
         t = item.get("ticker", "")
@@ -853,7 +892,7 @@ def send_weekly_summary(is_test: bool = False) -> None:
     leaderboard_lines = []
     for idx, item in enumerate(top_trades, start=1):
         member = item.get("member", "Unknown")
-        chamber = item.get("chamber", "Congress")
+        chamber = item.get("chamber", "Senate")
         party = item.get("party", "")
         tag = f"{chamber} · {party}" if party else chamber
         ticker = item.get("ticker", "N/A")
@@ -866,17 +905,14 @@ def send_weekly_summary(is_test: bool = False) -> None:
         committees = lookup_committees(member)
         comm_note = f"\n   ↳ *Committees:* {', '.join(committees[:2])}" if committees else ""
 
-        line = (
+        leaderboard_lines.append(
             f"**{idx}. {member}** ({tag}) — **`${ticker}`**\n"
             f"   💰 {amount}{price_note} · Disclosed `{disc_date}`{comm_note}"
         )
-        leaderboard_lines.append(line)
 
     leaderboard_text = "\n".join(leaderboard_lines)[:3800]
-
     ticker_counts = Counter(x.get("ticker", "") for x in ranked_buys if x.get("ticker"))
-    top_tickers = ticker_counts.most_common(5)
-    hot_tickers_str = " · ".join(f"`${sym}` ({cnt}x)" for sym, cnt in top_tickers) or "None"
+    hot_tickers_str = " · ".join(f"`${sym}` ({cnt}x)" for sym, cnt in ticker_counts.most_common(5)) or "None"
 
     end_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     title_prefix = "🧪 [TEST] " if is_test else "📊 "
@@ -884,57 +920,48 @@ def send_weekly_summary(is_test: bool = False) -> None:
     embed = {
         "title": f"{title_prefix}Weekly Congress Purchase Digest (Last {WEEKLY_SUMMARY_DAYS} Days)"[:256],
         "description": (
-            f"**Total Equity Purchases:** {total_count} ({senate_count} Senate · {house_count} House)\n"
+            f"**Total Parsed Equity Purchases:** {total_count}\n"
             f"**Est. Total Buy Volume:** {format_compact_usd(total_lower)} – {format_compact_usd(total_upper)}\n"
             f"**Most-Bought Tickers:** {hot_tickers_str}\n\n"
             f"### 🏆 Top {len(top_trades)} Largest Disclosed Purchases\n"
             f"{leaderboard_text}"
         )[:4096],
         "color": 0x2ECC71,
-        "footer": {"text": f"U.S. Senate & House STOCK Act Digest • Period ending {end_date}"},
+        "footer": {"text": f"Official U.S. Senate eFD Digest • Period ending {end_date}"},
     }
 
-    print("\n" + embed["title"])
-    print(embed["description"].replace("**", "").replace("`", ""))
-
-    if not DISCORD_WEBHOOK_URL:
-        print("[!] DISCORD_WEBHOOK_URL is not set; skipping HTTP post.")
-        return
-
-    payload = {
-        "username": "Congress Trade Tracker",
-        "embeds": [embed],
-        "allowed_mentions": {"parse": []},
-    }
-
-    try:
-        resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=10)
+    if DISCORD_WEBHOOK_URL:
+        resp = requests.post(
+            DISCORD_WEBHOOK_URL,
+            json={"username": "Congress Trade Tracker", "embeds": [embed], "allowed_mentions": {"parse": []}},
+            timeout=10,
+        )
         resp.raise_for_status()
         print("[✓] Weekly Discord summary delivered successfully.")
-    except requests.RequestException as e:
-        print(f"[!] Weekly Discord summary delivery failed: {e}")
 
 
 # --- REPLAY LATEST REAL DISCLOSURES ---
 def replay_latest_trades(limit: int = 5) -> None:
-    """Fetch the most recent real disclosures and send the newest matching trades to Discord immediately."""
     state = load_state()
     leg_map = get_legislator_directory(state)
-    trades = fetch_congress_trades(leg_map, max_rows=300)
+
+    senate_trades = fetch_senate_efd_trades(leg_map, lookback_days=30, max_reports=30)
+    house_filings = fetch_house_clerk_filings(leg_map, lookback_days=14)
+    combined = senate_trades + house_filings
 
     all_recent = []
-    for trade in trades:
+    for trade in combined:
         is_match, reasons = matches_watchlist(trade)
         if is_match:
             all_recent.append((trade, reasons))
 
     if not all_recent:
-        print("[!] No matching trades found in the latest 300 records. Try lowering min_amount in WATCHLIST.")
+        print("[!] No matching disclosures found in the lookback window.")
         return
 
     all_recent.sort(key=lambda x: x[0].get("disclosureDate") or "", reverse=True)
     to_send = all_recent[:limit]
-    print(f"[✓] Sending {len(to_send)} real historical trade(s) to Discord...")
+    print(f"[✓] Sending {len(to_send)} real official .gov disclosure(s) to Discord...")
 
     for trade, reasons in reversed(to_send):
         send_discord_alert(
@@ -972,10 +999,13 @@ def check_for_new_trades() -> None:
     seen_set = set(state.get("seen_ids", []))
     first_run = len(seen_set) == 0
     leg_map = get_legislator_directory(state)
-    trades = fetch_congress_trades(leg_map, max_rows=250)
+
+    senate_trades = fetch_senate_efd_trades(leg_map, lookback_days=14, max_reports=25)
+    house_filings = fetch_house_clerk_filings(leg_map, lookback_days=14)
+    trades = senate_trades + house_filings
 
     if not trades:
-        print("[!] No disclosures fetched this run.")
+        print("[!] No official disclosures fetched this run.")
         save_state(state)
         return
 
@@ -1007,34 +1037,20 @@ def check_for_new_trades() -> None:
     save_state(state)
 
     if first_run:
-        print(f"[✓] Initialized state with {len(state['seen_ids'])} existing trades. Watching for $100k+ equities...")
+        print(f"[✓] Initialized state with {len(state['seen_ids'])} existing official filings.")
     else:
         print(f"[✓] Poll complete. Total Discord alerts sent: {total_alerts}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Monitor U.S. Senate and House stock disclosures.")
-    parser.add_argument(
-        "--test",
-        action="store_true",
-        help="Send a sample enriched Discord alert immediately without modifying state.",
-    )
-    parser.add_argument(
-        "--weekly-summary",
-        action="store_true",
-        help="Post a 7-day Discord digest of the largest congressional equity purchases.",
-    )
-    parser.add_argument(
-        "--replay",
-        type=int,
-        default=0,
-        metavar="N",
-        help="Immediately send the N most recent real matching trades to Discord.",
-    )
+    parser.add_argument("--test", action="store_true", help="Send a sample Discord alert immediately.")
+    parser.add_argument("--weekly-summary", action="store_true", help="Post a 7-day Discord digest.")
+    parser.add_argument("--replay", type=int, default=0, metavar="N", help="Send N most recent real disclosures.")
     args = parser.parse_args()
 
     if args.replay > 0:
-        print(f"Replaying top {args.replay} real matching trades...")
+        print(f"Replaying top {args.replay} real official .gov disclosures...")
         replay_latest_trades(limit=args.replay)
     elif args.weekly_summary:
         print("Generating weekly Congress purchase summary...")
@@ -1043,5 +1059,5 @@ if __name__ == "__main__":
         print("Running in --test mode...")
         run_test_alert()
     else:
-        print("Checking U.S. Senate + House disclosures ($100,001+ equities)...")
+        print("Checking official U.S. Senate eFD + House Clerk disclosures...")
         check_for_new_trades()
