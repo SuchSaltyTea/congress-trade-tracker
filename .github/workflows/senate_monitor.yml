@@ -2,11 +2,19 @@ name: U.S. Congress Trade Watchlist Monitor
 
 on:
   schedule:
+    # Real-time monitor: every 15 minutes
     - cron: '3,18,33,48 * * * *'
+    # Weekly digest: every Sunday at 18:00 UTC
+    - cron: '0 18 * * 0'
   workflow_dispatch:
     inputs:
       test_mode:
         description: 'Send a sample Discord test alert'
+        required: false
+        type: boolean
+        default: false
+      weekly_summary:
+        description: 'Send weekly Discord digest summary'
         required: false
         type: boolean
         default: false
@@ -35,9 +43,18 @@ jobs:
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_ROLE_ID: ${{ secrets.DISCORD_ROLE_ID }}
           TEST_MODE: ${{ inputs.test_mode }}
+          WEEKLY_INPUT: ${{ inputs.weekly_summary }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$TEST_MODE" = "true" ]; then
+          if [ "$GITHUB_EVENT_SCHEDULE" = "0 18 * * 0" ] || [ "$WEEKLY_INPUT" = "true" ]; then
+            if [ "$TEST_MODE" = "true" ]; then
+              python senate_tracker.py --weekly-summary --test
+            else
+              python senate_tracker.py --weekly-summary
+            fi
+          elif [ "$TEST_MODE" = "true" ]; then
             python senate_tracker.py --test
           else
             python senate_tracker.py
