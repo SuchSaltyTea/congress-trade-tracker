@@ -1,21 +1,22 @@
 import argparse
 from collections import Counter
+import csv
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 import os
 import re
 import time
 import requests
 
-# --- API & RUNTIME CONFIGURATION ---
-FMP_API_KEY = os.getenv("FMP_API_KEY", "YOUR_FMP_API_KEY")
+# --- RUNTIME CONFIGURATION (NO API KEY NEEDED) ---
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "")
 DISCORD_ROLE_ID = os.getenv("DISCORD_ROLE_ID", "")  # Numeric Discord Role ID (e.g., "123456789012345678")
 STATE_FILE = "seen_congress_trades.json"
 
 MAX_SEEN_IDS = 2500
-PARTY_CACHE_TTL_SECONDS = 7 * 24 * 3600  # Refresh party directory once every 7 days
+LEGISLATOR_CACHE_TTL_SECONDS = 7 * 24 * 3600  # Refresh official Congress roster once every 7 days
 CLUSTER_WINDOW_DAYS = 30
 CLUSTER_MIN_MEMBERS = 3
 WEEKLY_SUMMARY_DAYS = 7
@@ -51,21 +52,18 @@ WATCHLIST = {
 # "ALL" = alert only if trade matches EVERY active watchlist simultaneously
 MATCH_MODE = "ANY"
 
-CHAMBER_ENDPOINTS = {
-    "Senate": f"https://financialmodelingprep.com/stable/senate-latest?page=0&limit=100&apikey={FMP_API_KEY}",
-    "House": f"https://financialmodelingprep.com/stable/house-latest?page=0&limit=100&apikey={FMP_API_KEY}",
-}
-POSITIONS_ENDPOINT = f"https://financialmodelingprep.com/stable/senate-positions?apikey={FMP_API_KEY}"
+# Free, keyless public congressional trade feeds (updated multiple times daily)
+PRIMARY_TRADES_JSON_URL = "https://www.capitolstockwatch.com/data/trades.json"
+FALLBACK_TRADES_CSV_URL = "https://www.capitolstockwatch.com/data/open-data/congress_trades_latest.csv"
 
-# Fallback public JSON mirror for House filings if FMP returns 402/429
-FALLBACK_HOUSE_URL = (
-    "https://raw.githubusercontent.com/TattooedHead/house-stock-watcher-data/master/data/all_transactions.json"
+# Free, keyless official roster of sitting Senators & Representatives (for party + district metadata)
+LEGISLATORS_CURRENT_URL = (
+    "https://raw.githubusercontent.com/unitedstates/congress-legislators/main/legislators-current.json"
 )
 
 # Expanded congressional committee mappings (119th Congress)
 COMMITTEE_DIRECTORY = {
     # --- U.S. SENATORS ---
-    # Armed Services
     "roger wicker": ["Senate Armed Services (Chair)", "Commerce & Science"],
     "jack reed": ["Senate Armed Services (Ranking)", "Appropriations", "Banking"],
     "tommy tuberville": ["Senate Armed Services", "Agriculture", "Veterans' Affairs"],
@@ -85,8 +83,6 @@ COMMITTEE_DIRECTORY = {
     "jeanne shaheen": ["Senate Armed Services", "Foreign Relations (Ranking)", "Appropriations"],
     "tim kaine": ["Senate Armed Services", "Foreign Relations", "Budget"],
     "elizabeth warren": ["Senate Armed Services", "Banking (Ranking)", "Finance"],
-
-    # Finance & Banking
     "mike crapo": ["Senate Finance (Chair)", "Banking", "Budget"],
     "ron wyden": ["Senate Finance (Ranking)", "Intelligence", "Energy & Natural Resources"],
     "tim scott": ["Senate Banking (Chair)", "Finance", "Foreign Relations"],
@@ -106,8 +102,6 @@ COMMITTEE_DIRECTORY = {
     "raphael warnock": ["Senate Finance", "Banking", "Agriculture"],
     "cynthia lummis": ["Senate Banking (Digital Assets)", "Commerce", "Environment"],
     "bill hagerty": ["Senate Banking", "Appropriations", "Foreign Relations"],
-
-    # Intelligence
     "tom cotton": ["Senate Intelligence (Chair)", "Armed Services", "Judiciary"],
     "mark warner": ["Senate Intelligence (Vice Chair)", "Finance", "Banking"],
     "susan collins": ["Senate Intelligence", "Appropriations (Chair)"],
@@ -116,8 +110,6 @@ COMMITTEE_DIRECTORY = {
     "angus king": ["Senate Intelligence", "Armed Services", "Energy & Natural Resources"],
     "martin heinrich": ["Senate Intelligence", "Energy & Natural Resources (Ranking)", "Appropriations"],
     "jon ossoff": ["Senate Intelligence", "Appropriations"],
-
-    # Energy & Natural Resources / Commerce
     "mike lee": ["Senate Energy & Natural Resources (Chair)", "Judiciary", "Budget"],
     "dave mccormick": ["Senate Energy & Natural Resources", "Banking", "Foreign Relations"],
     "ruben gallego": ["Senate Energy & Natural Resources", "Banking", "Homeland Security"],
@@ -128,7 +120,6 @@ COMMITTEE_DIRECTORY = {
     "shelley moore capito": ["Senate Environment (Chair)", "Appropriations", "Commerce"],
 
     # --- U.S. REPRESENTATIVES ---
-    # Armed Services
     "mike rogers": ["House Armed Services (Chair)"],
     "adam smith": ["House Armed Services (Ranking)"],
     "ro khanna": ["House Armed Services", "Oversight", "Select Committee on China"],
@@ -141,8 +132,6 @@ COMMITTEE_DIRECTORY = {
     "seth moulton": ["House Armed Services", "Transportation"],
     "chrissy houlahan": ["House Armed Services", "Intelligence"],
     "gilbert cisneros": ["House Armed Services"],
-
-    # Financial Services & Ways and Means
     "french hill": ["House Financial Services (Chair)"],
     "maxine waters": ["House Financial Services (Ranking)"],
     "josh gottheimer": ["House Financial Services", "Intelligence"],
@@ -161,8 +150,6 @@ COMMITTEE_DIRECTORY = {
     "david schweikert": ["House Ways & Means", "Joint Economic"],
     "lloyd doggett": ["House Ways & Means", "Budget"],
     "mike thompson": ["House Ways & Means"],
-
-    # Intelligence & Foreign Affairs
     "rick crawford": ["House Intelligence (Chair)", "Agriculture", "Transportation"],
     "jim himes": ["House Intelligence (Ranking)", "Financial Services"],
     "dan crenshaw": ["House Intelligence", "Energy & Commerce"],
@@ -174,8 +161,6 @@ COMMITTEE_DIRECTORY = {
     "michael mccaul": ["House Foreign Affairs", "Homeland Security"],
     "john moolenaar": ["House Select Committee on China (Chair)", "Appropriations"],
     "raja krishnamoorthi": ["House Select Committee on China (Ranking)", "Oversight"],
-
-    # Energy & Commerce / Science & Tech
     "brett guthrie": ["House Energy & Commerce (Chair)"],
     "frank pallone": ["House Energy & Commerce (Ranking)"],
     "bob latta": ["House Energy & Commerce (Energy)"],
@@ -204,7 +189,7 @@ def lookup_committees(politician_name: str) -> list[str]:
 def load_state() -> dict:
     default_state = {
         "seen_ids": [],
-        "party_cache": {"updated_at": 0, "map": {}},
+        "legislator_cache": {"updated_at": 0, "map": {}},
         "recent_purchases": [],
     }
     if not os.path.exists(STATE_FILE):
@@ -218,7 +203,7 @@ def load_state() -> dict:
             return default_state
         if isinstance(data, dict):
             default_state["seen_ids"] = data.get("seen_ids", [])[-MAX_SEEN_IDS:]
-            default_state["party_cache"] = data.get("party_cache", default_state["party_cache"])
+            default_state["legislator_cache"] = data.get("legislator_cache", default_state["legislator_cache"])
             default_state["recent_purchases"] = data.get("recent_purchases", [])
             return default_state
     except (OSError, json.JSONDecodeError) as e:
@@ -279,6 +264,15 @@ def normalize_party(raw_party: str) -> str:
     return p
 
 
+def normalize_chamber(raw_chamber: str) -> str:
+    c = (raw_chamber or "").strip().lower()
+    if "sen" in c:
+        return "Senate"
+    if "house" in c or "rep" in c:
+        return "House"
+    return raw_chamber.strip().title() if raw_chamber else "Congress"
+
+
 def is_valid_equity_ticker(ticker: str) -> bool:
     if not ticker:
         return False
@@ -298,7 +292,7 @@ def parse_amount_bounds(amount_str: str) -> tuple[int, int]:
     """Extract (lower_bound, upper_bound) integers from strings like '$500,001 - $1,000,000'."""
     if not amount_str:
         return 0, 0
-    numbers = [int(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", amount_str)]
+    numbers = [int(n.replace(",", "")) for n in re.findall(r"\d[\d,]*", str(amount_str))]
     if not numbers:
         return 0, 0
     if len(numbers) == 1:
@@ -314,30 +308,64 @@ def format_compact_usd(value: int) -> str:
     return f"${value:,}"
 
 
-# --- CACHED PARTY LOOKUP ---
-def get_party_map(state: dict) -> dict:
-    cache = state.get("party_cache", {})
+# --- FREE KEYLESS CONGRESS LEGISLATOR DIRECTORY ---
+def get_legislator_directory(state: dict) -> dict:
+    """
+    Fetch current U.S. Senators & Representatives from unitedstates/congress-legislators (free, no key).
+    Maps lowercase full name -> {"party": "D"|"R"|"I", "chamber": "Senate"|"House", "district": str}.
+    """
+    cache = state.get("legislator_cache", {})
     now = time.time()
-    if cache.get("map") and (now - cache.get("updated_at", 0)) < PARTY_CACHE_TTL_SECONDS:
+    if cache.get("map") and (now - cache.get("updated_at", 0)) < LEGISLATOR_CACHE_TTL_SECONDS:
         return cache["map"]
 
-    party_map = dict(cache.get("map", {}))
+    leg_map = dict(cache.get("map", {}))
     try:
-        resp = requests.get(POSITIONS_ENDPOINT, timeout=15)
+        resp = requests.get(LEGISLATOR_CURRENT_URL, timeout=20)
         resp.raise_for_status()
-        positions = resp.json()
-        if isinstance(positions, list):
-            for entry in positions:
-                full_name = f"{entry.get('firstName', '')} {entry.get('lastName', '')}".strip().lower()
-                party = normalize_party(entry.get("party", ""))
-                if full_name and party:
-                    party_map[full_name] = party
-            state["party_cache"] = {"updated_at": now, "map": party_map}
-            print(f"[✓] Refreshed Senate party directory ({len(party_map)} members cached for 7d).")
-    except requests.RequestException as e:
-        print(f"[!] Could not refresh party directory (using cached map): {e}")
+        legislators = resp.json()
+        if isinstance(legislators, list):
+            for person in legislators:
+                name_obj = person.get("name", {})
+                terms = person.get("terms", [])
+                if not terms:
+                    continue
+                latest_term = terms[-1]
+                party = normalize_party(latest_term.get("party", ""))
+                term_type = latest_term.get("type", "")
+                chamber = "Senate" if term_type == "sen" else ("House" if term_type == "rep" else "")
+                state_code = latest_term.get("state", "")
+                dist_num = latest_term.get("district")
+                district = f"{state_code}{dist_num:02d}" if (chamber == "House" and isinstance(dist_num, int)) else state_code
 
-    return party_map
+                info = {"party": party, "chamber": chamber, "district": district}
+
+                # Index both official_full and first+last so slight name variations match
+                official = (name_obj.get("official_full") or "").strip().lower()
+                first_last = f"{name_obj.get('first', '')} {name_obj.get('last', '')}".strip().lower()
+                if official:
+                    leg_map[official] = info
+                if first_last:
+                    leg_map[first_last] = info
+
+            state["legislator_cache"] = {"updated_at": now, "map": leg_map}
+            print(f"[✓] Refreshed official Congress directory ({len(leg_map)} entries cached for 7d).")
+    except requests.RequestException as e:
+        print(f"[!] Could not refresh legislator directory (using cached map): {e}")
+
+    return leg_map
+
+
+def lookup_member_meta(member_name: str, leg_map: dict) -> dict:
+    clean = re.sub(r"\s+", " ", member_name.strip().lower())
+    if clean in leg_map:
+        return leg_map[clean]
+    tokens = [t.rstrip(".") for t in clean.split(" ") if t]
+    if len(tokens) >= 2:
+        first_last = f"{tokens[0]} {tokens[-1]}"
+        if first_last in leg_map:
+            return leg_map[first_last]
+    return {}
 
 
 # --- LIVE MARKET QUOTE ENRICHMENT (YAHOO FINANCE V8) ---
@@ -384,7 +412,7 @@ def record_and_check_cluster(
     if "purchase" not in tx_type.lower() and "buy" not in tx_type.lower():
         return 0
 
-    member = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
+    member = trade.get("member") or f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
     tx_date = trade.get("transactionDate") or ""
     disc_date = trade.get("disclosureDate") or ""
     amount_str = trade.get("amount") or "Unknown"
@@ -429,58 +457,101 @@ def record_and_check_cluster(
     return len(distinct_buyers)
 
 
-# --- DATA FETCHING WITH FALLBACK ---
-def fetch_chamber_trades(chamber: str, endpoint: str) -> list:
-    try:
-        resp = requests.get(endpoint, timeout=20)
-        if resp.status_code in (402, 429):
-            raise requests.HTTPError(f"HTTP {resp.status_code} (Plan/Rate limit)", response=resp)
-        resp.raise_for_status()
-        data = resp.json()
-        if isinstance(data, list):
-            return data
-    except requests.RequestException as e:
-        print(f"[!] Primary FMP {chamber} feed failed ({e}).")
+# --- FREE KEYLESS CONGRESSIONAL DATA FETCHING ---
+def normalize_trade_record(raw: dict, leg_map: dict) -> dict:
+    """Normalize CapitolStockWatch JSON/CSV fields into a consistent internal schema."""
+    member = (
+        raw.get("politician")
+        or raw.get("member")
+        or raw.get("name")
+        or raw.get("representative")
+        or f"{raw.get('firstName', '')} {raw.get('lastName', '')}".strip()
+    ).strip()
 
-    if chamber == "House":
-        try:
-            print("[*] Attempting fallback House mirror...")
-            fb_resp = requests.get(FALLBACK_HOUSE_URL, timeout=25)
-            fb_resp.raise_for_status()
-            raw_items = fb_resp.json()
-            if isinstance(raw_items, list) and raw_items:
-                newest_dt = parse_date_safe(raw_items[0].get("disclosure_date", ""))
-                if not newest_dt or (datetime.now(timezone.utc) - newest_dt).days > 14:
-                    print("[!] Fallback mirror data is stale (>14 days old); skipping fallback.")
-                    return []
-                normalized = []
-                for item in raw_items[:100]:
-                    parts = (item.get("representative") or "").split(" ", 1)
-                    normalized.append({
-                        "firstName": parts[0] if parts else "",
-                        "lastName": parts[1] if len(parts) > 1 else "",
-                        "symbol": item.get("ticker", ""),
-                        "assetDescription": item.get("asset_description", ""),
-                        "type": item.get("type", ""),
-                        "amount": item.get("amount", ""),
-                        "owner": item.get("owner", "Self"),
-                        "transactionDate": item.get("transaction_date", ""),
-                        "disclosureDate": item.get("disclosure_date", ""),
-                        "district": item.get("district", ""),
-                        "link": item.get("ptr_link", ""),
-                    })
-                print(f"[✓] Loaded {len(normalized)} House records from fallback mirror.")
-                return normalized
-        except Exception as fb_err:
-            print(f"[!] Fallback House mirror failed: {fb_err}")
+    meta = lookup_member_meta(member, leg_map)
+    chamber = normalize_chamber(raw.get("chamber") or raw.get("house") or meta.get("chamber", ""))
+    party = normalize_party(raw.get("party") or meta.get("party", ""))
+    district = (raw.get("district") or raw.get("state") or meta.get("district") or "").strip()
+
+    raw_tx = (raw.get("transaction_type") or raw.get("type") or raw.get("tx_type") or "").strip()
+    tx_upper = raw_tx.upper()
+    if tx_upper in {"P", "BUY", "PURCHASE"}:
+        tx_type = "Purchase"
+    elif tx_upper in {"S", "SELL", "SALE"}:
+        tx_type = "Sale"
+    elif tx_upper.startswith("S ("):
+        tx_type = "Sale (Partial)"
+    elif tx_upper in {"E", "EXCHANGE"}:
+        tx_type = "Exchange"
+    else:
+        tx_type = raw_tx.title() if raw_tx else "Unknown"
+
+    ticker = (raw.get("ticker") or raw.get("symbol") or "").strip().upper()
+    asset_desc = (raw.get("asset_description") or raw.get("assetDescription") or raw.get("asset_name") or "").strip()
+    amount = (raw.get("amount") or raw.get("amount_range") or "").strip()
+    owner = (raw.get("owner") or raw.get("asset_owner") or "Self").strip()
+    tx_date = (raw.get("transaction_date") or raw.get("transactionDate") or "").strip()
+    disc_date = (raw.get("filing_date") or raw.get("disclosure_date") or raw.get("disclosureDate") or "").strip()
+    link = (raw.get("ptr_link") or raw.get("link") or raw.get("filing_url") or raw.get("source_url") or "").strip()
+
+    return {
+        "member": member,
+        "chamber": chamber,
+        "party": party,
+        "district": district,
+        "symbol": ticker,
+        "assetDescription": asset_desc,
+        "type": tx_type,
+        "amount": amount,
+        "owner": owner,
+        "transactionDate": tx_date,
+        "disclosureDate": disc_date,
+        "link": link,
+    }
+
+
+def fetch_congress_trades(leg_map: dict, max_rows: int = 250) -> list[dict]:
+    """Fetch recent Senate + House disclosures from free CapitolStockWatch JSON (with CSV fallback)."""
+    headers = {"User-Agent": "Mozilla/5.0 (CongressTradeTracker/1.0)"}
+
+    # 1. Try Primary Raw JSON Feed
+    try:
+        resp = requests.get(PRIMARY_TRADES_JSON_URL, headers=headers, timeout=25)
+        resp.raise_for_status()
+        payload = resp.json()
+        records = payload if isinstance(payload, list) else (
+            payload.get("trades") or payload.get("data") or []
+        )
+        if isinstance(records, list) and records:
+            normalized = [normalize_trade_record(r, leg_map) for r in records[:max_rows]]
+            print(f"[✓] Loaded {len(normalized)} congressional disclosures from CapitolStockWatch JSON.")
+            return normalized
+    except Exception as e:
+        print(f"[!] Primary JSON feed failed ({e}); switching to bi-hourly CSV feed...")
+
+    # 2. Fallback to Bi-Hourly CSV Feed
+    try:
+        csv_resp = requests.get(FALLBACK_TRADES_CSV_URL, headers=headers, timeout=25)
+        csv_resp.raise_for_status()
+        reader = csv.DictReader(io.StringIO(csv_resp.text))
+        rows = []
+        for idx, row in enumerate(reader):
+            if idx >= max_rows:
+                break
+            rows.append(normalize_trade_record(row, leg_map))
+        if rows:
+            print(f"[✓] Loaded {len(rows)} congressional disclosures from CapitolStockWatch CSV.")
+            return rows
+    except Exception as csv_err:
+        print(f"[!] Fallback CSV feed failed: {csv_err}")
 
     return []
 
 
 # --- WATCHLIST FILTERING ---
-def generate_trade_id(trade: dict, chamber: str) -> str:
+def generate_trade_id(trade: dict) -> str:
     raw = (
-        f"{chamber}_{trade.get('firstName', '')}_{trade.get('lastName', '')}_"
+        f"{trade.get('chamber', '')}_{trade.get('member', '')}_"
         f"{trade.get('symbol', '')}_{trade.get('transactionDate', '')}_"
         f"{trade.get('disclosureDate', '')}_{trade.get('type', '')}_"
         f"{trade.get('amount', '')}_{trade.get('owner', '')}"
@@ -488,7 +559,8 @@ def generate_trade_id(trade: dict, chamber: str) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def matches_watchlist(trade: dict, chamber: str, party_map: dict) -> tuple[bool, list[str]]:
+def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
+    chamber = trade.get("chamber") or "Congress"
     allowed_chambers = {c.strip().lower() for c in WATCHLIST.get("chambers", []) if c.strip()}
     if allowed_chambers and chamber.lower() not in allowed_chambers:
         return False, []
@@ -509,11 +581,9 @@ def matches_watchlist(trade: dict, chamber: str, party_map: dict) -> tuple[bool,
     if is_excluded_asset(trade.get("assetDescription") or ""):
         return False, []
 
-    politician_name = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
+    politician_name = trade.get("member") or "Unknown"
     politician_lower = politician_name.lower()
-
-    raw_party = trade.get("party") or party_map.get(politician_lower, "")
-    party_code = normalize_party(raw_party)
+    party_code = normalize_party(trade.get("party", ""))
 
     active_checks = []
     matched_reasons = []
@@ -561,13 +631,13 @@ def get_embed_color(tx_type: str, is_cluster: bool = False, is_whale: bool = Fal
 
 def send_discord_alert(
     trade: dict,
-    chamber: str,
-    party_code: str,
     reasons: list[str],
     cluster_count: int = 0,
     is_test: bool = False,
 ) -> None:
-    politician = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
+    politician = trade.get("member") or "Unknown"
+    chamber = trade.get("chamber") or "Congress"
+    party_code = normalize_party(trade.get("party", ""))
     district = (trade.get("district") or "").strip()
 
     meta_parts = [chamber]
@@ -681,16 +751,19 @@ def send_discord_alert(
 def send_weekly_summary(is_test: bool = False) -> None:
     """Compile and post a 7-day Discord digest of the largest congressional equity purchases."""
     state = load_state()
-    party_map = get_party_map(state)
+    leg_map = get_legislator_directory(state)
 
     if not is_test:
-        for chamber, endpoint in CHAMBER_ENDPOINTS.items():
-            trades = fetch_chamber_trades(chamber, endpoint)
-            for trade in reversed(trades):
-                trade_id = generate_trade_id(trade, chamber)
-                politician = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
-                party_code = normalize_party(trade.get("party") or party_map.get(politician.lower(), ""))
-                record_and_check_cluster(state, trade, chamber, party_code, trade_id)
+        trades = fetch_congress_trades(leg_map, max_rows=300)
+        for trade in reversed(trades):
+            trade_id = generate_trade_id(trade)
+            record_and_check_cluster(
+                state,
+                trade,
+                trade.get("chamber", "Congress"),
+                trade.get("party", ""),
+                trade_id,
+            )
         save_state(state)
 
     cutoff_ts = time.time() - (WEEKLY_SUMMARY_DAYS * 86400)
@@ -843,11 +916,41 @@ def send_weekly_summary(is_test: bool = False) -> None:
         print(f"[!] Weekly Discord summary delivery failed: {e}")
 
 
+# --- REPLAY LATEST REAL DISCLOSURES ---
+def replay_latest_trades(limit: int = 5) -> None:
+    """Fetch the most recent real disclosures and send the newest matching trades to Discord immediately."""
+    state = load_state()
+    leg_map = get_legislator_directory(state)
+    trades = fetch_congress_trades(leg_map, max_rows=300)
+
+    all_recent = []
+    for trade in trades:
+        is_match, reasons = matches_watchlist(trade)
+        if is_match:
+            all_recent.append((trade, reasons))
+
+    if not all_recent:
+        print("[!] No matching trades found in the latest 300 records. Try lowering min_amount in WATCHLIST.")
+        return
+
+    all_recent.sort(key=lambda x: x[0].get("disclosureDate") or "", reverse=True)
+    to_send = all_recent[:limit]
+    print(f"[✓] Sending {len(to_send)} real historical trade(s) to Discord...")
+
+    for trade, reasons in reversed(to_send):
+        send_discord_alert(
+            trade=trade,
+            reasons=[f"Replay · {r}" for r in reasons],
+            cluster_count=1,
+        )
+
+
 # --- ENTRY POINTS ---
 def run_test_alert() -> None:
     sample_trade = {
-        "firstName": "Tommy",
-        "lastName": "Tuberville",
+        "member": "Tommy Tuberville",
+        "chamber": "Senate",
+        "party": "R",
         "symbol": "NVDA",
         "assetDescription": "NVIDIA Corporation - Common Stock",
         "type": "Purchase",
@@ -859,8 +962,6 @@ def run_test_alert() -> None:
     }
     send_discord_alert(
         trade=sample_trade,
-        chamber="Senate",
-        party_code="R",
         reasons=["All Senate Equities ($100,001+)"],
         cluster_count=3,
         is_test=True,
@@ -871,52 +972,45 @@ def check_for_new_trades() -> None:
     state = load_state()
     seen_set = set(state.get("seen_ids", []))
     first_run = len(seen_set) == 0
-    party_map = get_party_map(state)
-    total_alerts = 0
+    leg_map = get_legislator_directory(state)
+    trades = fetch_congress_trades(leg_map, max_rows=250)
 
-    for chamber, endpoint in CHAMBER_ENDPOINTS.items():
-        trades = fetch_chamber_trades(chamber, endpoint)
-        if not trades:
+    if not trades:
+        print("[!] No disclosures fetched this run.")
+        save_state(state)
+        return
+
+    total_alerts = 0
+    for trade in reversed(trades):
+        trade_id = generate_trade_id(trade)
+        if trade_id in seen_set:
             continue
 
-        chamber_alerts = 0
-        for trade in reversed(trades):
-            trade_id = generate_trade_id(trade, chamber)
-            if trade_id in seen_set:
-                continue
+        seen_set.add(trade_id)
+        state["seen_ids"].append(trade_id)
 
-            seen_set.add(trade_id)
-            state["seen_ids"].append(trade_id)
+        chamber = trade.get("chamber", "Congress")
+        party_code = normalize_party(trade.get("party", ""))
+        cluster_count = record_and_check_cluster(state, trade, chamber, party_code, trade_id)
 
-            politician = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
-            party_code = normalize_party(trade.get("party") or party_map.get(politician.lower(), ""))
+        if first_run:
+            continue
 
-            cluster_count = record_and_check_cluster(state, trade, chamber, party_code, trade_id)
-
-            if first_run:
-                continue
-
-            is_match, reasons = matches_watchlist(trade, chamber, party_map)
-            if is_match:
-                send_discord_alert(
-                    trade=trade,
-                    chamber=chamber,
-                    party_code=party_code,
-                    reasons=reasons,
-                    cluster_count=cluster_count,
-                )
-                chamber_alerts += 1
-
-        total_alerts += chamber_alerts
-        if not first_run:
-            print(f"[✓] {chamber} poll complete: {chamber_alerts} matching alert(s).")
+        is_match, reasons = matches_watchlist(trade)
+        if is_match:
+            send_discord_alert(
+                trade=trade,
+                reasons=reasons,
+                cluster_count=cluster_count,
+            )
+            total_alerts += 1
 
     save_state(state)
 
     if first_run:
         print(f"[✓] Initialized state with {len(state['seen_ids'])} existing trades. Watching for $100k+ equities...")
     else:
-        print(f"[✓] Run finished. Total Discord alerts sent: {total_alerts}")
+        print(f"[✓] Poll complete. Total Discord alerts sent: {total_alerts}")
 
 
 if __name__ == "__main__":
@@ -931,9 +1025,19 @@ if __name__ == "__main__":
         action="store_true",
         help="Post a 7-day Discord digest of the largest congressional equity purchases.",
     )
+    parser.add_argument(
+        "--replay",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Immediately send the N most recent real matching trades to Discord.",
+    )
     args = parser.parse_args()
 
-    if args.weekly_summary:
+    if args.replay > 0:
+        print(f"Replaying top {args.replay} real matching trades...")
+        replay_latest_trades(limit=args.replay)
+    elif args.weekly_summary:
         print("Generating weekly Congress purchase summary...")
         send_weekly_summary(is_test=args.test)
     elif args.test:
