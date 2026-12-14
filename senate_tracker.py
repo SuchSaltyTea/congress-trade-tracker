@@ -1,4 +1,5 @@
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -17,6 +18,8 @@ MAX_SEEN_IDS = 2500
 PARTY_CACHE_TTL_SECONDS = 7 * 24 * 3600  # Refresh party directory once every 7 days
 CLUSTER_WINDOW_DAYS = 30
 CLUSTER_MIN_MEMBERS = 3
+WEEKLY_SUMMARY_DAYS = 7
+WEEKLY_TOP_N = 10
 WHALE_PING_MIN_AMOUNT = 500001  # Ping role for $500,001+ brackets (or set to 500000)
 
 # --- WATCHLIST FILTERS ---
@@ -186,7 +189,6 @@ COMMITTEE_DIRECTORY = {
 
 
 def lookup_committees(politician_name: str) -> list[str]:
-    """Match exact name first, then fall back to first+last token match (handles middle initials)."""
     clean = re.sub(r"\s+", " ", politician_name.strip().lower())
     if clean in COMMITTEE_DIRECTORY:
         return COMMITTEE_DIRECTORY[clean]
@@ -286,6 +288,12 @@ def is_valid_equity_ticker(ticker: str) -> bool:
     return bool(re.match(r"^[A-Z]{1,5}(\.[A-Z])?$", clean))
 
 
+def is_excluded_asset(asset_desc: str) -> bool:
+    desc_lower = (asset_desc or "").strip().lower()
+    excluded_kw = [kw.strip().lower() for kw in WATCHLIST.get("exclude_asset_keywords", []) if kw.strip()]
+    return bool(excluded_kw and any(kw in desc_lower for kw in excluded_kw))
+
+
 def parse_amount_bounds(amount_str: str) -> tuple[int, int]:
     """Extract (lower_bound, upper_bound) integers from strings like '$500,001 - $1,000,000'."""
     if not amount_str:
@@ -296,6 +304,14 @@ def parse_amount_bounds(amount_str: str) -> tuple[int, int]:
     if len(numbers) == 1:
         return numbers[0], numbers[0]
     return numbers[0], numbers[1]
+
+
+def format_compact_usd(value: int) -> str:
+    if value >= 1_000_000:
+        return f"${value / 1_000_000:.2f}M"
+    if value >= 1_000:
+        return f"${value / 1_000:.0f}K"
+    return f"${value:,}"
 
 
 # --- CACHED PARTY LOOKUP ---
@@ -348,30 +364,67 @@ def fetch_live_quote(ticker: str) -> dict | None:
         return None
 
 
-# --- CLUSTER BUY TRACKING ---
-def record_and_check_cluster(state: dict, ticker: str, member: str, tx_type: str, tx_date: str) -> int:
-    """Record purchases and return distinct member count buying this ticker in the last 30 days."""
+# --- PURCHASE HISTORY (USED FOR CLUSTER DETECTION + WEEKLY SUMMARY) ---
+def record_and_check_cluster(
+    state: dict,
+    trade: dict,
+    chamber: str,
+    party_code: str,
+    trade_id: str,
+) -> int:
+    """Record equity purchases in rolling 30-day ledger and return 30-day distinct buyer count."""
+    ticker = (trade.get("symbol") or "").strip().upper()
+    tx_type = (trade.get("type") or "").strip()
+    asset_desc = trade.get("assetDescription") or ""
+
     if not is_valid_equity_ticker(ticker):
+        return 0
+    if is_excluded_asset(asset_desc):
         return 0
     if "purchase" not in tx_type.lower() and "buy" not in tx_type.lower():
         return 0
 
-    clean_ticker = ticker.strip().upper()
-    clean_member = member.strip()
-    date_used = tx_date if parse_date_safe(tx_date) else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    member = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
+    tx_date = trade.get("transactionDate") or ""
+    disc_date = trade.get("disclosureDate") or ""
+    amount_str = trade.get("amount") or "Unknown"
+    lower_usd, upper_usd = parse_amount_bounds(amount_str)
+
+    anchor_date = disc_date if parse_date_safe(disc_date) else (
+        tx_date if parse_date_safe(tx_date) else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    )
 
     purchases = state.setdefault("recent_purchases", [])
     already_logged = any(
-        p.get("ticker") == clean_ticker and p.get("member", "").lower() == clean_member.lower() and p.get("date") == date_used
+        p.get("trade_id") == trade_id
+        or (
+            p.get("ticker") == ticker
+            and p.get("member", "").lower() == member.lower()
+            and p.get("date") == anchor_date
+            and p.get("amount") == amount_str
+        )
         for p in purchases
     )
     if not already_logged:
-        purchases.append({"ticker": clean_ticker, "member": clean_member, "date": date_used})
+        purchases.append({
+            "trade_id": trade_id,
+            "ticker": ticker,
+            "member": member,
+            "chamber": chamber,
+            "party": party_code,
+            "amount": amount_str,
+            "lower_usd": lower_usd,
+            "upper_usd": upper_usd,
+            "tx_date": tx_date,
+            "disc_date": disc_date,
+            "date": anchor_date,
+            "link": trade.get("link") or "",
+        })
 
     distinct_buyers = {
         p.get("member", "").lower()
         for p in purchases
-        if p.get("ticker") == clean_ticker
+        if p.get("ticker") == ticker
     }
     return len(distinct_buyers)
 
@@ -453,9 +506,7 @@ def matches_watchlist(trade: dict, chamber: str, party_map: dict) -> tuple[bool,
     if WATCHLIST.get("require_valid_ticker", False) and not is_valid_equity_ticker(ticker):
         return False, []
 
-    asset_desc = (trade.get("assetDescription") or "").strip().lower()
-    excluded_kw = [kw.strip().lower() for kw in WATCHLIST.get("exclude_asset_keywords", []) if kw.strip()]
-    if excluded_kw and any(kw in asset_desc for kw in excluded_kw):
+    if is_excluded_asset(trade.get("assetDescription") or ""):
         return False, []
 
     politician_name = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
@@ -541,7 +592,6 @@ def send_discord_alert(
     is_cluster = cluster_count >= CLUSTER_MIN_MEMBERS
     is_whale = lower_usd >= WHALE_PING_MIN_AMOUNT
 
-    # Live price + estimated share range
     quote = fetch_live_quote(ticker)
     if quote:
         price = quote["price"]
@@ -556,11 +606,9 @@ def send_discord_alert(
     else:
         market_value = "Quote unavailable"
 
-    # Committee lookup
     committees = lookup_committees(politician)
     committee_str = ", ".join(committees) if committees else "Not in major oversight list"
 
-    # Priority banners inside embed description
     banners = []
     if is_cluster:
         banners.append(
@@ -629,6 +677,172 @@ def send_discord_alert(
         print(f"[!] Discord webhook delivery failed: {e}")
 
 
+# --- WEEKLY DIGEST SUMMARY ---
+def send_weekly_summary(is_test: bool = False) -> None:
+    """Compile and post a 7-day Discord digest of the largest congressional equity purchases."""
+    state = load_state()
+    party_map = get_party_map(state)
+
+    if not is_test:
+        for chamber, endpoint in CHAMBER_ENDPOINTS.items():
+            trades = fetch_chamber_trades(chamber, endpoint)
+            for trade in reversed(trades):
+                trade_id = generate_trade_id(trade, chamber)
+                politician = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
+                party_code = normalize_party(trade.get("party") or party_map.get(politician.lower(), ""))
+                record_and_check_cluster(state, trade, chamber, party_code, trade_id)
+        save_state(state)
+
+    cutoff_ts = time.time() - (WEEKLY_SUMMARY_DAYS * 86400)
+    weekly_buys = []
+
+    if is_test:
+        weekly_buys = [
+            {
+                "member": "Tommy Tuberville",
+                "chamber": "Senate",
+                "party": "R",
+                "ticker": "NVDA",
+                "amount": "$500,001 - $1,000,000",
+                "lower_usd": 500001,
+                "upper_usd": 1000000,
+                "tx_date": "2026-12-10",
+                "disc_date": "2026-12-12",
+            },
+            {
+                "member": "Nancy Pelosi",
+                "chamber": "House",
+                "party": "D",
+                "ticker": "MSFT",
+                "amount": "$250,001 - $500,000",
+                "lower_usd": 250001,
+                "upper_usd": 500000,
+                "tx_date": "2026-12-09",
+                "disc_date": "2026-12-11",
+            },
+            {
+                "member": "Mark Warner",
+                "chamber": "Senate",
+                "party": "D",
+                "ticker": "PLTR",
+                "amount": "$100,001 - $250,000",
+                "lower_usd": 100001,
+                "upper_usd": 250000,
+                "tx_date": "2026-12-08",
+                "disc_date": "2026-12-10",
+            },
+        ]
+    else:
+        for item in state.get("recent_purchases", []):
+            dt = parse_date_safe(item.get("date", ""))
+            if dt and dt.timestamp() >= cutoff_ts:
+                if "lower_usd" not in item:
+                    lo, hi = parse_amount_bounds(item.get("amount", ""))
+                    item["lower_usd"] = lo
+                    item["upper_usd"] = hi
+                weekly_buys.append(item)
+
+    if not weekly_buys:
+        print(f"[✓] No congressional equity purchases recorded in the last {WEEKLY_SUMMARY_DAYS} days.")
+        if not DISCORD_WEBHOOK_URL:
+            return
+        empty_embed = {
+            "title": "📊 Weekly Congress Purchase Digest",
+            "description": f"No qualifying U.S. Senate or House equity purchases were disclosed over the past {WEEKLY_SUMMARY_DAYS} days.",
+            "color": 0x5865F2,
+            "footer": {"text": "U.S. Congress Weekly Summary"},
+        }
+        requests.post(
+            DISCORD_WEBHOOK_URL,
+            json={"username": "Congress Trade Tracker", "embeds": [empty_embed], "allowed_mentions": {"parse": []}},
+            timeout=10,
+        )
+        return
+
+    ranked_buys = sorted(
+        weekly_buys,
+        key=lambda x: (x.get("lower_usd", 0), x.get("upper_usd", 0), x.get("date", "")),
+        reverse=True,
+    )
+
+    total_count = len(ranked_buys)
+    total_lower = sum(x.get("lower_usd", 0) for x in ranked_buys)
+    total_upper = sum(x.get("upper_usd", 0) for x in ranked_buys)
+    senate_count = sum(1 for x in ranked_buys if x.get("chamber", "").lower() == "senate")
+    house_count = sum(1 for x in ranked_buys if x.get("chamber", "").lower() == "house")
+
+    top_trades = ranked_buys[:WEEKLY_TOP_N]
+    quote_cache = {}
+    for item in top_trades:
+        t = item.get("ticker", "")
+        if t and t not in quote_cache:
+            quote_cache[t] = fetch_live_quote(t)
+
+    leaderboard_lines = []
+    for idx, item in enumerate(top_trades, start=1):
+        member = item.get("member", "Unknown")
+        chamber = item.get("chamber", "Congress")
+        party = item.get("party", "")
+        tag = f"{chamber} · {party}" if party else chamber
+        ticker = item.get("ticker", "N/A")
+        amount = item.get("amount", "Unknown")
+        disc_date = item.get("disc_date") or item.get("date") or "N/A"
+
+        q = quote_cache.get(ticker)
+        price_note = f" | Now `${q['price']:,.2f}`" if q else ""
+
+        committees = lookup_committees(member)
+        comm_note = f"\n   ↳ *Committees:* {', '.join(committees[:2])}" if committees else ""
+
+        line = (
+            f"**{idx}. {member}** ({tag}) — **`${ticker}`**\n"
+            f"   💰 {amount}{price_note} · Disclosed `{disc_date}`{comm_note}"
+        )
+        leaderboard_lines.append(line)
+
+    leaderboard_text = "\n".join(leaderboard_lines)[:3800]
+
+    ticker_counts = Counter(x.get("ticker", "") for x in ranked_buys if x.get("ticker"))
+    top_tickers = ticker_counts.most_common(5)
+    hot_tickers_str = " · ".join(f"`${sym}` ({cnt}x)" for sym, cnt in top_tickers) or "None"
+
+    end_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    title_prefix = "🧪 [TEST] " if is_test else "📊 "
+
+    embed = {
+        "title": f"{title_prefix}Weekly Congress Purchase Digest (Last {WEEKLY_SUMMARY_DAYS} Days)"[:256],
+        "description": (
+            f"**Total Equity Purchases:** {total_count} ({senate_count} Senate · {house_count} House)\n"
+            f"**Est. Total Buy Volume:** {format_compact_usd(total_lower)} – {format_compact_usd(total_upper)}\n"
+            f"**Most-Bought Tickers:** {hot_tickers_str}\n\n"
+            f"### 🏆 Top {len(top_trades)} Largest Disclosed Purchases\n"
+            f"{leaderboard_text}"
+        )[:4096],
+        "color": 0x2ECC71,
+        "footer": {"text": f"U.S. Senate & House STOCK Act Digest • Period ending {end_date}"},
+    }
+
+    print("\n" + embed["title"])
+    print(embed["description"].replace("**", "").replace("`", ""))
+
+    if not DISCORD_WEBHOOK_URL:
+        print("[!] DISCORD_WEBHOOK_URL is not set; skipping HTTP post.")
+        return
+
+    payload = {
+        "username": "Congress Trade Tracker",
+        "embeds": [embed],
+        "allowed_mentions": {"parse": []},
+    }
+
+    try:
+        resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=10)
+        resp.raise_for_status()
+        print("[✓] Weekly Discord summary delivered successfully.")
+    except requests.RequestException as e:
+        print(f"[!] Weekly Discord summary delivery failed: {e}")
+
+
 # --- ENTRY POINTS ---
 def run_test_alert() -> None:
     sample_trade = {
@@ -675,18 +889,15 @@ def check_for_new_trades() -> None:
             state["seen_ids"].append(trade_id)
 
             politician = f"{trade.get('firstName', '')} {trade.get('lastName', '')}".strip()
-            ticker = (trade.get("symbol") or "").strip().upper()
-            tx_type = trade.get("type") or ""
-            tx_date = trade.get("transactionDate") or ""
+            party_code = normalize_party(trade.get("party") or party_map.get(politician.lower(), ""))
 
-            cluster_count = record_and_check_cluster(state, ticker, politician, tx_type, tx_date)
+            cluster_count = record_and_check_cluster(state, trade, chamber, party_code, trade_id)
 
             if first_run:
                 continue
 
             is_match, reasons = matches_watchlist(trade, chamber, party_map)
             if is_match:
-                party_code = normalize_party(trade.get("party") or party_map.get(politician.lower(), ""))
                 send_discord_alert(
                     trade=trade,
                     chamber=chamber,
@@ -715,9 +926,17 @@ if __name__ == "__main__":
         action="store_true",
         help="Send a sample enriched Discord alert immediately without modifying state.",
     )
+    parser.add_argument(
+        "--weekly-summary",
+        action="store_true",
+        help="Post a 7-day Discord digest of the largest congressional equity purchases.",
+    )
     args = parser.parse_args()
 
-    if args.test:
+    if args.weekly_summary:
+        print("Generating weekly Congress purchase summary...")
+        send_weekly_summary(is_test=args.test)
+    elif args.test:
         print("Running in --test mode...")
         run_test_alert()
     else:
