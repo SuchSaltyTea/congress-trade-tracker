@@ -18,6 +18,11 @@ on:
         required: false
         type: boolean
         default: false
+      replay_count:
+        description: 'Replay N most recent real matching trades (0 = off)'
+        required: false
+        type: string
+        default: '0'
 
 permissions:
   contents: write
@@ -41,14 +46,16 @@ jobs:
 
       - name: Run Congress watchlist tracker
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_ROLE_ID: ${{ secrets.DISCORD_ROLE_ID }}
           TEST_MODE: ${{ inputs.test_mode }}
           WEEKLY_INPUT: ${{ inputs.weekly_summary }}
+          REPLAY_COUNT: ${{ inputs.replay_count }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$GITHUB_EVENT_SCHEDULE" = "0 18 * * 0" ] || [ "$WEEKLY_INPUT" = "true" ]; then
+          if [ -n "$REPLAY_COUNT" ] && [ "$REPLAY_COUNT" -gt 0 ] 2>/dev/null; then
+            python senate_tracker.py --replay "$REPLAY_COUNT"
+          elif [ "$GITHUB_EVENT_SCHEDULE" = "0 18 * * 0" ] || [ "$WEEKLY_INPUT" = "true" ]; then
             if [ "$TEST_MODE" = "true" ]; then
               python senate_tracker.py --weekly-summary --test
             else
@@ -61,7 +68,7 @@ jobs:
           fi
 
       - name: Save updated state file to repository
-        if: ${{ inputs.test_mode != true }}
+        if: ${{ inputs.test_mode != true && (inputs.replay_count == '0' || inputs.replay_count == '') }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
