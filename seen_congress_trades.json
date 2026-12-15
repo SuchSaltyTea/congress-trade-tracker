@@ -40,11 +40,27 @@
     "731c47a640ff95d01c71253f000f0c8d41927588c5fbc2aa9458beda10b2d8c4",
     "b7d99829908052c528b3f6c073a401aac1c6e75539ddd75635fc79c2d8e1c93c",
     "ca54941e9bf6237e3bdad08d36feb762fb7397cafa0ed4c19505bdda7d79af33",
-    "af73c92f9c1b0b78bbbed6aafd6f8a360e31f9c657740d03f4e7ffffea04c135"
+    "af73c92f9c1b0b78bbbed6aafd6f8a360e31f9c657740d03f4e7ffffea04c135",
+    "90536b29ed793be5c39df1a157b41110bddaa5334ce22f4f6bed0150802f7006"
   ],
   "legislator_cache": {
     "updated_at": 0,
     "map": {}
   },
-  "recent_purchases": []
+  "recent_purchases": [
+    {
+      "trade_id": "90536b29ed793be5c39df1a157b41110bddaa5334ce22f4f6bed0150802f7006",
+      "ticker": "WFC",
+      "member": "A. Mitchell McConnell, Jr.",
+      "chamber": "Senate",
+      "party": "",
+      "amount": "$15,001 - $50,000",
+      "lower_usd": 15001,
+      "upper_usd": 50000,
+      "tx_date": "2026-12-01",
+      "disc_date": "2026-12-15",
+      "date": "2026-12-15",
+      "link": "https://efdsearch.senate.gov/search/view/ptr/8025fb1f-7af2-4781-8bfc-4e6baa319996/"
+    }
+  ]
 }
