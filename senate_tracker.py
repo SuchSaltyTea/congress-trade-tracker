@@ -9,6 +9,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 import zipfile
+from pypdf import PdfReader
 import requests
 
 # --- RUNTIME CONFIGURATION (DIRECT .GOV SOURCES — NO API KEY NEEDED) ---
@@ -36,6 +37,7 @@ WATCHLIST = {
     "transaction_types": [],  # Empty = all actions (Purchase, Sale, Exchange)
     "min_amount": 100001,     # Minimum lower-bound trade size in USD ($100,001+ bracket)
     "require_valid_ticker": True,
+    "include_scanned_house_pdfs": False,  # Set True if you also want alerts on non-searchable scanned House PDFs
     "exclude_asset_keywords": [
         "treasury",
         "u.s. t-bill",
@@ -264,7 +266,7 @@ def is_valid_equity_ticker(ticker: str) -> bool:
     if not ticker:
         return False
     clean = ticker.strip().upper()
-    if clean in {"N/A", "NA", "NONE", "--", "-", "NULL", "UNKNOWN"}:
+    if clean in {"N/A", "NA", "NONE", "--", "-", "NULL", "UNKNOWN", "PTR"}:
         return False
     return bool(re.match(r"^[A-Z]{1,5}(\.[A-Z])?$", clean))
 
@@ -348,7 +350,7 @@ def lookup_member_meta(member_name: str, leg_map: dict) -> dict:
     return {}
 
 
-# --- OFFICIAL .GOV SCRAPERS (SENATE EFD + HOUSE CLERK) ---
+# --- OFFICIAL .GOV SCRAPERS (SENATE EFD + HOUSE CLERK PDF PARSER) ---
 def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports: int = 25) -> list[dict]:
     """Query official U.S. Senate eFD (efdsearch.senate.gov) Periodic Transaction Reports."""
     session = requests.Session()
@@ -366,7 +368,6 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
             return []
         csrf_token = match.group(1)
 
-        # Accept the statutory prohibition agreement
         agree_resp = session.post(
             SENATE_EFD_HOME,
             data={"prohibition_agreement": "1", "csrfmiddlewaretoken": csrf_token},
@@ -384,8 +385,8 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
             data={
                 "start": "0",
                 "length": str(max_reports),
-                "report_types": "[11]",  # 11 = Periodic Transaction Report (PTR)
-                "filer_types": "[1]",    # 1 = Senator
+                "report_types": "[11]",
+                "filer_types": "[1]",
                 "submitted_start_date": start_date,
                 "submitted_end_date": end_date,
                 "candidate_state": "",
@@ -402,7 +403,6 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
 
         extracted_trades = []
         for row in rows:
-            # row format: [first_name, last_name, office, link_html, date_received]
             if len(row) < 5:
                 continue
             first_name = re.sub(r"<[^>]+>", "", row[0]).strip()
@@ -418,7 +418,6 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
             party = meta.get("party", "")
             district = meta.get("district", "")
 
-            # Parse HTML table filings directly (paper/scanned PDFs cannot be parsed without OCR)
             if "/ptr/" in full_link:
                 try:
                     ptr_resp = session.get(full_link, timeout=15)
@@ -429,7 +428,6 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
                             re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", td)).strip()
                             for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)
                         ]
-                        # PTR table columns: [#, tx_date, owner, ticker, asset_name, asset_type, tx_type, amount, comment]
                         if len(tds) >= 8 and tds[0].isdigit():
                             tx_dt = parse_date_safe(tds[1])
                             tx_date = tx_dt.strftime("%Y-%m-%d") if tx_dt else tds[1]
@@ -459,11 +457,111 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
         return []
 
 
-def fetch_house_clerk_filings(leg_map: dict, lookback_days: int = 14) -> list[dict]:
+def parse_house_ptr_pdf(
+    pdf_bytes: bytes,
+    member: str,
+    party: str,
+    district: str,
+    disc_date: str,
+    ptr_link: str,
+) -> list[dict]:
+    """Extract individual equity transactions from a U.S. House Clerk PTR PDF using pypdf."""
+    try:
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        full_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    except Exception as e:
+        print(f"[!] pypdf failed to read {ptr_link}: {e}")
+        return []
+
+    # Collapse whitespace/newlines so multi-line table rows can be parsed cleanly
+    flat = re.sub(r"\s+", " ", full_text).strip()
+    if len(flat) < 40:
+        return []
+
+    # House PTR standard amount brackets
+    amount_pattern = re.compile(
+        r"(\$1,001\s*-\s*\$15,000|\$15,001\s*-\s*\$50,000|\$50,001\s*-\s*\$100,000|"
+        r"\$100,001\s*-\s*\$250,000|\$250,001\s*-\s*\$500,000|\$500,001\s*-\s*\$1,000,000|"
+        r"\$1,000,001\s*-\s*\$5,000,000|\$5,000,001\s*-\s*\$25,000,000|"
+        r"\$25,000,001\s*-\s*\$50,000,000|Over\s*\$50,000,000|\$50,000,000\+)",
+        flags=re.I,
+    )
+
+    # Match ticker symbols enclosed in parentheses e.g. "(NVDA)" or "(BRK.B)"
+    ticker_matches = list(re.finditer(r"\(([A-Z]{1,5}(?:\.[A-Z])?)\)", flat))
+    if not ticker_matches:
+        return []
+
+    parsed_rows = []
+    for idx, t_match in enumerate(ticker_matches):
+        ticker = t_match.group(1).upper()
+        if not is_valid_equity_ticker(ticker):
+            continue
+
+        # Look backward up to 140 chars for asset name & owner code (SP, JT, DC)
+        pre_start = max(0, t_match.start() - 140)
+        pre_window = flat[pre_start:t_match.start()].strip()
+
+        # Trim everything before the previous row's dollar amount or status marker if present
+        pre_window = re.split(r"(?:New|Subholding Of:|Filing Status:|\$\d[\d,]*)", pre_window)[-1].strip()
+        owner_match = re.match(r"^(SP|JT|DC)\b\s*(.*)$", pre_window)
+        if owner_match:
+            owner_code = {"SP": "Spouse", "JT": "Joint", "DC": "Dependent Child"}.get(owner_match.group(1), "Self")
+            asset_desc = owner_match.group(2).strip() or f"{ticker} Equity"
+        else:
+            owner_code = "Self"
+            asset_desc = pre_window or f"{ticker} Equity"
+
+        # Look forward until the next ticker match (or 260 chars) for tx_type, dates, and amount
+        next_start = ticker_matches[idx + 1].start() if (idx + 1) < len(ticker_matches) else len(flat)
+        post_window = flat[t_match.end():min(next_start, t_match.end() + 260)]
+
+        amt_match = amount_pattern.search(post_window)
+        if not amt_match:
+            continue
+        amount_str = re.sub(r"\s+", " ", amt_match.group(1)).strip()
+
+        # Transaction type appears between ticker and dollar bracket: P, S, S (partial), E
+        between = post_window[:amt_match.start()]
+        tx_match = re.search(r"\b(S\s*\(partial\)|P|S|E)\b", between, flags=re.I)
+        raw_tx = (tx_match.group(1) if tx_match else "").upper().replace(" ", "")
+        if raw_tx == "P":
+            tx_type = "Purchase"
+        elif raw_tx == "S":
+            tx_type = "Sale"
+        elif raw_tx.startswith("S("):
+            tx_type = "Sale (Partial)"
+        elif raw_tx == "E":
+            tx_type = "Exchange"
+        else:
+            tx_type = "Unknown"
+
+        dates = re.findall(r"\b(\d{2}/\d{2}/\d{4})\b", between)
+        tx_dt = parse_date_safe(dates[0]) if dates else None
+        tx_date = tx_dt.strftime("%Y-%m-%d") if tx_dt else disc_date
+
+        parsed_rows.append({
+            "member": member,
+            "chamber": "House",
+            "party": party,
+            "district": district,
+            "symbol": ticker,
+            "assetDescription": asset_desc[:200],
+            "type": tx_type,
+            "amount": amount_str,
+            "owner": owner_code,
+            "transactionDate": tx_date,
+            "disclosureDate": disc_date,
+            "link": ptr_link,
+        })
+
+    return parsed_rows
+
+
+def fetch_house_clerk_filings(leg_map: dict, lookback_days: int = 14, max_pdfs: int = 25) -> list[dict]:
     """
-    Fetch recent Periodic Transaction Report filings from official U.S. House Clerk ZIP index.
-    Note: House PTRs are published as PDFs; this extracts every newly filed PTR metadata record
-    from the official XML index so new House filings are never missed.
+    Download the official U.S. House Clerk XML index and parse individual trade rows
+    from recent Periodic Transaction Report (PTR) PDFs using pypdf.
     """
     year = datetime.now(timezone.utc).year
     url = f"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip"
@@ -480,11 +578,11 @@ def fetch_house_clerk_filings(leg_map: dict, lookback_days: int = 14) -> list[di
 
         root = ET.fromstring(xml_bytes)
         cutoff = datetime.now(timezone.utc) - timedelta(days=lookback_days)
-        filings = []
+        recent_reports = []
 
         for member_el in root.findall(".//Member"):
             filing_type = (member_el.findtext("FilingType") or "").strip().upper()
-            if filing_type != "P":  # P = Periodic Transaction Report
+            if filing_type != "P":
                 continue
             filing_date_raw = (member_el.findtext("FilingDate") or "").strip()
             disc_dt = parse_date_safe(filing_date_raw)
@@ -496,37 +594,74 @@ def fetch_house_clerk_filings(leg_map: dict, lookback_days: int = 14) -> list[di
             member = f"{first} {last}".strip()
             doc_id = (member_el.findtext("DocID") or "").strip()
             state_dst = (member_el.findtext("StateDst") or "").strip()
-            ptr_link = f"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{doc_id}.pdf" if doc_id else ""
+            if not doc_id:
+                continue
 
-            meta = lookup_member_meta(member, leg_map)
-            filings.append({
+            recent_reports.append({
                 "member": member,
-                "chamber": "House",
-                "party": meta.get("party", ""),
-                "district": state_dst or meta.get("district", ""),
-                "symbol": "PTR",
-                "assetDescription": f"House Periodic Transaction Report (Doc #{doc_id} — open PDF for line items)",
-                "type": "PTR Filing",
-                "amount": "$100,001+ (See PDF)",
-                "owner": "Member/Spouse",
-                "transactionDate": disc_dt.strftime("%Y-%m-%d"),
-                "disclosureDate": disc_dt.strftime("%Y-%m-%d"),
-                "link": ptr_link,
-                "is_house_index": True,
+                "doc_id": doc_id,
+                "state_dst": state_dst,
+                "disc_date": disc_dt.strftime("%Y-%m-%d"),
             })
 
-        filings.sort(key=lambda x: x.get("disclosureDate", ""), reverse=True)
-        print(f"[✓] House Clerk XML index returned {len(filings)} recent PTR filing(s).")
-        return filings
+        recent_reports.sort(key=lambda x: x["disc_date"], reverse=True)
+        target_reports = recent_reports[:max_pdfs]
+        print(f"[✓] House Clerk XML index found {len(recent_reports)} PTR filing(s); parsing newest {len(target_reports)} PDF(s)...")
+
+        extracted_trades = []
+        for rep in target_reports:
+            member = rep["member"]
+            doc_id = rep["doc_id"]
+            disc_date = rep["disc_date"]
+            ptr_link = f"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{doc_id}.pdf"
+            meta = lookup_member_meta(member, leg_map)
+            party = meta.get("party", "")
+            district = rep["state_dst"] or meta.get("district", "")
+
+            try:
+                pdf_resp = requests.get(ptr_link, headers=headers, timeout=15)
+                pdf_resp.raise_for_status()
+                pdf_trades = parse_house_ptr_pdf(
+                    pdf_bytes=pdf_resp.content,
+                    member=member,
+                    party=party,
+                    district=district,
+                    disc_date=disc_date,
+                    ptr_link=ptr_link,
+                )
+                if pdf_trades:
+                    extracted_trades.extend(pdf_trades)
+                elif WATCHLIST.get("include_scanned_house_pdfs", False):
+                    extracted_trades.append({
+                        "member": member,
+                        "chamber": "House",
+                        "party": party,
+                        "district": district,
+                        "symbol": "PTR",
+                        "assetDescription": f"Scanned/Handwritten House PTR PDF (Doc #{doc_id})",
+                        "type": "PTR Filing",
+                        "amount": "See PDF",
+                        "owner": "Member/Spouse",
+                        "transactionDate": disc_date,
+                        "disclosureDate": disc_date,
+                        "link": ptr_link,
+                        "is_scanned_pdf": True,
+                    })
+                time.sleep(0.25)
+            except Exception as pdf_err:
+                print(f"[!] Could not download House PDF {ptr_link}: {pdf_err}")
+
+        print(f"[✓] Extracted {len(extracted_trades)} individual House trade row(s) from PDFs.")
+        return extracted_trades
 
     except Exception as e:
-        print(f"[!] House Clerk XML fetch failed: {e}")
+        print(f"[!] House Clerk XML/PDF fetch failed: {e}")
         return []
 
 
 # --- LIVE MARKET QUOTE ENRICHMENT ---
 def fetch_live_quote(ticker: str) -> dict | None:
-    if not is_valid_equity_ticker(ticker) or ticker == "PTR":
+    if not is_valid_equity_ticker(ticker):
         return None
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=5d&interval=1d"
     headers = {"User-Agent": "Mozilla/5.0"}
@@ -560,7 +695,7 @@ def record_and_check_cluster(
     tx_type = (trade.get("type") or "").strip()
     asset_desc = trade.get("assetDescription") or ""
 
-    if not is_valid_equity_ticker(ticker) or ticker == "PTR":
+    if not is_valid_equity_ticker(ticker):
         return 0
     if is_excluded_asset(asset_desc):
         return 0
@@ -629,9 +764,9 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
     if allowed_chambers and chamber.lower() not in allowed_chambers:
         return False, []
 
-    is_house_index = bool(trade.get("is_house_index"))
+    is_scanned = bool(trade.get("is_scanned_pdf"))
 
-    if not is_house_index:
+    if not is_scanned:
         lower_amt, _ = parse_amount_bounds(trade.get("amount", ""))
         if lower_amt < WATCHLIST.get("min_amount", 0):
             return False, []
@@ -665,7 +800,7 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
             matched_reasons.append(f"{chamber}: {politician_name}")
 
     target_tickers = {t.strip().upper() for t in WATCHLIST.get("tickers", []) if t.strip()}
-    if target_tickers and not is_house_index:
+    if target_tickers and not is_scanned:
         hit = ticker in target_tickers
         active_checks.append(hit)
         if hit:
@@ -679,7 +814,7 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
             matched_reasons.append(f"Party: {party_code}")
 
     if not active_checks:
-        label = "House PTR PDF Filing" if is_house_index else f"All {chamber} Equities ($100,001+)"
+        label = "Scanned House PTR PDF" if is_scanned else f"All {chamber} Equities ($100,001+)"
         return True, [label]
 
     if MATCH_MODE.upper() == "ALL":
@@ -728,8 +863,8 @@ def send_discord_alert(
     link = trade.get("link") or ""
     trigger_text = ", ".join(reasons)[:256]
 
-    is_house_index = bool(trade.get("is_house_index"))
-    lower_usd, upper_usd = (0, 0) if is_house_index else parse_amount_bounds(amount)
+    is_scanned = bool(trade.get("is_scanned_pdf"))
+    lower_usd, upper_usd = (0, 0) if is_scanned else parse_amount_bounds(amount)
     is_cluster = cluster_count >= CLUSTER_MIN_MEMBERS
     is_whale = lower_usd >= WHALE_PING_MIN_AMOUNT
 
@@ -745,7 +880,7 @@ def send_discord_alert(
             est_shares = f" (~{low_sh:,}–{high_sh:,} sh)" if high_sh > low_sh else f" (~{low_sh:,} sh)"
         market_value = f"${price:,.2f} ({sign}{pct:.2f}%){est_shares}"
     else:
-        market_value = "See PDF filing" if is_house_index else "Quote unavailable"
+        market_value = "See PDF filing" if is_scanned else "Quote unavailable"
 
     committees = lookup_committees(politician)
     committee_str = ", ".join(committees) if committees else "Not in major oversight list"
@@ -785,7 +920,7 @@ def send_discord_alert(
     footer_suffix = " • Test Alert" if is_test else ""
 
     embed = {
-        "title": f"{title_prefix}Congress Disclosure — {politician} ({ticker})"[:256],
+        "title": f"{title_prefix}Congress Trade Alert — {politician} ({ticker})"[:256],
         "description": f"**Filter:** {trigger_text}{banner_block}",
         "color": get_embed_color(tx_type, is_cluster=is_cluster, is_whale=is_whale),
         "fields": fields,
@@ -825,9 +960,16 @@ def send_weekly_summary(is_test: bool = False) -> None:
 
     if not is_test:
         senate_trades = fetch_senate_efd_trades(leg_map, lookback_days=14, max_reports=30)
-        for trade in reversed(senate_trades):
+        house_trades = fetch_house_clerk_filings(leg_map, lookback_days=14, max_pdfs=30)
+        for trade in reversed(senate_trades + house_trades):
             trade_id = generate_trade_id(trade)
-            record_and_check_cluster(state, trade, "Senate", trade.get("party", ""), trade_id)
+            record_and_check_cluster(
+                state,
+                trade,
+                trade.get("chamber", "Congress"),
+                trade.get("party", ""),
+                trade_id,
+            )
         save_state(state)
 
     cutoff_ts = time.time() - (WEEKLY_SUMMARY_DAYS * 86400)
@@ -847,8 +989,8 @@ def send_weekly_summary(is_test: bool = False) -> None:
                 "disc_date": "2026-12-12",
             },
             {
-                "member": "Mark Warner",
-                "chamber": "Senate",
+                "member": "Nancy Pelosi",
+                "chamber": "House",
                 "party": "D",
                 "ticker": "MSFT",
                 "amount": "$250,001 - $500,000",
@@ -869,7 +1011,7 @@ def send_weekly_summary(is_test: bool = False) -> None:
                 weekly_buys.append(item)
 
     if not weekly_buys:
-        print(f"[✓] No Senate HTML equity purchases recorded in the last {WEEKLY_SUMMARY_DAYS} days.")
+        print(f"[✓] No congressional equity purchases recorded in the last {WEEKLY_SUMMARY_DAYS} days.")
         return
 
     ranked_buys = sorted(
@@ -881,6 +1023,8 @@ def send_weekly_summary(is_test: bool = False) -> None:
     total_count = len(ranked_buys)
     total_lower = sum(x.get("lower_usd", 0) for x in ranked_buys)
     total_upper = sum(x.get("upper_usd", 0) for x in ranked_buys)
+    senate_count = sum(1 for x in ranked_buys if x.get("chamber", "").lower() == "senate")
+    house_count = sum(1 for x in ranked_buys if x.get("chamber", "").lower() == "house")
     top_trades = ranked_buys[:WEEKLY_TOP_N]
 
     quote_cache = {}
@@ -892,7 +1036,7 @@ def send_weekly_summary(is_test: bool = False) -> None:
     leaderboard_lines = []
     for idx, item in enumerate(top_trades, start=1):
         member = item.get("member", "Unknown")
-        chamber = item.get("chamber", "Senate")
+        chamber = item.get("chamber", "Congress")
         party = item.get("party", "")
         tag = f"{chamber} · {party}" if party else chamber
         ticker = item.get("ticker", "N/A")
@@ -920,14 +1064,14 @@ def send_weekly_summary(is_test: bool = False) -> None:
     embed = {
         "title": f"{title_prefix}Weekly Congress Purchase Digest (Last {WEEKLY_SUMMARY_DAYS} Days)"[:256],
         "description": (
-            f"**Total Parsed Equity Purchases:** {total_count}\n"
+            f"**Total Equity Purchases:** {total_count} ({senate_count} Senate · {house_count} House)\n"
             f"**Est. Total Buy Volume:** {format_compact_usd(total_lower)} – {format_compact_usd(total_upper)}\n"
             f"**Most-Bought Tickers:** {hot_tickers_str}\n\n"
             f"### 🏆 Top {len(top_trades)} Largest Disclosed Purchases\n"
             f"{leaderboard_text}"
         )[:4096],
         "color": 0x2ECC71,
-        "footer": {"text": f"Official U.S. Senate eFD Digest • Period ending {end_date}"},
+        "footer": {"text": f"Official U.S. Senate & House STOCK Act Digest • Period ending {end_date}"},
     }
 
     if DISCORD_WEBHOOK_URL:
@@ -946,8 +1090,8 @@ def replay_latest_trades(limit: int = 5) -> None:
     leg_map = get_legislator_directory(state)
 
     senate_trades = fetch_senate_efd_trades(leg_map, lookback_days=30, max_reports=30)
-    house_filings = fetch_house_clerk_filings(leg_map, lookback_days=14)
-    combined = senate_trades + house_filings
+    house_trades = fetch_house_clerk_filings(leg_map, lookback_days=30, max_pdfs=30)
+    combined = senate_trades + house_trades
 
     all_recent = []
     for trade in combined:
@@ -961,7 +1105,7 @@ def replay_latest_trades(limit: int = 5) -> None:
 
     all_recent.sort(key=lambda x: x[0].get("disclosureDate") or "", reverse=True)
     to_send = all_recent[:limit]
-    print(f"[✓] Sending {len(to_send)} real official .gov disclosure(s) to Discord...")
+    print(f"[✓] Sending {len(to_send)} real official .gov trade(s) to Discord...")
 
     for trade, reasons in reversed(to_send):
         send_discord_alert(
@@ -1001,8 +1145,8 @@ def check_for_new_trades() -> None:
     leg_map = get_legislator_directory(state)
 
     senate_trades = fetch_senate_efd_trades(leg_map, lookback_days=14, max_reports=25)
-    house_filings = fetch_house_clerk_filings(leg_map, lookback_days=14)
-    trades = senate_trades + house_filings
+    house_trades = fetch_house_clerk_filings(leg_map, lookback_days=14, max_pdfs=25)
+    trades = senate_trades + house_trades
 
     if not trades:
         print("[!] No official disclosures fetched this run.")
@@ -1037,7 +1181,7 @@ def check_for_new_trades() -> None:
     save_state(state)
 
     if first_run:
-        print(f"[✓] Initialized state with {len(state['seen_ids'])} existing official filings.")
+        print(f"[✓] Initialized state with {len(state['seen_ids'])} existing official trades.")
     else:
         print(f"[✓] Poll complete. Total Discord alerts sent: {total_alerts}")
 
@@ -1050,7 +1194,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.replay > 0:
-        print(f"Replaying top {args.replay} real official .gov disclosures...")
+        print(f"Replaying top {args.replay} real official .gov trades...")
         replay_latest_trades(limit=args.replay)
     elif args.weekly_summary:
         print("Generating weekly Congress purchase summary...")
@@ -1059,5 +1203,5 @@ if __name__ == "__main__":
         print("Running in --test mode...")
         run_test_alert()
     else:
-        print("Checking official U.S. Senate eFD + House Clerk disclosures...")
+        print("Checking official U.S. Senate eFD + House Clerk PDFs...")
         check_for_new_trades()
