@@ -181,7 +181,10 @@
     "5cee4337c3f82524b29952c26ff512d02f97518308caa0cece4fe496937e661a",
     "1959a2d3cc56cf94f0db0871ec59b10fa431e1069bf867c7b407e036f0f75138",
     "9f7a7a385a126c9eab030fee91644af76827e64fd2e1c991066a6d64f61b0f14",
-    "b4f499dc3b4d2b490a7c5ea1902def7f045ca7ca0bda8d63a982d44f2c1f1b34"
+    "b4f499dc3b4d2b490a7c5ea1902def7f045ca7ca0bda8d63a982d44f2c1f1b34",
+    "725c126d5a322dffd89dd8f1b2873b3ef6681c8d01af4a0665ba678230391410",
+    "5ef3fe01a736c821ab7243f62b5dd38ad6b346aa4aa187c9a60d42348cdc3b5a",
+    "914446994616a20a899d9e728f0c4e51861dbb4e5c848d24d154f39c87cee04a"
   ],
   "legislator_cache": {
     "updated_at": 0,
@@ -1125,6 +1128,20 @@
       "disc_date": "2026-12-15",
       "date": "2026-12-15",
       "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
+    },
+    {
+      "trade_id": "914446994616a20a899d9e728f0c4e51861dbb4e5c848d24d154f39c87cee04a",
+      "ticker": "GOOGL",
+      "member": "Grace Meng",
+      "chamber": "House",
+      "party": "",
+      "amount": "$1,001 - $15,000",
+      "lower_usd": 1001,
+      "upper_usd": 15000,
+      "tx_date": "2026-11-20",
+      "disc_date": "2026-12-16",
+      "date": "2026-12-16",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf"
     }
   ]
 }
