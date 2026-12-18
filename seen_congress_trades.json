@@ -184,7 +184,14 @@
     "b4f499dc3b4d2b490a7c5ea1902def7f045ca7ca0bda8d63a982d44f2c1f1b34",
     "725c126d5a322dffd89dd8f1b2873b3ef6681c8d01af4a0665ba678230391410",
     "5ef3fe01a736c821ab7243f62b5dd38ad6b346aa4aa187c9a60d42348cdc3b5a",
-    "914446994616a20a899d9e728f0c4e51861dbb4e5c848d24d154f39c87cee04a"
+    "914446994616a20a899d9e728f0c4e51861dbb4e5c848d24d154f39c87cee04a",
+    "e092d5445f700c9abb29cc8e8f03da79afa64a821ca1958b526d438993812ed0",
+    "0eee6ae652e201029700df7978b2a09391a431f3bc5ba71b634798ee104fb6ea",
+    "f183c01238f9c775a74b1b2c6bb167575b27d1fb2809c34d68b056c84a971101",
+    "778a731b1139e892a2bac51c2d78a86c649970e791319a633ab1f25d8315e6c7",
+    "8ec95b3ff20fbc9d40f4ecfd76b1c9d9bd3f68a3e470d4abcd7de1a2532e000f",
+    "4195d566d3331557a52b96909853b4ecffe37e8e66be2cf718b252d767bb40ec",
+    "3fb31e558927b30ffe67c73b00f29bd9047ab45968a19b92180ef671347cf9ab"
   ],
   "legislator_cache": {
     "updated_at": 0,
@@ -1142,6 +1149,48 @@
       "disc_date": "2026-12-16",
       "date": "2026-12-16",
       "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf"
+    },
+    {
+      "trade_id": "e092d5445f700c9abb29cc8e8f03da79afa64a821ca1958b526d438993812ed0",
+      "ticker": "TLN",
+      "member": "Thomas H. Kean",
+      "chamber": "House",
+      "party": "",
+      "amount": "$1,001 - $15,000",
+      "lower_usd": 1001,
+      "upper_usd": 15000,
+      "tx_date": "2026-11-10",
+      "disc_date": "2026-12-17",
+      "date": "2026-12-17",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf"
+    },
+    {
+      "trade_id": "778a731b1139e892a2bac51c2d78a86c649970e791319a633ab1f25d8315e6c7",
+      "ticker": "MTZ",
+      "member": "Thomas H. Kean",
+      "chamber": "House",
+      "party": "",
+      "amount": "$1,001 - $15,000",
+      "lower_usd": 1001,
+      "upper_usd": 15000,
+      "tx_date": "2026-11-03",
+      "disc_date": "2026-12-17",
+      "date": "2026-12-17",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf"
+    },
+    {
+      "trade_id": "3fb31e558927b30ffe67c73b00f29bd9047ab45968a19b92180ef671347cf9ab",
+      "ticker": "AKAM",
+      "member": "Thomas H. Kean",
+      "chamber": "House",
+      "party": "",
+      "amount": "$1,001 - $15,000",
+      "lower_usd": 1001,
+      "upper_usd": 15000,
+      "tx_date": "2026-11-25",
+      "disc_date": "2026-12-17",
+      "date": "2026-12-17",
+      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf"
     }
   ]
 }
