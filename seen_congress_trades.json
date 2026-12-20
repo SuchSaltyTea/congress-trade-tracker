@@ -193,9 +193,6835 @@
     "4195d566d3331557a52b96909853b4ecffe37e8e66be2cf718b252d767bb40ec",
     "3fb31e558927b30ffe67c73b00f29bd9047ab45968a19b92180ef671347cf9ab"
   ],
+  "processed_house_doc_ids": [
+    "20038013",
+    "20038047",
+    "20021826",
+    "20037968",
+    "20038024",
+    "20038026",
+    "20037978",
+    "20038054",
+    "20037982",
+    "20037936",
+    "20038041",
+    "20037991",
+    "20036867",
+    "9116437",
+    "20038015",
+    "20037975",
+    "20037974",
+    "20037940",
+    "20037942",
+    "20037987"
+  ],
   "legislator_cache": {
-    "updated_at": 0,
-    "map": {}
+    "updated_at": 1797789407.4922726,
+    "map": {
+      "maria cantwell": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "WA",
+        "bioguide": "C000127"
+      },
+      "amy klobuchar": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MN",
+        "bioguide": "K000367"
+      },
+      "bernard sanders": {
+        "party": "I",
+        "chamber": "Senate",
+        "district": "VT",
+        "bioguide": "S000033"
+      },
+      "sheldon whitehouse": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "RI",
+        "bioguide": "W000802"
+      },
+      "john barrasso": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WY",
+        "bioguide": "B001261"
+      },
+      "roger f. wicker": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MS",
+        "bioguide": "W000437"
+      },
+      "roger wicker": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MS",
+        "bioguide": "W000437"
+      },
+      "susan m. collins": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ME",
+        "bioguide": "C001035"
+      },
+      "susan collins": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ME",
+        "bioguide": "C001035"
+      },
+      "john cornyn": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "TX",
+        "bioguide": "C001056"
+      },
+      "richard j. durbin": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "IL",
+        "bioguide": "D000563"
+      },
+      "richard durbin": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "IL",
+        "bioguide": "D000563"
+      },
+      "mitch mcconnell": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "KY",
+        "bioguide": "M000355"
+      },
+      "jeff merkley": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "OR",
+        "bioguide": "M001176"
+      },
+      "jack reed": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "RI",
+        "bioguide": "R000122"
+      },
+      "john reed": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "RI",
+        "bioguide": "R000122"
+      },
+      "james e. risch": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ID",
+        "bioguide": "R000584"
+      },
+      "james risch": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ID",
+        "bioguide": "R000584"
+      },
+      "jeanne shaheen": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NH",
+        "bioguide": "S001181"
+      },
+      "mark r. warner": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "VA",
+        "bioguide": "W000805"
+      },
+      "mark warner": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "VA",
+        "bioguide": "W000805"
+      },
+      "kirsten e. gillibrand": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NY",
+        "bioguide": "G000555"
+      },
+      "kirsten gillibrand": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NY",
+        "bioguide": "G000555"
+      },
+      "christopher a. coons": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "DE",
+        "bioguide": "C001088"
+      },
+      "christopher coons": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "DE",
+        "bioguide": "C001088"
+      },
+      "robert b. aderholt": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL04",
+        "bioguide": "A000055"
+      },
+      "robert aderholt": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL04",
+        "bioguide": "A000055"
+      },
+      "tammy baldwin": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "WI",
+        "bioguide": "B001230"
+      },
+      "michael f. bennet": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CO",
+        "bioguide": "B001267"
+      },
+      "michael bennet": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CO",
+        "bioguide": "B001267"
+      },
+      "gus m. bilirakis": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL12",
+        "bioguide": "B001257"
+      },
+      "gus bilirakis": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL12",
+        "bioguide": "B001257"
+      },
+      "sanford d. bishop, jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA02",
+        "bioguide": "B000490"
+      },
+      "sanford bishop": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA02",
+        "bioguide": "B000490"
+      },
+      "marsha blackburn": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "TN",
+        "bioguide": "B001243"
+      },
+      "richard blumenthal": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CT",
+        "bioguide": "B001277"
+      },
+      "john boozman": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "AR",
+        "bioguide": "B001236"
+      },
+      "vern buchanan": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL16",
+        "bioguide": "B001260"
+      },
+      "ken calvert": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA41",
+        "bioguide": "C000059"
+      },
+      "shelley moore capito": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WV",
+        "bioguide": "C001047"
+      },
+      "shelley capito": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WV",
+        "bioguide": "C001047"
+      },
+      "andr\u00e9 carson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IN07",
+        "bioguide": "C001072"
+      },
+      "john r. carter": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX31",
+        "bioguide": "C001051"
+      },
+      "john carter": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX31",
+        "bioguide": "C001051"
+      },
+      "bill cassidy": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "LA",
+        "bioguide": "C001075"
+      },
+      "kathy castor": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL14",
+        "bioguide": "C001066"
+      },
+      "judy chu": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA28",
+        "bioguide": "C001080"
+      },
+      "yvette d. clarke": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY09",
+        "bioguide": "C001067"
+      },
+      "yvette clarke": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY09",
+        "bioguide": "C001067"
+      },
+      "emanuel cleaver": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MO05",
+        "bioguide": "C001061"
+      },
+      "james e. clyburn": {
+        "party": "D",
+        "chamber": "House",
+        "district": "SC06",
+        "bioguide": "C000537"
+      },
+      "james clyburn": {
+        "party": "D",
+        "chamber": "House",
+        "district": "SC06",
+        "bioguide": "C000537"
+      },
+      "steve cohen": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TN09",
+        "bioguide": "C001068"
+      },
+      "tom cole": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OK04",
+        "bioguide": "C001053"
+      },
+      "jim costa": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA21",
+        "bioguide": "C001059"
+      },
+      "joe courtney": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT02",
+        "bioguide": "C001069"
+      },
+      "mike crapo": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ID",
+        "bioguide": "C000880"
+      },
+      "michael crapo": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ID",
+        "bioguide": "C000880"
+      },
+      "eric a. \"rick\" crawford": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AR01",
+        "bioguide": "C001087"
+      },
+      "eric crawford": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AR01",
+        "bioguide": "C001087"
+      },
+      "henry cuellar": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX28",
+        "bioguide": "C001063"
+      },
+      "danny k. davis": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL07",
+        "bioguide": "D000096"
+      },
+      "danny davis": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL07",
+        "bioguide": "D000096"
+      },
+      "diana degette": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CO01",
+        "bioguide": "D000197"
+      },
+      "rosa l. delauro": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT03",
+        "bioguide": "D000216"
+      },
+      "rosa delauro": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT03",
+        "bioguide": "D000216"
+      },
+      "scott desjarlais": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN04",
+        "bioguide": "D000616"
+      },
+      "mario diaz-balart": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL26",
+        "bioguide": "D000600"
+      },
+      "lloyd doggett": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX37",
+        "bioguide": "D000399"
+      },
+      "charles j. \"chuck\" fleischmann": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN03",
+        "bioguide": "F000459"
+      },
+      "charles fleischmann": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN03",
+        "bioguide": "F000459"
+      },
+      "virginia foxx": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC05",
+        "bioguide": "F000450"
+      },
+      "john garamendi": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA08",
+        "bioguide": "G000559"
+      },
+      "paul a. gosar": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ09",
+        "bioguide": "G000565"
+      },
+      "paul gosar": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ09",
+        "bioguide": "G000565"
+      },
+      "chuck grassley": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "IA",
+        "bioguide": "G000386"
+      },
+      "charles grassley": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "IA",
+        "bioguide": "G000386"
+      },
+      "sam graves": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MO06",
+        "bioguide": "G000546"
+      },
+      "al green": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX09",
+        "bioguide": "G000553"
+      },
+      "h. morgan griffith": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA09",
+        "bioguide": "G000568"
+      },
+      "h. griffith": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA09",
+        "bioguide": "G000568"
+      },
+      "brett guthrie": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KY02",
+        "bioguide": "G000558"
+      },
+      "andy harris": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MD01",
+        "bioguide": "H001052"
+      },
+      "martin heinrich": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NM",
+        "bioguide": "H001046"
+      },
+      "james a. himes": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT04",
+        "bioguide": "H001047"
+      },
+      "james himes": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT04",
+        "bioguide": "H001047"
+      },
+      "mazie k. hirono": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "HI",
+        "bioguide": "H001042"
+      },
+      "mazie hirono": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "HI",
+        "bioguide": "H001042"
+      },
+      "john hoeven": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ND",
+        "bioguide": "H001061"
+      },
+      "steny h. hoyer": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD05",
+        "bioguide": "H000874"
+      },
+      "steny hoyer": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD05",
+        "bioguide": "H000874"
+      },
+      "bill huizenga": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI04",
+        "bioguide": "H001058"
+      },
+      "henry c. \"hank\" johnson, jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA04",
+        "bioguide": "J000288"
+      },
+      "henry johnson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA04",
+        "bioguide": "J000288"
+      },
+      "ron johnson": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WI",
+        "bioguide": "J000293"
+      },
+      "jim jordan": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH04",
+        "bioguide": "J000289"
+      },
+      "marcy kaptur": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OH09",
+        "bioguide": "K000009"
+      },
+      "william r. keating": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA09",
+        "bioguide": "K000375"
+      },
+      "william keating": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA09",
+        "bioguide": "K000375"
+      },
+      "mike kelly": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA16",
+        "bioguide": "K000376"
+      },
+      "james lankford": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "OK",
+        "bioguide": "L000575"
+      },
+      "rick larsen": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA02",
+        "bioguide": "L000560"
+      },
+      "john b. larson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT01",
+        "bioguide": "L000557"
+      },
+      "john larson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT01",
+        "bioguide": "L000557"
+      },
+      "robert e. latta": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH05",
+        "bioguide": "L000566"
+      },
+      "robert latta": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH05",
+        "bioguide": "L000566"
+      },
+      "mike lee": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "UT",
+        "bioguide": "L000577"
+      },
+      "zoe lofgren": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA18",
+        "bioguide": "L000397"
+      },
+      "frank d. lucas": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OK03",
+        "bioguide": "L000491"
+      },
+      "frank lucas": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OK03",
+        "bioguide": "L000491"
+      },
+      "ben ray luj\u00e1n": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NM",
+        "bioguide": "L000570"
+      },
+      "ben luj\u00e1n": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NM",
+        "bioguide": "L000570"
+      },
+      "stephen f. lynch": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA08",
+        "bioguide": "L000562"
+      },
+      "stephen lynch": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA08",
+        "bioguide": "L000562"
+      },
+      "edward j. markey": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MA",
+        "bioguide": "M000133"
+      },
+      "edward markey": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MA",
+        "bioguide": "M000133"
+      },
+      "doris o. matsui": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA07",
+        "bioguide": "M001163"
+      },
+      "doris matsui": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA07",
+        "bioguide": "M001163"
+      },
+      "michael t. mccaul": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX10",
+        "bioguide": "M001157"
+      },
+      "michael mccaul": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX10",
+        "bioguide": "M001157"
+      },
+      "tom mcclintock": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA05",
+        "bioguide": "M001177"
+      },
+      "betty mccollum": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MN04",
+        "bioguide": "M001143"
+      },
+      "james p. mcgovern": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA02",
+        "bioguide": "M000312"
+      },
+      "james mcgovern": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA02",
+        "bioguide": "M000312"
+      },
+      "gregory w. meeks": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY05",
+        "bioguide": "M001137"
+      },
+      "gregory meeks": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY05",
+        "bioguide": "M001137"
+      },
+      "gwen moore": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WI04",
+        "bioguide": "M001160"
+      },
+      "jerry moran": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "KS",
+        "bioguide": "M000934"
+      },
+      "lisa murkowski": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "AK",
+        "bioguide": "M001153"
+      },
+      "christopher murphy": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CT",
+        "bioguide": "M001169"
+      },
+      "patty murray": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "WA",
+        "bioguide": "M001111"
+      },
+      "jerrold nadler": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY12",
+        "bioguide": "N000002"
+      },
+      "richard e. neal": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA01",
+        "bioguide": "N000015"
+      },
+      "richard neal": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA01",
+        "bioguide": "N000015"
+      },
+      "eleanor holmes norton": {
+        "party": "D",
+        "chamber": "House",
+        "district": "DC00",
+        "bioguide": "N000147"
+      },
+      "eleanor norton": {
+        "party": "D",
+        "chamber": "House",
+        "district": "DC00",
+        "bioguide": "N000147"
+      },
+      "frank pallone, jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ06",
+        "bioguide": "P000034"
+      },
+      "frank pallone": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ06",
+        "bioguide": "P000034"
+      },
+      "rand paul": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "KY",
+        "bioguide": "P000603"
+      },
+      "nancy pelosi": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA11",
+        "bioguide": "P000197"
+      },
+      "gary c. peters": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MI",
+        "bioguide": "P000595"
+      },
+      "gary peters": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MI",
+        "bioguide": "P000595"
+      },
+      "chellie pingree": {
+        "party": "D",
+        "chamber": "House",
+        "district": "ME01",
+        "bioguide": "P000597"
+      },
+      "mike quigley": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL05",
+        "bioguide": "Q000023"
+      },
+      "harold rogers": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KY05",
+        "bioguide": "R000395"
+      },
+      "mike rogers": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL03",
+        "bioguide": "R000575"
+      },
+      "steve scalise": {
+        "party": "R",
+        "chamber": "House",
+        "district": "LA01",
+        "bioguide": "S001176"
+      },
+      "janice d. schakowsky": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL09",
+        "bioguide": "S001145"
+      },
+      "janice schakowsky": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL09",
+        "bioguide": "S001145"
+      },
+      "adam b. schiff": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CA",
+        "bioguide": "S001150"
+      },
+      "adam schiff": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CA",
+        "bioguide": "S001150"
+      },
+      "charles e. schumer": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NY",
+        "bioguide": "S000148"
+      },
+      "charles schumer": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NY",
+        "bioguide": "S000148"
+      },
+      "david schweikert": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ01",
+        "bioguide": "S001183"
+      },
+      "austin scott": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA08",
+        "bioguide": "S001189"
+      },
+      "robert c. \"bobby\" scott": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA03",
+        "bioguide": "S000185"
+      },
+      "robert scott": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA03",
+        "bioguide": "S000185"
+      },
+      "tim scott": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "SC",
+        "bioguide": "S001184"
+      },
+      "terri a. sewell": {
+        "party": "D",
+        "chamber": "House",
+        "district": "AL07",
+        "bioguide": "S001185"
+      },
+      "terri sewell": {
+        "party": "D",
+        "chamber": "House",
+        "district": "AL07",
+        "bioguide": "S001185"
+      },
+      "brad sherman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA32",
+        "bioguide": "S000344"
+      },
+      "michael k. simpson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "ID02",
+        "bioguide": "S001148"
+      },
+      "michael simpson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "ID02",
+        "bioguide": "S001148"
+      },
+      "adam smith": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA09",
+        "bioguide": "S000510"
+      },
+      "adrian smith": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NE03",
+        "bioguide": "S001172"
+      },
+      "christopher h. smith": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NJ04",
+        "bioguide": "S000522"
+      },
+      "christopher smith": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NJ04",
+        "bioguide": "S000522"
+      },
+      "linda t. s\u00e1nchez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA38",
+        "bioguide": "S001156"
+      },
+      "linda s\u00e1nchez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA38",
+        "bioguide": "S001156"
+      },
+      "bennie g. thompson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MS02",
+        "bioguide": "T000193"
+      },
+      "bennie thompson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MS02",
+        "bioguide": "T000193"
+      },
+      "mike thompson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA04",
+        "bioguide": "T000460"
+      },
+      "glenn thompson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA15",
+        "bioguide": "T000467"
+      },
+      "john thune": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "SD",
+        "bioguide": "T000250"
+      },
+      "paul tonko": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY20",
+        "bioguide": "T000469"
+      },
+      "michael r. turner": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH10",
+        "bioguide": "T000463"
+      },
+      "michael turner": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH10",
+        "bioguide": "T000463"
+      },
+      "chris van hollen": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MD",
+        "bioguide": "V000128"
+      },
+      "nydia m. vel\u00e1zquez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY07",
+        "bioguide": "V000081"
+      },
+      "nydia vel\u00e1zquez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY07",
+        "bioguide": "V000081"
+      },
+      "tim walberg": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI05",
+        "bioguide": "W000798"
+      },
+      "debbie wasserman schultz": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL25",
+        "bioguide": "W000797"
+      },
+      "maxine waters": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA43",
+        "bioguide": "W000187"
+      },
+      "daniel webster": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL11",
+        "bioguide": "W000806"
+      },
+      "peter welch": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "VT",
+        "bioguide": "W000800"
+      },
+      "joe wilson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SC02",
+        "bioguide": "W000795"
+      },
+      "frederica s. wilson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL24",
+        "bioguide": "W000808"
+      },
+      "frederica wilson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL24",
+        "bioguide": "W000808"
+      },
+      "robert j. wittman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA01",
+        "bioguide": "W000804"
+      },
+      "robert wittman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA01",
+        "bioguide": "W000804"
+      },
+      "steve womack": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AR03",
+        "bioguide": "W000809"
+      },
+      "ron wyden": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "OR",
+        "bioguide": "W000779"
+      },
+      "todd young": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "IN",
+        "bioguide": "Y000064"
+      },
+      "mark e. amodei": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NV02",
+        "bioguide": "A000369"
+      },
+      "mark amodei": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NV02",
+        "bioguide": "A000369"
+      },
+      "suzanne bonamici": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OR01",
+        "bioguide": "B001278"
+      },
+      "suzan k. delbene": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA01",
+        "bioguide": "D000617"
+      },
+      "suzan delbene": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA01",
+        "bioguide": "D000617"
+      },
+      "thomas massie": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KY04",
+        "bioguide": "M001184"
+      },
+      "brian schatz": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "HI",
+        "bioguide": "S001194"
+      },
+      "bill foster": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL11",
+        "bioguide": "F000454"
+      },
+      "dina titus": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NV01",
+        "bioguide": "T000468"
+      },
+      "tom cotton": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "AR",
+        "bioguide": "C001095"
+      },
+      "jared huffman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA02",
+        "bioguide": "H001068"
+      },
+      "ami bera": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA06",
+        "bioguide": "B001287"
+      },
+      "julia brownley": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA26",
+        "bioguide": "B001285"
+      },
+      "raul ruiz": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA25",
+        "bioguide": "R000599"
+      },
+      "mark takano": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA39",
+        "bioguide": "T000472"
+      },
+      "juan vargas": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA52",
+        "bioguide": "V000130"
+      },
+      "scott h. peters": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA50",
+        "bioguide": "P000608"
+      },
+      "scott peters": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA50",
+        "bioguide": "P000608"
+      },
+      "lois frankel": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL22",
+        "bioguide": "F000462"
+      },
+      "tammy duckworth": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "IL",
+        "bioguide": "D000622"
+      },
+      "andy barr": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KY06",
+        "bioguide": "B001282"
+      },
+      "garland barr": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KY06",
+        "bioguide": "B001282"
+      },
+      "elizabeth warren": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MA",
+        "bioguide": "W000817"
+      },
+      "angus s. king, jr.": {
+        "party": "I",
+        "chamber": "Senate",
+        "district": "ME",
+        "bioguide": "K000383"
+      },
+      "angus king": {
+        "party": "I",
+        "chamber": "Senate",
+        "district": "ME",
+        "bioguide": "K000383"
+      },
+      "ann wagner": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MO02",
+        "bioguide": "W000812"
+      },
+      "steve daines": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MT",
+        "bioguide": "D000618"
+      },
+      "richard hudson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC09",
+        "bioguide": "H001067"
+      },
+      "kevin cramer": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "ND",
+        "bioguide": "C001096"
+      },
+      "deb fischer": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "NE",
+        "bioguide": "F000463"
+      },
+      "grace meng": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY06",
+        "bioguide": "M001188"
+      },
+      "hakeem s. jeffries": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY08",
+        "bioguide": "J000294"
+      },
+      "hakeem jeffries": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY08",
+        "bioguide": "J000294"
+      },
+      "joyce beatty": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OH03",
+        "bioguide": "B001281"
+      },
+      "david p. joyce": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH14",
+        "bioguide": "J000295"
+      },
+      "david joyce": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH14",
+        "bioguide": "J000295"
+      },
+      "scott perry": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA10",
+        "bioguide": "P000605"
+      },
+      "ted cruz": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "TX",
+        "bioguide": "C001098"
+      },
+      "randy k. weber, sr.": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX14",
+        "bioguide": "W000814"
+      },
+      "randy weber": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX14",
+        "bioguide": "W000814"
+      },
+      "joaquin castro": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX20",
+        "bioguide": "C001091"
+      },
+      "roger williams": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX25",
+        "bioguide": "W000816"
+      },
+      "marc a. veasey": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX33",
+        "bioguide": "V000131"
+      },
+      "marc veasey": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX33",
+        "bioguide": "V000131"
+      },
+      "tim kaine": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "VA",
+        "bioguide": "K000384"
+      },
+      "timothy kaine": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "VA",
+        "bioguide": "K000384"
+      },
+      "mark pocan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WI02",
+        "bioguide": "P000607"
+      },
+      "robin l. kelly": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL02",
+        "bioguide": "K000385"
+      },
+      "robin kelly": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL02",
+        "bioguide": "K000385"
+      },
+      "jason smith": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MO08",
+        "bioguide": "S001195"
+      },
+      "cory a. booker": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NJ",
+        "bioguide": "B001288"
+      },
+      "cory booker": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NJ",
+        "bioguide": "B001288"
+      },
+      "katherine m. clark": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA05",
+        "bioguide": "C001101"
+      },
+      "katherine clark": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA05",
+        "bioguide": "C001101"
+      },
+      "donald norcross": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ01",
+        "bioguide": "N000188"
+      },
+      "alma s. adams": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC12",
+        "bioguide": "A000370"
+      },
+      "alma adams": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC12",
+        "bioguide": "A000370"
+      },
+      "gary j. palmer": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL06",
+        "bioguide": "P000609"
+      },
+      "gary palmer": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL06",
+        "bioguide": "P000609"
+      },
+      "j. french hill": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AR02",
+        "bioguide": "H001072"
+      },
+      "j. hill": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AR02",
+        "bioguide": "H001072"
+      },
+      "bruce westerman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AR04",
+        "bioguide": "W000821"
+      },
+      "ruben gallego": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "AZ",
+        "bioguide": "G000574"
+      },
+      "mark desaulnier": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA10",
+        "bioguide": "D000623"
+      },
+      "pete aguilar": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA33",
+        "bioguide": "A000371"
+      },
+      "ted lieu": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA36",
+        "bioguide": "L000582"
+      },
+      "norma j. torres": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA35",
+        "bioguide": "T000474"
+      },
+      "norma torres": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA35",
+        "bioguide": "T000474"
+      },
+      "earl l. \"buddy\" carter": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA01",
+        "bioguide": "C001103"
+      },
+      "earl carter": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA01",
+        "bioguide": "C001103"
+      },
+      "barry loudermilk": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA11",
+        "bioguide": "L000583"
+      },
+      "rick w. allen": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA12",
+        "bioguide": "A000372"
+      },
+      "rick allen": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA12",
+        "bioguide": "A000372"
+      },
+      "mike bost": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IL12",
+        "bioguide": "B001295"
+      },
+      "seth moulton": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA06",
+        "bioguide": "M001196"
+      },
+      "john r. moolenaar": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI02",
+        "bioguide": "M001194"
+      },
+      "john moolenaar": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI02",
+        "bioguide": "M001194"
+      },
+      "debbie dingell": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI06",
+        "bioguide": "D000624"
+      },
+      "tom emmer": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MN06",
+        "bioguide": "E000294"
+      },
+      "david rouzer": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC07",
+        "bioguide": "R000603"
+      },
+      "bonnie watson coleman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ12",
+        "bioguide": "W000822"
+      },
+      "elise m. stefanik": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY21",
+        "bioguide": "S001196"
+      },
+      "elise stefanik": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY21",
+        "bioguide": "S001196"
+      },
+      "brendan f. boyle": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA02",
+        "bioguide": "B001296"
+      },
+      "brendan boyle": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA02",
+        "bioguide": "B001296"
+      },
+      "brian babin": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX36",
+        "bioguide": "B001291"
+      },
+      "donald s. beyer, jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA08",
+        "bioguide": "B001292"
+      },
+      "donald beyer": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA08",
+        "bioguide": "B001292"
+      },
+      "stacey e. plaskett": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VI00",
+        "bioguide": "P000610"
+      },
+      "stacey plaskett": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VI00",
+        "bioguide": "P000610"
+      },
+      "dan newhouse": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WA04",
+        "bioguide": "N000189"
+      },
+      "glenn grothman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WI06",
+        "bioguide": "G000576"
+      },
+      "aumua amata coleman radewagen": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AS00",
+        "bioguide": "R000600"
+      },
+      "aumua amata radewagen": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AS00",
+        "bioguide": "R000600"
+      },
+      "dan sullivan": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "AK",
+        "bioguide": "S001198"
+      },
+      "joni ernst": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "IA",
+        "bioguide": "E000295"
+      },
+      "thom tillis": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "NC",
+        "bioguide": "T000476"
+      },
+      "mike rounds": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "SD",
+        "bioguide": "R000605"
+      },
+      "trent kelly": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MS01",
+        "bioguide": "K000388"
+      },
+      "darin lahood": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IL16",
+        "bioguide": "L000585"
+      },
+      "warren davidson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH08",
+        "bioguide": "D000626"
+      },
+      "james comer": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KY01",
+        "bioguide": "C001108"
+      },
+      "dwight evans": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA03",
+        "bioguide": "E000296"
+      },
+      "john kennedy": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "LA",
+        "bioguide": "K000393"
+      },
+      "margaret wood hassan": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NH",
+        "bioguide": "H001076"
+      },
+      "margaret hassan": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NH",
+        "bioguide": "H001076"
+      },
+      "catherine cortez masto": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NV",
+        "bioguide": "C001113"
+      },
+      "bradley scott schneider": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL10",
+        "bioguide": "S001190"
+      },
+      "bradley schneider": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL10",
+        "bioguide": "S001190"
+      },
+      "andy biggs": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ05",
+        "bioguide": "B001302"
+      },
+      "ro khanna": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA17",
+        "bioguide": "K000389"
+      },
+      "jimmy panetta": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA19",
+        "bioguide": "P000613"
+      },
+      "salud o. carbajal": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA24",
+        "bioguide": "C001112"
+      },
+      "salud carbajal": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA24",
+        "bioguide": "C001112"
+      },
+      "nanette diaz barrag\u00e1n": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA44",
+        "bioguide": "B001300"
+      },
+      "nanette barrag\u00e1n": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA44",
+        "bioguide": "B001300"
+      },
+      "j. luis correa": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA46",
+        "bioguide": "C001110"
+      },
+      "j. correa": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA46",
+        "bioguide": "C001110"
+      },
+      "lisa blunt rochester": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "DE",
+        "bioguide": "B001303"
+      },
+      "neal p. dunn": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL02",
+        "bioguide": "D000628"
+      },
+      "neal dunn": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL02",
+        "bioguide": "D000628"
+      },
+      "john h. rutherford": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL05",
+        "bioguide": "R000609"
+      },
+      "john rutherford": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL05",
+        "bioguide": "R000609"
+      },
+      "darren soto": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL09",
+        "bioguide": "S001200"
+      },
+      "brian j. mast": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL21",
+        "bioguide": "M001199"
+      },
+      "brian mast": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL21",
+        "bioguide": "M001199"
+      },
+      "raja krishnamoorthi": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL08",
+        "bioguide": "K000391"
+      },
+      "jim banks": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "IN",
+        "bioguide": "B001299"
+      },
+      "roger marshall": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "KS",
+        "bioguide": "M001198"
+      },
+      "clay higgins": {
+        "party": "R",
+        "chamber": "House",
+        "district": "LA03",
+        "bioguide": "H001077"
+      },
+      "mike johnson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "LA04",
+        "bioguide": "J000299"
+      },
+      "jamie raskin": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD08",
+        "bioguide": "R000606"
+      },
+      "jack bergman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI01",
+        "bioguide": "B001301"
+      },
+      "ted budd": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "NC",
+        "bioguide": "B001305"
+      },
+      "don bacon": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NE02",
+        "bioguide": "B001298"
+      },
+      "josh gottheimer": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ05",
+        "bioguide": "G000583"
+      },
+      "jacky rosen": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NV",
+        "bioguide": "R000608"
+      },
+      "adriano espaillat": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY13",
+        "bioguide": "E000297"
+      },
+      "brian k. fitzpatrick": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA01",
+        "bioguide": "F000466"
+      },
+      "brian fitzpatrick": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA01",
+        "bioguide": "F000466"
+      },
+      "lloyd smucker": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA11",
+        "bioguide": "S001199"
+      },
+      "david kustoff": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN08",
+        "bioguide": "K000392"
+      },
+      "vicente gonzalez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX34",
+        "bioguide": "G000581"
+      },
+      "jodey c. arrington": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX19",
+        "bioguide": "A000375"
+      },
+      "jodey arrington": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX19",
+        "bioguide": "A000375"
+      },
+      "pramila jayapal": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA07",
+        "bioguide": "J000298"
+      },
+      "ron estes": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KS04",
+        "bioguide": "E000298"
+      },
+      "ralph norman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SC05",
+        "bioguide": "N000190"
+      },
+      "jimmy gomez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA34",
+        "bioguide": "G000585"
+      },
+      "john r. curtis": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "UT",
+        "bioguide": "C001114"
+      },
+      "john curtis": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "UT",
+        "bioguide": "C001114"
+      },
+      "tina smith": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MN",
+        "bioguide": "S001203"
+      },
+      "cindy hyde-smith": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MS",
+        "bioguide": "H001079"
+      },
+      "michael cloud": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX27",
+        "bioguide": "C001115"
+      },
+      "troy balderson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH12",
+        "bioguide": "B001306"
+      },
+      "kevin hern": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "OK",
+        "bioguide": "H001082"
+      },
+      "joseph d. morelle": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY25",
+        "bioguide": "M001206"
+      },
+      "joseph morelle": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY25",
+        "bioguide": "M001206"
+      },
+      "mary gay scanlon": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA05",
+        "bioguide": "S001205"
+      },
+      "mary scanlon": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA05",
+        "bioguide": "S001205"
+      },
+      "ed case": {
+        "party": "D",
+        "chamber": "House",
+        "district": "HI01",
+        "bioguide": "C001055"
+      },
+      "steven horsford": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NV04",
+        "bioguide": "H001066"
+      },
+      "greg stanton": {
+        "party": "D",
+        "chamber": "House",
+        "district": "AZ04",
+        "bioguide": "S001211"
+      },
+      "josh harder": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA09",
+        "bioguide": "H001090"
+      },
+      "mike levin": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA49",
+        "bioguide": "L000593"
+      },
+      "joe neguse": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CO02",
+        "bioguide": "N000191"
+      },
+      "jason crow": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CO06",
+        "bioguide": "C001121"
+      },
+      "jahana hayes": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CT05",
+        "bioguide": "H001081"
+      },
+      "w. gregory steube": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL17",
+        "bioguide": "S001214"
+      },
+      "w. steube": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL17",
+        "bioguide": "S001214"
+      },
+      "lucy mcbath": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA06",
+        "bioguide": "M001208"
+      },
+      "russ fulcher": {
+        "party": "R",
+        "chamber": "House",
+        "district": "ID01",
+        "bioguide": "F000469"
+      },
+      "jes\u00fas g. \"chuy\" garc\u00eda": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL04",
+        "bioguide": "G000586"
+      },
+      "jes\u00fas garc\u00eda": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL04",
+        "bioguide": "G000586"
+      },
+      "sean casten": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL06",
+        "bioguide": "C001117"
+      },
+      "lauren underwood": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL14",
+        "bioguide": "U000040"
+      },
+      "james r. baird": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN04",
+        "bioguide": "B001307"
+      },
+      "james baird": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN04",
+        "bioguide": "B001307"
+      },
+      "sharice davids": {
+        "party": "D",
+        "chamber": "House",
+        "district": "KS03",
+        "bioguide": "D000629"
+      },
+      "lori trahan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA03",
+        "bioguide": "T000482"
+      },
+      "ayanna pressley": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA07",
+        "bioguide": "P000617"
+      },
+      "elissa slotkin": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MI",
+        "bioguide": "S001208"
+      },
+      "haley m. stevens": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI11",
+        "bioguide": "S001215"
+      },
+      "haley stevens": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI11",
+        "bioguide": "S001215"
+      },
+      "rashida tlaib": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI12",
+        "bioguide": "T000481"
+      },
+      "angie craig": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MN02",
+        "bioguide": "C001119"
+      },
+      "ilhan omar": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MN05",
+        "bioguide": "O000173"
+      },
+      "pete stauber": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MN08",
+        "bioguide": "S001212"
+      },
+      "michael guest": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MS03",
+        "bioguide": "G000591"
+      },
+      "chris pappas": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NH01",
+        "bioguide": "P000614"
+      },
+      "jefferson van drew": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NJ02",
+        "bioguide": "V000133"
+      },
+      "andy kim": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "NJ",
+        "bioguide": "K000394"
+      },
+      "susie lee": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NV03",
+        "bioguide": "L000590"
+      },
+      "alexandria ocasio-cortez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY14",
+        "bioguide": "O000172"
+      },
+      "madeleine dean": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA04",
+        "bioguide": "D000631"
+      },
+      "chrissy houlahan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA06",
+        "bioguide": "H001085"
+      },
+      "daniel meuser": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA09",
+        "bioguide": "M001204"
+      },
+      "john joyce": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA13",
+        "bioguide": "J000302"
+      },
+      "guy reschenthaler": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA14",
+        "bioguide": "R000610"
+      },
+      "william r. timmons iv": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SC04",
+        "bioguide": "T000480"
+      },
+      "william timmons": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SC04",
+        "bioguide": "T000480"
+      },
+      "dusty johnson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SD00",
+        "bioguide": "J000301"
+      },
+      "tim burchett": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN02",
+        "bioguide": "B001309"
+      },
+      "john w. rose": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN06",
+        "bioguide": "R000612"
+      },
+      "john rose": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN06",
+        "bioguide": "R000612"
+      },
+      "dan crenshaw": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX02",
+        "bioguide": "C001120"
+      },
+      "lance gooden": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX05",
+        "bioguide": "G000589"
+      },
+      "lizzie fletcher": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX07",
+        "bioguide": "F000468"
+      },
+      "veronica escobar": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX16",
+        "bioguide": "E000299"
+      },
+      "chip roy": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX21",
+        "bioguide": "R000614"
+      },
+      "sylvia r. garcia": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX29",
+        "bioguide": "G000587"
+      },
+      "sylvia garcia": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX29",
+        "bioguide": "G000587"
+      },
+      "ben cline": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA06",
+        "bioguide": "C001118"
+      },
+      "kim schrier": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA08",
+        "bioguide": "S001216"
+      },
+      "bryan steil": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WI01",
+        "bioguide": "S001213"
+      },
+      "carol d. miller": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WV01",
+        "bioguide": "M001205"
+      },
+      "carol miller": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WV01",
+        "bioguide": "M001205"
+      },
+      "rick scott": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "FL",
+        "bioguide": "S001217"
+      },
+      "josh hawley": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MO",
+        "bioguide": "H001089"
+      },
+      "joshua hawley": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MO",
+        "bioguide": "H001089"
+      },
+      "jared f. golden": {
+        "party": "D",
+        "chamber": "House",
+        "district": "ME02",
+        "bioguide": "G000592"
+      },
+      "jared golden": {
+        "party": "D",
+        "chamber": "House",
+        "district": "ME02",
+        "bioguide": "G000592"
+      },
+      "gregory f. murphy": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC03",
+        "bioguide": "M001210"
+      },
+      "gregory murphy": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC03",
+        "bioguide": "M001210"
+      },
+      "kweisi mfume": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD07",
+        "bioguide": "M000687"
+      },
+      "thomas p. tiffany": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WI07",
+        "bioguide": "T000165"
+      },
+      "thomas tiffany": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WI07",
+        "bioguide": "T000165"
+      },
+      "mark kelly": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "AZ",
+        "bioguide": "K000377"
+      },
+      "cynthia m. lummis": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WY",
+        "bioguide": "L000571"
+      },
+      "cynthia lummis": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WY",
+        "bioguide": "L000571"
+      },
+      "darrell issa": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA48",
+        "bioguide": "I000056"
+      },
+      "pete sessions": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX17",
+        "bioguide": "S000250"
+      },
+      "david g. valadao": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA22",
+        "bioguide": "V000129"
+      },
+      "david valadao": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA22",
+        "bioguide": "V000129"
+      },
+      "tommy tuberville": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "AL",
+        "bioguide": "T000278"
+      },
+      "john w. hickenlooper": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CO",
+        "bioguide": "H000273"
+      },
+      "john hickenlooper": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CO",
+        "bioguide": "H000273"
+      },
+      "bill hagerty": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "TN",
+        "bioguide": "H000601"
+      },
+      "barry moore": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL01",
+        "bioguide": "M001212"
+      },
+      "jay obernolte": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA23",
+        "bioguide": "O000019"
+      },
+      "young kim": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA40",
+        "bioguide": "K000397"
+      },
+      "sara jacobs": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA51",
+        "bioguide": "J000305"
+      },
+      "lauren boebert": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CO04",
+        "bioguide": "B000825"
+      },
+      "kat cammack": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL03",
+        "bioguide": "C001039"
+      },
+      "katherine cammack": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL03",
+        "bioguide": "C001039"
+      },
+      "scott franklin": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL18",
+        "bioguide": "F000472"
+      },
+      "c. franklin": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL18",
+        "bioguide": "F000472"
+      },
+      "byron donalds": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL19",
+        "bioguide": "D000032"
+      },
+      "carlos a. gimenez": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL28",
+        "bioguide": "G000593"
+      },
+      "carlos gimenez": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL28",
+        "bioguide": "G000593"
+      },
+      "maria elvira salazar": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL27",
+        "bioguide": "S000168"
+      },
+      "maria salazar": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL27",
+        "bioguide": "S000168"
+      },
+      "nikema williams": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA05",
+        "bioguide": "W000788"
+      },
+      "andrew s. clyde": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA09",
+        "bioguide": "C001116"
+      },
+      "andrew clyde": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA09",
+        "bioguide": "C001116"
+      },
+      "ashley hinson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IA02",
+        "bioguide": "H001091"
+      },
+      "mariannette miller-meeks": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IA01",
+        "bioguide": "M001215"
+      },
+      "randy feenstra": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IA04",
+        "bioguide": "F000446"
+      },
+      "mary e. miller": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IL15",
+        "bioguide": "M001211"
+      },
+      "mary miller": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IL15",
+        "bioguide": "M001211"
+      },
+      "frank j. mrvan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IN01",
+        "bioguide": "M001214"
+      },
+      "frank mrvan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IN01",
+        "bioguide": "M001214"
+      },
+      "victoria spartz": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN05",
+        "bioguide": "S000929"
+      },
+      "tracey mann": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KS01",
+        "bioguide": "M000871"
+      },
+      "jake auchincloss": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MA04",
+        "bioguide": "A000148"
+      },
+      "lisa c. mcclain": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI09",
+        "bioguide": "M001136"
+      },
+      "lisa mcclain": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI09",
+        "bioguide": "M001136"
+      },
+      "michelle fischbach": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MN07",
+        "bioguide": "F000470"
+      },
+      "deborah k. ross": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC02",
+        "bioguide": "R000305"
+      },
+      "deborah ross": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC02",
+        "bioguide": "R000305"
+      },
+      "teresa leger fernandez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NM03",
+        "bioguide": "L000273"
+      },
+      "andrew r. garbarino": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY02",
+        "bioguide": "G000597"
+      },
+      "andrew garbarino": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY02",
+        "bioguide": "G000597"
+      },
+      "nicole malliotakis": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY11",
+        "bioguide": "M000317"
+      },
+      "ritchie torres": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY15",
+        "bioguide": "T000486"
+      },
+      "stephanie i. bice": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OK05",
+        "bioguide": "B000740"
+      },
+      "stephanie bice": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OK05",
+        "bioguide": "B000740"
+      },
+      "cliff bentz": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OR02",
+        "bioguide": "B000668"
+      },
+      "nancy mace": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SC01",
+        "bioguide": "M000194"
+      },
+      "diana harshbarger": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN01",
+        "bioguide": "H001086"
+      },
+      "pat fallon": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX04",
+        "bioguide": "F000246"
+      },
+      "patrick fallon": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX04",
+        "bioguide": "F000246"
+      },
+      "august pfluger": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX11",
+        "bioguide": "P000048"
+      },
+      "ronny jackson": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX13",
+        "bioguide": "J000304"
+      },
+      "troy e. nehls": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX22",
+        "bioguide": "N000026"
+      },
+      "troy nehls": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX22",
+        "bioguide": "N000026"
+      },
+      "beth van duyne": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX24",
+        "bioguide": "V000134"
+      },
+      "blake d. moore": {
+        "party": "R",
+        "chamber": "House",
+        "district": "UT01",
+        "bioguide": "M001213"
+      },
+      "blake moore": {
+        "party": "R",
+        "chamber": "House",
+        "district": "UT01",
+        "bioguide": "M001213"
+      },
+      "burgess owens": {
+        "party": "R",
+        "chamber": "House",
+        "district": "UT04",
+        "bioguide": "O000086"
+      },
+      "clarence owens": {
+        "party": "R",
+        "chamber": "House",
+        "district": "UT04",
+        "bioguide": "O000086"
+      },
+      "marilyn strickland": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA10",
+        "bioguide": "S001159"
+      },
+      "scott fitzgerald": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WI05",
+        "bioguide": "F000471"
+      },
+      "alex padilla": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CA",
+        "bioguide": "P000145"
+      },
+      "alejandro padilla": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "CA",
+        "bioguide": "P000145"
+      },
+      "jon ossoff": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "GA",
+        "bioguide": "O000174"
+      },
+      "raphael g. warnock": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "GA",
+        "bioguide": "W000790"
+      },
+      "raphael warnock": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "GA",
+        "bioguide": "W000790"
+      },
+      "claudia tenney": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY24",
+        "bioguide": "T000478"
+      },
+      "julia letlow": {
+        "party": "R",
+        "chamber": "House",
+        "district": "LA05",
+        "bioguide": "L000595"
+      },
+      "troy a. carter": {
+        "party": "D",
+        "chamber": "House",
+        "district": "LA02",
+        "bioguide": "C001125"
+      },
+      "troy carter": {
+        "party": "D",
+        "chamber": "House",
+        "district": "LA02",
+        "bioguide": "C001125"
+      },
+      "melanie a. stansbury": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NM01",
+        "bioguide": "S001218"
+      },
+      "melanie stansbury": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NM01",
+        "bioguide": "S001218"
+      },
+      "jake ellzey": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX06",
+        "bioguide": "E000071"
+      },
+      "shontel m. brown": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OH11",
+        "bioguide": "B001313"
+      },
+      "shontel brown": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OH11",
+        "bioguide": "B001313"
+      },
+      "mike carey": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH15",
+        "bioguide": "C001126"
+      },
+      "mike flood": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NE01",
+        "bioguide": "F000474"
+      },
+      "brad finstad": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MN01",
+        "bioguide": "F000475"
+      },
+      "patrick ryan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY18",
+        "bioguide": "R000579"
+      },
+      "rudy yakym iii": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN02",
+        "bioguide": "Y000067"
+      },
+      "rudy yakym": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN02",
+        "bioguide": "Y000067"
+      },
+      "ryan k. zinke": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MT01",
+        "bioguide": "Z000018"
+      },
+      "ryan zinke": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MT01",
+        "bioguide": "Z000018"
+      },
+      "katie boyd britt": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "AL",
+        "bioguide": "B001319"
+      },
+      "katie britt": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "AL",
+        "bioguide": "B001319"
+      },
+      "eric schmitt": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MO",
+        "bioguide": "S001227"
+      },
+      "john fetterman": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "PA",
+        "bioguide": "F000479"
+      },
+      "dale w. strong": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL05",
+        "bioguide": "S001220"
+      },
+      "dale strong": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AL05",
+        "bioguide": "S001220"
+      },
+      "elijah crane": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ02",
+        "bioguide": "C001132"
+      },
+      "eli crane": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ02",
+        "bioguide": "C001132"
+      },
+      "juan ciscomani": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ06",
+        "bioguide": "C001133"
+      },
+      "kevin kiley": {
+        "party": "I",
+        "chamber": "House",
+        "district": "CA03",
+        "bioguide": "K000401"
+      },
+      "kevin mullin": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA15",
+        "bioguide": "M001225"
+      },
+      "sydney kamlager-dove": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA37",
+        "bioguide": "K000400"
+      },
+      "robert garcia": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA42",
+        "bioguide": "G000598"
+      },
+      "brittany pettersen": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CO07",
+        "bioguide": "P000620"
+      },
+      "aaron bean": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL04",
+        "bioguide": "B001314"
+      },
+      "cory mills": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL07",
+        "bioguide": "M001216"
+      },
+      "maxwell frost": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL10",
+        "bioguide": "F000476"
+      },
+      "anna paulina luna": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL13",
+        "bioguide": "L000596"
+      },
+      "anna luna": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL13",
+        "bioguide": "L000596"
+      },
+      "laurel m. lee": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL15",
+        "bioguide": "L000597"
+      },
+      "laurel lee": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL15",
+        "bioguide": "L000597"
+      },
+      "jared moskowitz": {
+        "party": "D",
+        "chamber": "House",
+        "district": "FL23",
+        "bioguide": "M001217"
+      },
+      "richard mccormick": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA07",
+        "bioguide": "M001218"
+      },
+      "rich mccormick": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA07",
+        "bioguide": "M001218"
+      },
+      "mike collins": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA10",
+        "bioguide": "C001129"
+      },
+      "james c. moylan": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GU00",
+        "bioguide": "M001219"
+      },
+      "james (jim) moylan": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GU00",
+        "bioguide": "M001219"
+      },
+      "jill n. tokuda": {
+        "party": "D",
+        "chamber": "House",
+        "district": "HI02",
+        "bioguide": "T000487"
+      },
+      "jill tokuda": {
+        "party": "D",
+        "chamber": "House",
+        "district": "HI02",
+        "bioguide": "T000487"
+      },
+      "zachary nunn": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IA03",
+        "bioguide": "N000193"
+      },
+      "zachary (zach) nunn": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IA03",
+        "bioguide": "N000193"
+      },
+      "jonathan l. jackson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL01",
+        "bioguide": "J000309"
+      },
+      "jonathan jackson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL01",
+        "bioguide": "J000309"
+      },
+      "delia c. ramirez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL03",
+        "bioguide": "R000617"
+      },
+      "delia ramirez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL03",
+        "bioguide": "R000617"
+      },
+      "nikki budzinski": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL13",
+        "bioguide": "B001315"
+      },
+      "nicole (nikki) budzinski": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL13",
+        "bioguide": "B001315"
+      },
+      "eric sorensen": {
+        "party": "D",
+        "chamber": "House",
+        "district": "IL17",
+        "bioguide": "S001225"
+      },
+      "erin houchin": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN09",
+        "bioguide": "H001093"
+      },
+      "morgan mcgarvey": {
+        "party": "D",
+        "chamber": "House",
+        "district": "KY03",
+        "bioguide": "M001220"
+      },
+      "glenn ivey": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD04",
+        "bioguide": "I000058"
+      },
+      "hillary j. scholten": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI03",
+        "bioguide": "S001221"
+      },
+      "hillary scholten": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI03",
+        "bioguide": "S001221"
+      },
+      "john james": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI10",
+        "bioguide": "J000307"
+      },
+      "shri thanedar": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI13",
+        "bioguide": "T000488"
+      },
+      "mark alford": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MO04",
+        "bioguide": "A000379"
+      },
+      "eric burlison": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MO07",
+        "bioguide": "B001316"
+      },
+      "mike ezell": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MS04",
+        "bioguide": "E000235"
+      },
+      "donald g. davis": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC01",
+        "bioguide": "D000230"
+      },
+      "donald davis": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC01",
+        "bioguide": "D000230"
+      },
+      "valerie p. foushee": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC04",
+        "bioguide": "F000477"
+      },
+      "valerie foushee": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NC04",
+        "bioguide": "F000477"
+      },
+      "chuck edwards": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC11",
+        "bioguide": "E000246"
+      },
+      "charles (chuck) edwards": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC11",
+        "bioguide": "E000246"
+      },
+      "thomas h. kean, jr.": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NJ07",
+        "bioguide": "K000398"
+      },
+      "thomas kean": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NJ07",
+        "bioguide": "K000398"
+      },
+      "robert menendez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ08",
+        "bioguide": "M001226"
+      },
+      "gabe vasquez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NM02",
+        "bioguide": "V000136"
+      },
+      "gabriel (gabe) vasquez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NM02",
+        "bioguide": "V000136"
+      },
+      "nick lalota": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY01",
+        "bioguide": "L000598"
+      },
+      "nicolas lalota": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY01",
+        "bioguide": "L000598"
+      },
+      "daniel s. goldman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY10",
+        "bioguide": "G000599"
+      },
+      "dan goldman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY10",
+        "bioguide": "G000599"
+      },
+      "michael lawler": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY17",
+        "bioguide": "L000599"
+      },
+      "nicholas a. langworthy": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY23",
+        "bioguide": "L000600"
+      },
+      "nicholas langworthy": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NY23",
+        "bioguide": "L000600"
+      },
+      "greg landsman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OH01",
+        "bioguide": "L000601"
+      },
+      "max l. miller": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH07",
+        "bioguide": "M001222"
+      },
+      "max miller": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH07",
+        "bioguide": "M001222"
+      },
+      "emilia strong sykes": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OH13",
+        "bioguide": "S001223"
+      },
+      "emilia sykes": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OH13",
+        "bioguide": "S001223"
+      },
+      "josh brecheen": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OK02",
+        "bioguide": "B001317"
+      },
+      "val t. hoyle": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OR04",
+        "bioguide": "H001094"
+      },
+      "valerie hoyle": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OR04",
+        "bioguide": "H001094"
+      },
+      "andrea salinas": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OR06",
+        "bioguide": "S001226"
+      },
+      "summer l. lee": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA12",
+        "bioguide": "L000602"
+      },
+      "summer lee": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA12",
+        "bioguide": "L000602"
+      },
+      "christopher r. deluzio": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA17",
+        "bioguide": "D000530"
+      },
+      "chris deluzio": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PA17",
+        "bioguide": "D000530"
+      },
+      "seth magaziner": {
+        "party": "D",
+        "chamber": "House",
+        "district": "RI02",
+        "bioguide": "M001223"
+      },
+      "russell fry": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SC07",
+        "bioguide": "F000478"
+      },
+      "andrew ogles": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN05",
+        "bioguide": "O000175"
+      },
+      "nathaniel moran": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX01",
+        "bioguide": "M001224"
+      },
+      "keith self": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX03",
+        "bioguide": "S001224"
+      },
+      "morgan luttrell": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX08",
+        "bioguide": "L000603"
+      },
+      "monica de la cruz": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX15",
+        "bioguide": "D000594"
+      },
+      "m\u00f3nica de la cruz": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX15",
+        "bioguide": "D000594"
+      },
+      "jasmine crockett": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX30",
+        "bioguide": "C001130"
+      },
+      "greg casar": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX35",
+        "bioguide": "C001131"
+      },
+      "gregorio casar": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX35",
+        "bioguide": "C001131"
+      },
+      "wesley hunt": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX38",
+        "bioguide": "H001095"
+      },
+      "jennifer a. kiggans": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA02",
+        "bioguide": "K000399"
+      },
+      "jennifer kiggans": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA02",
+        "bioguide": "K000399"
+      },
+      "becca balint": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VT00",
+        "bioguide": "B001318"
+      },
+      "marie gluesenkamp perez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA03",
+        "bioguide": "G000600"
+      },
+      "derrick van orden": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WI03",
+        "bioguide": "V000135"
+      },
+      "harriet m. hageman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WY00",
+        "bioguide": "H001096"
+      },
+      "harriet hageman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WY00",
+        "bioguide": "H001096"
+      },
+      "pete ricketts": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "NE",
+        "bioguide": "R000618"
+      },
+      "jennifer l. mcclellan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA04",
+        "bioguide": "M001227"
+      },
+      "jennifer mcclellan": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA04",
+        "bioguide": "M001227"
+      },
+      "gabe amo": {
+        "party": "D",
+        "chamber": "House",
+        "district": "RI01",
+        "bioguide": "A000380"
+      },
+      "celeste maloy": {
+        "party": "R",
+        "chamber": "House",
+        "district": "UT02",
+        "bioguide": "M001228"
+      },
+      "thomas r. suozzi": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY03",
+        "bioguide": "S001201"
+      },
+      "thomas suozzi": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY03",
+        "bioguide": "S001201"
+      },
+      "timothy m. kennedy": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY26",
+        "bioguide": "K000402"
+      },
+      "timothy kennedy": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY26",
+        "bioguide": "K000402"
+      },
+      "vince fong": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA20",
+        "bioguide": "F000480"
+      },
+      "michael a. rulli": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH06",
+        "bioguide": "R000619"
+      },
+      "michael rulli": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH06",
+        "bioguide": "R000619"
+      },
+      "lamonica mciver": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ10",
+        "bioguide": "M001229"
+      },
+      "tony wied": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WI08",
+        "bioguide": "W000829"
+      },
+      "cleo fields": {
+        "party": "D",
+        "chamber": "House",
+        "district": "LA06",
+        "bioguide": "F000110"
+      },
+      "marlin a. stutzman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN03",
+        "bioguide": "S001188"
+      },
+      "marlin stutzman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN03",
+        "bioguide": "S001188"
+      },
+      "gilbert ray cisneros, jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA31",
+        "bioguide": "C001123"
+      },
+      "gilbert cisneros": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA31",
+        "bioguide": "C001123"
+      },
+      "angela d. alsobrooks": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MD",
+        "bioguide": "A000382"
+      },
+      "angela alsobrooks": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "MD",
+        "bioguide": "A000382"
+      },
+      "tim sheehy": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "MT",
+        "bioguide": "S001232"
+      },
+      "bernie moreno": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "OH",
+        "bioguide": "M001242"
+      },
+      "david mccormick": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "PA",
+        "bioguide": "M001243"
+      },
+      "dave mccormick": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "PA",
+        "bioguide": "M001243"
+      },
+      "nicholas j. begich iii": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AK00",
+        "bioguide": "B001323"
+      },
+      "nicholas begich": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AK00",
+        "bioguide": "B001323"
+      },
+      "shomari figures": {
+        "party": "D",
+        "chamber": "House",
+        "district": "AL02",
+        "bioguide": "F000481"
+      },
+      "yassamin ansari": {
+        "party": "D",
+        "chamber": "House",
+        "district": "AZ03",
+        "bioguide": "A000381"
+      },
+      "abraham j. hamadeh": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ08",
+        "bioguide": "H001098"
+      },
+      "abraham hamadeh": {
+        "party": "R",
+        "chamber": "House",
+        "district": "AZ08",
+        "bioguide": "H001098"
+      },
+      "lateefah simon": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA12",
+        "bioguide": "S001231"
+      },
+      "adam gray": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA13",
+        "bioguide": "G000605"
+      },
+      "sam t. liccardo": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA16",
+        "bioguide": "L000607"
+      },
+      "sam liccardo": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA16",
+        "bioguide": "L000607"
+      },
+      "george whitesides": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA27",
+        "bioguide": "W000830"
+      },
+      "luz m. rivas": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA29",
+        "bioguide": "R000620"
+      },
+      "luz rivas": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA29",
+        "bioguide": "R000620"
+      },
+      "laura friedman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA30",
+        "bioguide": "F000483"
+      },
+      "derek tran": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA45",
+        "bioguide": "T000491"
+      },
+      "dave min": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA47",
+        "bioguide": "M001241"
+      },
+      "jeff hurd": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CO03",
+        "bioguide": "H001100"
+      },
+      "jeff crank": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CO05",
+        "bioguide": "C001137"
+      },
+      "gabe evans": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CO08",
+        "bioguide": "E000300"
+      },
+      "sarah mcbride": {
+        "party": "D",
+        "chamber": "House",
+        "district": "DE00",
+        "bioguide": "M001238"
+      },
+      "mike haridopolos": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL08",
+        "bioguide": "H001099"
+      },
+      "brian jack": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA03",
+        "bioguide": "J000311"
+      },
+      "jefferson shreve": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN06",
+        "bioguide": "S001229"
+      },
+      "mark b. messmer": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN08",
+        "bioguide": "M001233"
+      },
+      "mark messmer": {
+        "party": "R",
+        "chamber": "House",
+        "district": "IN08",
+        "bioguide": "M001233"
+      },
+      "derek schmidt": {
+        "party": "R",
+        "chamber": "House",
+        "district": "KS02",
+        "bioguide": "S001228"
+      },
+      "johnny olszewski, jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD02",
+        "bioguide": "O000176"
+      },
+      "johnny olszewski": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD02",
+        "bioguide": "O000176"
+      },
+      "sarah elfreth": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD03",
+        "bioguide": "E000301"
+      },
+      "april mcclain delaney": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MD06",
+        "bioguide": "M001232"
+      },
+      "tom barrett": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MI07",
+        "bioguide": "B001321"
+      },
+      "kristen mcdonald rivet": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MI08",
+        "bioguide": "M001237"
+      },
+      "kelly morrison": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MN03",
+        "bioguide": "M001234"
+      },
+      "wesley bell": {
+        "party": "D",
+        "chamber": "House",
+        "district": "MO01",
+        "bioguide": "B001324"
+      },
+      "robert f. onder, jr.": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MO03",
+        "bioguide": "O000177"
+      },
+      "robert onder": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MO03",
+        "bioguide": "O000177"
+      },
+      "kimberlyn king-hinds": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MP00",
+        "bioguide": "K000404"
+      },
+      "troy downing": {
+        "party": "R",
+        "chamber": "House",
+        "district": "MT02",
+        "bioguide": "D000634"
+      },
+      "addison p. mcdowell": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC06",
+        "bioguide": "M001240"
+      },
+      "addison mcdowell": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC06",
+        "bioguide": "M001240"
+      },
+      "mark harris": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC08",
+        "bioguide": "H001102"
+      },
+      "pat harrigan": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC10",
+        "bioguide": "H001101"
+      },
+      "brad knott": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC13",
+        "bioguide": "K000405"
+      },
+      "tim moore": {
+        "party": "R",
+        "chamber": "House",
+        "district": "NC14",
+        "bioguide": "M001236"
+      },
+      "julie fedorchak": {
+        "party": "R",
+        "chamber": "House",
+        "district": "ND00",
+        "bioguide": "F000482"
+      },
+      "maggie goodlander": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NH02",
+        "bioguide": "G000604"
+      },
+      "herbert c. conaway, jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ03",
+        "bioguide": "C001136"
+      },
+      "herbert conaway": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ03",
+        "bioguide": "C001136"
+      },
+      "nellie pou": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ09",
+        "bioguide": "P000621"
+      },
+      "laura gillen": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY04",
+        "bioguide": "G000602"
+      },
+      "george latimer": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY16",
+        "bioguide": "L000606"
+      },
+      "josh riley": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY19",
+        "bioguide": "R000622"
+      },
+      "john w. mannion": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY22",
+        "bioguide": "M001231"
+      },
+      "john mannion": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NY22",
+        "bioguide": "M001231"
+      },
+      "david j. taylor": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH02",
+        "bioguide": "T000490"
+      },
+      "david taylor": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OH02",
+        "bioguide": "T000490"
+      },
+      "maxine dexter": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OR03",
+        "bioguide": "D000635"
+      },
+      "janelle s. bynum": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OR05",
+        "bioguide": "B001326"
+      },
+      "janelle bynum": {
+        "party": "D",
+        "chamber": "House",
+        "district": "OR05",
+        "bioguide": "B001326"
+      },
+      "ryan mackenzie": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA07",
+        "bioguide": "M001230"
+      },
+      "robert p. bresnahan, jr.": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA08",
+        "bioguide": "B001327"
+      },
+      "robert bresnahan": {
+        "party": "R",
+        "chamber": "House",
+        "district": "PA08",
+        "bioguide": "B001327"
+      },
+      "pablo jos\u00e9 hern\u00e1ndez": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PR00",
+        "bioguide": "H001103"
+      },
+      "pablo jos\u00e9 hern\u00e1ndez rivera": {
+        "party": "D",
+        "chamber": "House",
+        "district": "PR00",
+        "bioguide": "H001103"
+      },
+      "sheri biggs": {
+        "party": "R",
+        "chamber": "House",
+        "district": "SC03",
+        "bioguide": "B001325"
+      },
+      "craig a. goldman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX12",
+        "bioguide": "G000601"
+      },
+      "craig goldman": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX12",
+        "bioguide": "G000601"
+      },
+      "brandon gill": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TX26",
+        "bioguide": "G000603"
+      },
+      "julie johnson": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX32",
+        "bioguide": "J000310"
+      },
+      "mike kennedy": {
+        "party": "R",
+        "chamber": "House",
+        "district": "UT03",
+        "bioguide": "K000403"
+      },
+      "john j. mcguire iii": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA05",
+        "bioguide": "M001239"
+      },
+      "john mcguire": {
+        "party": "R",
+        "chamber": "House",
+        "district": "VA05",
+        "bioguide": "M001239"
+      },
+      "eugene simon vindman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA07",
+        "bioguide": "V000138"
+      },
+      "eugene vindman": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA07",
+        "bioguide": "V000138"
+      },
+      "suhas subramanyam": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA10",
+        "bioguide": "S001230"
+      },
+      "michael baumgartner": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WA05",
+        "bioguide": "B001322"
+      },
+      "emily randall": {
+        "party": "D",
+        "chamber": "House",
+        "district": "WA06",
+        "bioguide": "R000621"
+      },
+      "riley m. moore": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WV02",
+        "bioguide": "M001235"
+      },
+      "riley moore": {
+        "party": "R",
+        "chamber": "House",
+        "district": "WV02",
+        "bioguide": "M001235"
+      },
+      "james c. justice": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WV",
+        "bioguide": "J000312"
+      },
+      "jim justice": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "WV",
+        "bioguide": "J000312"
+      },
+      "ashley moody": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "FL",
+        "bioguide": "M001244"
+      },
+      "jimmy patronis": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL01",
+        "bioguide": "P000622"
+      },
+      "randy fine": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL06",
+        "bioguide": "F000484"
+      },
+      "randall fine": {
+        "party": "R",
+        "chamber": "House",
+        "district": "FL06",
+        "bioguide": "F000484"
+      },
+      "james r. walkinshaw": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA11",
+        "bioguide": "W000831"
+      },
+      "james walkinshaw": {
+        "party": "D",
+        "chamber": "House",
+        "district": "VA11",
+        "bioguide": "W000831"
+      },
+      "adelita s. grijalva": {
+        "party": "D",
+        "chamber": "House",
+        "district": "AZ07",
+        "bioguide": "G000606"
+      },
+      "adelita grijalva": {
+        "party": "D",
+        "chamber": "House",
+        "district": "AZ07",
+        "bioguide": "G000606"
+      },
+      "matt van epps": {
+        "party": "R",
+        "chamber": "House",
+        "district": "TN07",
+        "bioguide": "V000139"
+      },
+      "christian d. menefee": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX18",
+        "bioguide": "M001245"
+      },
+      "christian menefee": {
+        "party": "D",
+        "chamber": "House",
+        "district": "TX18",
+        "bioguide": "M001245"
+      },
+      "clay fuller": {
+        "party": "R",
+        "chamber": "House",
+        "district": "GA14",
+        "bioguide": "F000485"
+      },
+      "analilia mejia": {
+        "party": "D",
+        "chamber": "House",
+        "district": "NJ11",
+        "bioguide": "M001246"
+      },
+      "james gallagher": {
+        "party": "R",
+        "chamber": "House",
+        "district": "CA01",
+        "bioguide": "G000607"
+      },
+      "darline graham": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "SC",
+        "bioguide": "G000608"
+      },
+      "darline graham nordone": {
+        "party": "R",
+        "chamber": "Senate",
+        "district": "SC",
+        "bioguide": "G000608"
+      },
+      "everton blair jr.": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA13",
+        "bioguide": "B001328"
+      },
+      "everton blair": {
+        "party": "D",
+        "chamber": "House",
+        "district": "GA13",
+        "bioguide": "B001328"
+      },
+      "aisha wahab": {
+        "party": "D",
+        "chamber": "House",
+        "district": "CA14",
+        "bioguide": "W000832"
+      },
+      "mark tedford": {
+        "party": "R",
+        "chamber": "House",
+        "district": "OK01",
+        "bioguide": "T000493"
+      },
+      "sherrod brown": {
+        "party": "D",
+        "chamber": "Senate",
+        "district": "OH",
+        "bioguide": "B000944"
+      }
+    }
+  },
+  "committee_cache": {
+    "updated_at": 1797789407.4922726,
+    "map": {
+      "B001236": [
+        "Senate Senate Agriculture, Nutrition, and Forestry (Chairman)",
+        "Senate Senate Appropriations",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Rules and Administration",
+        "Senate Senate Veterans' Affairs",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "M000355": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Appropriations",
+        "Senate Senate Rules and Administration (Chairman)",
+        "Joint Printing (Chairman)",
+        "Joint Committee of Congress on the Library (Vice Chairman)"
+      ],
+      "H001061": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Appropriations",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Indian Affairs"
+      ],
+      "E000295": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Armed Services",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate Small Business and Entrepreneurship (Chairman)"
+      ],
+      "H001079": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Appropriations",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Rules and Administration",
+        "Joint Committee of Congress on the Library"
+      ],
+      "M001198": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Finance",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate the Budget"
+      ],
+      "T000278": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Armed Services",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Veterans' Affairs",
+        "Senate Senate Special Aging"
+      ],
+      "J000312": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate Special Aging"
+      ],
+      "G000386": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Finance",
+        "Senate Senate the Budget",
+        "Senate Senate the Judiciary (Chairman)",
+        "Joint Taxation",
+        "Senate United States Senate Caucus on International Narcotics Control"
+      ],
+      "T000250": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Finance",
+        "Senate Senate Intelligence (Ex Officio)"
+      ],
+      "F000463": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Appropriations",
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Rules and Administration",
+        "Joint Printing",
+        "Joint Committee of Congress on the Library",
+        "Senate Senate Ethics"
+      ],
+      "M000934": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Appropriations",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Indian Affairs",
+        "Senate Senate Veterans' Affairs (Chairman)",
+        "Senate Senate Intelligence"
+      ],
+      "K000367": [
+        "Senate Senate Agriculture, Nutrition, and Forestry (Ranking Member)",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Rules and Administration",
+        "Senate Senate the Judiciary",
+        "Joint Committee of Congress on the Library",
+        "Joint Economic Committee"
+      ],
+      "B001267": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Finance",
+        "Senate Senate Rules and Administration",
+        "Senate Senate Intelligence"
+      ],
+      "S001203": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Finance",
+        "Senate Senate Indian Affairs"
+      ],
+      "D000563": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Appropriations",
+        "Senate Senate the Judiciary (Ranking Member)"
+      ],
+      "B001288": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate the Judiciary"
+      ],
+      "L000570": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Finance",
+        "Senate Senate Indian Affairs",
+        "Senate Senate the Budget",
+        "Senate United States Senate Caucus on International Narcotics Control"
+      ],
+      "W000790": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Finance",
+        "Senate Senate Special Aging"
+      ],
+      "W000800": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Finance",
+        "Senate Senate Rules and Administration",
+        "Senate Senate the Judiciary"
+      ],
+      "F000479": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "S001150": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate the Judiciary"
+      ],
+      "S001208": [
+        "Senate Senate Agriculture, Nutrition, and Forestry",
+        "Senate Senate Armed Services",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "C001035": [
+        "Senate Senate Appropriations (Chairman)",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Intelligence"
+      ],
+      "M001153": [
+        "Senate Senate Appropriations",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Indian Affairs (Chairman)"
+      ],
+      "C001047": [
+        "Senate Senate Appropriations",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Environment and Public Works (Chairman)",
+        "Senate Senate Rules and Administration"
+      ],
+      "K000393": [
+        "Senate Senate Appropriations",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate the Budget",
+        "Senate Senate the Judiciary"
+      ],
+      "H000601": [
+        "Senate Senate Appropriations",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Rules and Administration",
+        "Joint Printing"
+      ],
+      "B001319": [
+        "Senate Senate Appropriations",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Rules and Administration",
+        "Senate Senate the Judiciary",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "R000605": [
+        "Senate Senate Appropriations",
+        "Senate Senate Armed Services",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Indian Affairs",
+        "Senate Senate Intelligence",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "G000608": [
+        "Senate Senate Appropriations",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate the Budget",
+        "Senate Senate the Judiciary"
+      ],
+      "M001111": [
+        "Senate Senate Appropriations (Ranking Member)",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate the Budget",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "R000122": [
+        "Senate Senate Appropriations",
+        "Senate Senate Armed Services (Ranking Member)",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Intelligence (Ex Officio)"
+      ],
+      "S001181": [
+        "Senate Senate Appropriations",
+        "Senate Senate Armed Services",
+        "Senate Senate Foreign Relations (Ranking Member)",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate Ethics",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "M001176": [
+        "Senate Senate Appropriations",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Rules and Administration",
+        "Senate Senate the Budget (Ranking Member)",
+        "Joint Printing"
+      ],
+      "C001088": [
+        "Senate Senate Appropriations",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate the Judiciary",
+        "Senate Senate Ethics (Vice Chairman)"
+      ],
+      "S001194": [
+        "Senate Senate Appropriations",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Indian Affairs (Vice Chairman)",
+        "Senate Senate Ethics"
+      ],
+      "B001230": [
+        "Senate Senate Appropriations",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Health, Education, Labor, and Pensions"
+      ],
+      "M001169": [
+        "Senate Senate Appropriations",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Health, Education, Labor, and Pensions"
+      ],
+      "V000128": [
+        "Senate Senate Appropriations",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Foreign Relations",
+        "Senate Senate the Budget"
+      ],
+      "H001046": [
+        "Senate Senate Appropriations",
+        "Senate Senate Energy and Natural Resources (Ranking Member)",
+        "Joint Economic Committee",
+        "Senate Senate Intelligence"
+      ],
+      "P000595": [
+        "Senate Senate Appropriations",
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Homeland Security and Governmental Affairs (Ranking Member)"
+      ],
+      "G000555": [
+        "Senate Senate Appropriations",
+        "Senate Senate Armed Services",
+        "Senate Senate Intelligence",
+        "Senate Senate Special Aging (Ranking Member)"
+      ],
+      "O000174": [
+        "Senate Senate Appropriations",
+        "Senate Senate Rules and Administration",
+        "Senate Senate Intelligence"
+      ],
+      "W000437": [
+        "Senate Senate Armed Services (Chairman)",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Rules and Administration",
+        "Senate Senate Intelligence (Ex Officio)",
+        "Commission on Security and Cooperation in Europe (Cochairman)"
+      ],
+      "C001095": [
+        "Senate Senate Armed Services",
+        "Senate Senate Energy and Natural Resources",
+        "Joint Economic Committee",
+        "Senate Senate Intelligence (Chairman)"
+      ],
+      "S001198": [
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "C001096": [
+        "Senate Senate Armed Services",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "S001217": [
+        "Senate Senate Armed Services",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate the Budget",
+        "Senate Senate Special Aging (Chairman)"
+      ],
+      "B001305": [
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Joint Economic Committee",
+        "Senate Senate Intelligence"
+      ],
+      "S001227": [
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate the Judiciary",
+        "Joint Economic Committee (Vice Chairman)"
+      ],
+      "B001299": [
+        "Senate Senate Armed Services",
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "S001232": [
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "M001244": [
+        "Senate Senate Armed Services",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate the Judiciary",
+        "Joint Economic Committee",
+        "Senate Senate Special Aging"
+      ],
+      "B001277": [
+        "Senate Senate Armed Services",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate the Judiciary",
+        "Senate Senate Veterans' Affairs (Ranking Member)",
+        "Senate United States Senate Caucus on International Narcotics Control"
+      ],
+      "H001042": [
+        "Senate Senate Armed Services",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate the Judiciary",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "K000384": [
+        "Senate Senate Armed Services",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate the Budget"
+      ],
+      "K000383": [
+        "Senate Senate Armed Services",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Veterans' Affairs",
+        "Senate Senate Intelligence"
+      ],
+      "W000817": [
+        "Senate Senate Armed Services",
+        "Senate Senate Banking, Housing, and Urban Affairs (Ranking Member)",
+        "Senate Senate Finance",
+        "Senate Senate Special Aging"
+      ],
+      "D000622": [
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "R000608": [
+        "Senate Senate Armed Services",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Small Business and Entrepreneurship"
+      ],
+      "K000377": [
+        "Senate Senate Armed Services",
+        "Senate Senate Environment and Public Works",
+        "Joint Economic Committee",
+        "Senate Senate Intelligence",
+        "Senate Senate Special Aging"
+      ],
+      "S001184": [
+        "Senate Senate Banking, Housing, and Urban Affairs (Chairman)",
+        "Senate Senate Finance",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Small Business and Entrepreneurship"
+      ],
+      "C000880": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Finance (Chairman)",
+        "Senate Senate the Budget",
+        "Joint Taxation (Chairman)"
+      ],
+      "T000476": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Finance",
+        "Senate Senate the Judiciary",
+        "Senate Senate Veterans' Affairs",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "L000571": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Environment and Public Works"
+      ],
+      "R000618": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Foreign Relations",
+        "Senate Senate the Budget"
+      ],
+      "M001242": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate the Budget",
+        "Senate United States Senate Caucus on International Narcotics Control"
+      ],
+      "M001243": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Foreign Relations",
+        "Joint Economic Committee",
+        "Senate Senate Special Aging"
+      ],
+      "W000805": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Finance",
+        "Senate Senate Rules and Administration",
+        "Senate Senate the Budget",
+        "Senate Senate Intelligence (Vice Chairman)"
+      ],
+      "C001113": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Finance",
+        "Senate Senate Indian Affairs"
+      ],
+      "K000394": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate Special Aging"
+      ],
+      "G000574": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate Veterans' Affairs",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "B001303": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Health, Education, Labor, and Pensions"
+      ],
+      "A000382": [
+        "Senate Senate Banking, Housing, and Urban Affairs",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Special Aging"
+      ],
+      "C001098": [
+        "Senate Senate Commerce, Science, and Transportation (Chairman)",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Rules and Administration",
+        "Senate Senate the Judiciary"
+      ],
+      "B001243": [
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Finance",
+        "Senate Senate the Judiciary",
+        "Senate Senate Veterans' Affairs",
+        "Joint Economic Committee"
+      ],
+      "Y000064": [
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Finance",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate Intelligence"
+      ],
+      "C001114": [
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Small Business and Entrepreneurship"
+      ],
+      "C000127": [
+        "Senate Senate Commerce, Science, and Transportation (Ranking Member)",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Finance",
+        "Senate Senate Indian Affairs",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Joint Taxation"
+      ],
+      "M000133": [
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Small Business and Entrepreneurship (Ranking Member)"
+      ],
+      "H000273": [
+        "Senate Senate Commerce, Science, and Transportation",
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Small Business and Entrepreneurship"
+      ],
+      "L000577": [
+        "Senate Senate Energy and Natural Resources (Chairman)",
+        "Senate Senate Foreign Relations",
+        "Senate Senate the Budget",
+        "Senate Senate the Judiciary"
+      ],
+      "B001261": [
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Finance",
+        "Senate Senate Foreign Relations"
+      ],
+      "R000584": [
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Foreign Relations (Chairman)",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate Ethics",
+        "Senate Senate Intelligence",
+        "Senate United States Senate Caucus on International Narcotics Control"
+      ],
+      "D000618": [
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Finance",
+        "Senate Senate Foreign Relations",
+        "Senate Senate Indian Affairs"
+      ],
+      "C001075": [
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Finance",
+        "Senate Senate Health, Education, Labor, and Pensions (Chairman)",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "W000779": [
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Finance (Ranking Member)",
+        "Senate Senate the Budget",
+        "Joint Taxation",
+        "Senate Senate Intelligence"
+      ],
+      "P000145": [
+        "Senate Senate Energy and Natural Resources",
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Rules and Administration (Ranking Member)",
+        "Senate Senate the Budget",
+        "Senate Senate the Judiciary",
+        "Joint Printing",
+        "Joint Committee of Congress on the Library"
+      ],
+      "W000802": [
+        "Senate Senate Environment and Public Works (Ranking Member)",
+        "Senate Senate Finance",
+        "Senate Senate the Budget",
+        "Senate Senate the Judiciary",
+        "Senate United States Senate Caucus on International Narcotics Control (Chairman)",
+        "Commission on Security and Cooperation in Europe"
+      ],
+      "S000033": [
+        "Senate Senate Environment and Public Works",
+        "Senate Senate Finance",
+        "Senate Senate Health, Education, Labor, and Pensions (Ranking Member)",
+        "Senate Senate the Budget",
+        "Senate Senate Veterans' Affairs"
+      ],
+      "C001056": [
+        "Senate Senate Finance",
+        "Senate Senate Foreign Relations",
+        "Senate Senate the Budget",
+        "Senate Senate the Judiciary",
+        "Joint Taxation",
+        "Senate Senate Intelligence",
+        "Senate United States Senate Caucus on International Narcotics Control (Chairman)"
+      ],
+      "L000575": [
+        "Senate Senate Finance",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate Ethics (Chairman)",
+        "Senate Senate Intelligence"
+      ],
+      "J000293": [
+        "Senate Senate Finance",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate the Budget (Chairman)",
+        "Senate Senate Special Aging"
+      ],
+      "H001076": [
+        "Senate Senate Finance",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate Veterans' Affairs",
+        "Joint Economic Committee (Ranking Member)"
+      ],
+      "P000603": [
+        "Senate Senate Foreign Relations",
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Homeland Security and Governmental Affairs (Chairman)",
+        "Senate Senate Small Business and Entrepreneurship"
+      ],
+      "H001089": [
+        "Senate Senate Health, Education, Labor, and Pensions",
+        "Senate Senate Homeland Security and Governmental Affairs",
+        "Senate Senate Small Business and Entrepreneurship",
+        "Senate Senate the Judiciary"
+      ],
+      "S000148": [
+        "Senate Senate Rules and Administration",
+        "Senate Senate Intelligence (Ex Officio)"
+      ],
+      "S001213": [
+        "Joint Printing (Vice Chair)",
+        "Joint Committee of Congress on the Library (Chair)",
+        "House House Financial Services",
+        "House House House Administration (Chair)"
+      ],
+      "M001210": [
+        "Joint Printing",
+        "House House Ways and Means",
+        "House House Veterans' Affairs",
+        "House House House Administration"
+      ],
+      "M001211": [
+        "Joint Printing",
+        "House House Agriculture",
+        "House House Education and Workforce",
+        "House House House Administration"
+      ],
+      "M001206": [
+        "Joint Printing",
+        "Joint Committee of Congress on the Library",
+        "House House Appropriations",
+        "House House House Administration (Ranking Member)"
+      ],
+      "S001185": [
+        "Joint Printing",
+        "House House Ways and Means",
+        "House House House Administration"
+      ],
+      "S001195": [
+        "Joint Taxation (Vice Chairman)",
+        "House House Ways and Means (Chair)"
+      ],
+      "B001260": [
+        "Joint Taxation",
+        "House House Ways and Means"
+      ],
+      "S001172": [
+        "Joint Taxation",
+        "House House Ways and Means"
+      ],
+      "N000015": [
+        "Joint Taxation",
+        "House House Ways and Means (Ranking Member)"
+      ],
+      "D000399": [
+        "Joint Taxation",
+        "House House Ways and Means",
+        "House House the Budget"
+      ],
+      "V000129": [
+        "Joint Committee of Congress on the Library",
+        "House House Agriculture",
+        "House House Appropriations"
+      ],
+      "C001126": [
+        "Joint Committee of Congress on the Library",
+        "House House Ways and Means",
+        "House House the Budget",
+        "House House House Administration"
+      ],
+      "J000310": [
+        "Joint Committee of Congress on the Library",
+        "House House Homeland Security",
+        "House House Foreign Affairs",
+        "House House House Administration"
+      ],
+      "S001183": [
+        "Joint Economic Committee (Chairman)",
+        "House House Ways and Means"
+      ],
+      "A000375": [
+        "Joint Economic Committee",
+        "House House Ways and Means",
+        "House House the Budget (Chair)"
+      ],
+      "E000298": [
+        "Joint Economic Committee",
+        "House House Ways and Means",
+        "House House the Budget"
+      ],
+      "S001199": [
+        "Joint Economic Committee",
+        "House House Ways and Means",
+        "House House the Budget"
+      ],
+      "M000317": [
+        "Joint Economic Committee",
+        "House House Ways and Means"
+      ],
+      "S000929": [
+        "Joint Economic Committee"
+      ],
+      "B001292": [
+        "Joint Economic Committee",
+        "House House Ways and Means"
+      ],
+      "M001160": [
+        "Joint Economic Committee",
+        "House House Ways and Means"
+      ],
+      "C001117": [
+        "Joint Economic Committee",
+        "House House Financial Services"
+      ],
+      "M001241": [
+        "Joint Economic Committee",
+        "House House Natural Resources",
+        "House House Oversight and Government Reform"
+      ],
+      "W000821": [
+        "House House Natural Resources (Chair)",
+        "House House Transportation and Infrastructure"
+      ],
+      "H001068": [
+        "House House Natural Resources (Ranking Member)",
+        "House House Transportation and Infrastructure"
+      ],
+      "W000804": [
+        "House House Natural Resources (Vice Chair)",
+        "House House Armed Services",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "N000191": [
+        "House House Natural Resources",
+        "House House the Judiciary",
+        "House House Rules"
+      ],
+      "M001177": [
+        "House House Natural Resources",
+        "House House the Judiciary",
+        "House House the Budget"
+      ],
+      "L000273": [
+        "House House Natural Resources",
+        "House House Rules"
+      ],
+      "G000565": [
+        "House House Natural Resources",
+        "House House Oversight and Government Reform"
+      ],
+      "S001218": [
+        "House House Natural Resources",
+        "House House Oversight and Government Reform"
+      ],
+      "R000600": [
+        "House House Natural Resources",
+        "House House Foreign Affairs",
+        "House House Veterans' Affairs"
+      ],
+      "H001094": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure"
+      ],
+      "W000806": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "M001223": [
+        "House House Natural Resources",
+        "House House Homeland Security"
+      ],
+      "F000469": [
+        "House House Natural Resources",
+        "House House Energy and Commerce"
+      ],
+      "G000592": [
+        "House House Natural Resources",
+        "House House Armed Services"
+      ],
+      "S001212": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House Small Business"
+      ],
+      "T000165": [
+        "House House Natural Resources",
+        "House House the Judiciary"
+      ],
+      "D000635": [
+        "House House Natural Resources",
+        "House House Veterans' Affairs"
+      ],
+      "B000825": [
+        "House House Natural Resources",
+        "House House Oversight and Government Reform"
+      ],
+      "H001103": [
+        "House House Natural Resources",
+        "House House Homeland Security"
+      ],
+      "B000668": [
+        "House House Natural Resources",
+        "House House Energy and Commerce"
+      ],
+      "R000621": [
+        "House House Natural Resources",
+        "House House Oversight and Government Reform"
+      ],
+      "K000399": [
+        "House House Natural Resources",
+        "House House Armed Services",
+        "House House Veterans' Affairs"
+      ],
+      "A000381": [
+        "House House Natural Resources",
+        "House House Oversight and Government Reform"
+      ],
+      "H001095": [
+        "House House Natural Resources",
+        "House House the Judiciary"
+      ],
+      "E000301": [
+        "House House Natural Resources",
+        "House House Armed Services"
+      ],
+      "C001129": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "G000605": [
+        "House House Natural Resources",
+        "House House Agriculture"
+      ],
+      "H001096": [
+        "House House Natural Resources",
+        "House House the Judiciary",
+        "House House Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"
+      ],
+      "R000620": [
+        "House House Natural Resources",
+        "House House Science, Space, and Technology"
+      ],
+      "A000369": [
+        "House House Natural Resources",
+        "House House Appropriations"
+      ],
+      "G000606": [
+        "House House Natural Resources",
+        "House House Education and Workforce"
+      ],
+      "W000798": [
+        "House House Natural Resources",
+        "House House Education and Workforce (Chair)"
+      ],
+      "D000624": [
+        "House House Natural Resources",
+        "House House Energy and Commerce"
+      ],
+      "E000235": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure"
+      ],
+      "S001200": [
+        "House House Natural Resources",
+        "House House Energy and Commerce"
+      ],
+      "M001228": [
+        "House House Natural Resources",
+        "House House Appropriations"
+      ],
+      "B001285": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House Veterans' Affairs"
+      ],
+      "M001240": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House the Budget"
+      ],
+      "L000590": [
+        "House House Natural Resources",
+        "House House Appropriations"
+      ],
+      "C001137": [
+        "House House Natural Resources",
+        "House House Armed Services"
+      ],
+      "B001323": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "H001100": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "K000403": [
+        "House House Natural Resources",
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "D000634": [
+        "House House Natural Resources",
+        "House House Financial Services"
+      ],
+      "G000546": [
+        "House House Transportation and Infrastructure (Chair)",
+        "House House Armed Services"
+      ],
+      "L000560": [
+        "House House Transportation and Infrastructure (Ranking Member)"
+      ],
+      "C001087": [
+        "House House Transportation and Infrastructure (Vice Chair)",
+        "House House Agriculture",
+        "House House Permanent Intelligence (Chairman)"
+      ],
+      "N000147": [
+        "House House Transportation and Infrastructure",
+        "House House Oversight and Government Reform"
+      ],
+      "N000002": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary"
+      ],
+      "M001184": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary"
+      ],
+      "G000559": [
+        "House House Transportation and Infrastructure",
+        "House House Armed Services"
+      ],
+      "P000605": [
+        "House House Transportation and Infrastructure",
+        "House House Oversight and Government Reform",
+        "House House Permanent Intelligence",
+        "House House Foreign Affairs"
+      ],
+      "J000288": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary"
+      ],
+      "B001291": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology (Chair)"
+      ],
+      "C001072": [
+        "House House Transportation and Infrastructure",
+        "House House Permanent Intelligence",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "R000603": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology",
+        "House House Agriculture"
+      ],
+      "T000468": [
+        "House House Transportation and Infrastructure",
+        "House House Foreign Affairs"
+      ],
+      "B001295": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture",
+        "House House Veterans' Affairs (Chair)"
+      ],
+      "M001199": [
+        "House House Transportation and Infrastructure",
+        "House House Foreign Affairs (Chair)"
+      ],
+      "W000808": [
+        "House House Transportation and Infrastructure",
+        "House House Education and Workforce"
+      ],
+      "D000623": [
+        "House House Transportation and Infrastructure",
+        "House House Education and Workforce",
+        "House House Ethics (Ranking Member)"
+      ],
+      "B001309": [
+        "House House Transportation and Infrastructure",
+        "House House Oversight and Government Reform",
+        "House House Foreign Affairs"
+      ],
+      "C001112": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture",
+        "House House Armed Services"
+      ],
+      "J000301": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "S001211": [
+        "House House Transportation and Infrastructure",
+        "House House Foreign Affairs",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "V000133": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary"
+      ],
+      "D000629": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture"
+      ],
+      "N000026": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary",
+        "House House Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"
+      ],
+      "G000586": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary"
+      ],
+      "M000871": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture"
+      ],
+      "P000614": [
+        "House House Transportation and Infrastructure",
+        "House House Veterans' Affairs"
+      ],
+      "O000086": [
+        "House House Transportation and Infrastructure",
+        "House House Education and Workforce"
+      ],
+      "M001196": [
+        "House House Transportation and Infrastructure",
+        "House House Armed Services",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "B001316": [
+        "House House Transportation and Infrastructure",
+        "House House Oversight and Government Reform"
+      ],
+      "S001159": [
+        "House House Transportation and Infrastructure",
+        "House House Armed Services"
+      ],
+      "R000579": [
+        "House House Transportation and Infrastructure",
+        "House House Armed Services"
+      ],
+      "K000401": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary",
+        "House House Education and Workforce"
+      ],
+      "S001223": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "F000480": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology",
+        "House House Homeland Security"
+      ],
+      "S001221": [
+        "House House Transportation and Infrastructure",
+        "House House Small Business"
+      ],
+      "W000829": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture",
+        "House House Small Business"
+      ],
+      "F000477": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "B001321": [
+        "House House Transportation and Infrastructure",
+        "House House Veterans' Affairs"
+      ],
+      "D000530": [
+        "House House Transportation and Infrastructure",
+        "House House Armed Services"
+      ],
+      "G000598": [
+        "House House Transportation and Infrastructure",
+        "House House Oversight and Government Reform (Ranking Member)"
+      ],
+      "B001327": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture",
+        "House House Small Business"
+      ],
+      "P000621": [
+        "House House Transportation and Infrastructure",
+        "House House Homeland Security"
+      ],
+      "M001237": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture"
+      ],
+      "F000483": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "T000490": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture"
+      ],
+      "G000602": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology"
+      ],
+      "K000405": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary",
+        "House House Homeland Security",
+        "House House Ethics"
+      ],
+      "F000481": [
+        "House House Transportation and Infrastructure",
+        "House House Agriculture"
+      ],
+      "K000404": [
+        "House House Transportation and Infrastructure",
+        "House House Veterans' Affairs",
+        "House House Small Business"
+      ],
+      "F000476": [
+        "House House Transportation and Infrastructure",
+        "House House Oversight and Government Reform"
+      ],
+      "O000177": [
+        "House House Transportation and Infrastructure",
+        "House House the Judiciary",
+        "House House Education and Workforce"
+      ],
+      "P000622": [
+        "House House Transportation and Infrastructure",
+        "House House Small Business"
+      ],
+      "F000485": [
+        "House House Transportation and Infrastructure",
+        "House House Small Business"
+      ],
+      "G000607": [
+        "House House Transportation and Infrastructure",
+        "House House Science, Space, and Technology",
+        "House House Foreign Affairs"
+      ],
+      "L000397": [
+        "House House Science, Space, and Technology (Ranking Member)",
+        "House House the Judiciary"
+      ],
+      "W000814": [
+        "House House Science, Space, and Technology",
+        "House House Energy and Commerce"
+      ],
+      "B001278": [
+        "House House Science, Space, and Technology",
+        "House House Education and Workforce"
+      ],
+      "B001307": [
+        "House House Science, Space, and Technology",
+        "House House Agriculture",
+        "House House Foreign Affairs"
+      ],
+      "S001215": [
+        "House House Science, Space, and Technology",
+        "House House Education and Workforce",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "R000305": [
+        "House House Science, Space, and Technology",
+        "House House the Judiciary",
+        "House House Ethics"
+      ],
+      "O000019": [
+        "House House Science, Space, and Technology",
+        "House House Energy and Commerce",
+        "House House the Budget"
+      ],
+      "S001226": [
+        "House House Science, Space, and Technology",
+        "House House Agriculture"
+      ],
+      "F000459": [
+        "House House Science, Space, and Technology",
+        "House House Appropriations"
+      ],
+      "I000056": [
+        "House House Science, Space, and Technology",
+        "House House the Judiciary",
+        "House House Foreign Affairs"
+      ],
+      "T000478": [
+        "House House Science, Space, and Technology",
+        "House House Ways and Means",
+        "House House Permanent Intelligence"
+      ],
+      "A000380": [
+        "House House Science, Space, and Technology",
+        "House House Foreign Affairs",
+        "House House the Budget"
+      ],
+      "F000472": [
+        "House House Science, Space, and Technology",
+        "House House Appropriations"
+      ],
+      "S001230": [
+        "House House Science, Space, and Technology",
+        "House House Oversight and Government Reform",
+        "House House Ethics"
+      ],
+      "M001218": [
+        "House House Science, Space, and Technology",
+        "House House Armed Services",
+        "House House Oversight and Government Reform"
+      ],
+      "M001238": [
+        "House House Science, Space, and Technology",
+        "House House Foreign Affairs"
+      ],
+      "W000830": [
+        "House House Science, Space, and Technology",
+        "House House Armed Services"
+      ],
+      "S001224": [
+        "House House Science, Space, and Technology",
+        "House House Foreign Affairs",
+        "House House Veterans' Affairs"
+      ],
+      "H001101": [
+        "House House Science, Space, and Technology",
+        "House House Armed Services"
+      ],
+      "M001232": [
+        "House House Science, Space, and Technology",
+        "House House Agriculture"
+      ],
+      "B001325": [
+        "House House Science, Space, and Technology",
+        "House House Homeland Security",
+        "House House Foreign Affairs"
+      ],
+      "R000622": [
+        "House House Science, Space, and Technology",
+        "House House Agriculture"
+      ],
+      "M001245": [
+        "House House Science, Space, and Technology",
+        "House House Oversight and Government Reform"
+      ],
+      "H001099": [
+        "House House Science, Space, and Technology",
+        "House House Financial Services"
+      ],
+      "F000454": [
+        "House House Science, Space, and Technology",
+        "House House Financial Services"
+      ],
+      "V000139": [
+        "House House Science, Space, and Technology",
+        "House House Homeland Security"
+      ],
+      "T000467": [
+        "House House Agriculture (Chair)",
+        "House House Education and Workforce"
+      ],
+      "C001119": [
+        "House House Agriculture (Ranking Member)"
+      ],
+      "L000491": [
+        "House House Agriculture",
+        "House House Financial Services"
+      ],
+      "C001059": [
+        "House House Agriculture",
+        "House House Foreign Affairs"
+      ],
+      "S001189": [
+        "House House Agriculture (Vice Chair)",
+        "House House Armed Services",
+        "House House Permanent Intelligence",
+        "House House Rules"
+      ],
+      "M000312": [
+        "House House Agriculture",
+        "House House Rules (Ranking Member)"
+      ],
+      "A000370": [
+        "House House Agriculture",
+        "House House Education and Workforce"
+      ],
+      "D000616": [
+        "House House Agriculture",
+        "House House Armed Services"
+      ],
+      "H001081": [
+        "House House Agriculture",
+        "House House Education and Workforce"
+      ],
+      "B001313": [
+        "House House Agriculture",
+        "House House Oversight and Government Reform",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "K000388": [
+        "House House Agriculture",
+        "House House Armed Services",
+        "House House Permanent Intelligence"
+      ],
+      "B001298": [
+        "House House Agriculture",
+        "House House Armed Services"
+      ],
+      "D000230": [
+        "House House Agriculture",
+        "House House Armed Services"
+      ],
+      "T000487": [
+        "House House Agriculture",
+        "House House Armed Services",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "B001315": [
+        "House House Agriculture",
+        "House House Veterans' Affairs"
+      ],
+      "S001225": [
+        "House House Agriculture",
+        "House House Armed Services"
+      ],
+      "F000446": [
+        "House House Agriculture",
+        "House House Ways and Means"
+      ],
+      "V000136": [
+        "House House Agriculture",
+        "House House Armed Services"
+      ],
+      "J000309": [
+        "House House Agriculture",
+        "House House Foreign Affairs"
+      ],
+      "M001212": [
+        "House House Agriculture",
+        "House House the Judiciary"
+      ],
+      "T000488": [
+        "House House Agriculture",
+        "House House Homeland Security"
+      ],
+      "C001039": [
+        "House House Agriculture",
+        "House House Energy and Commerce"
+      ],
+      "F000475": [
+        "House House Agriculture",
+        "House House Armed Services",
+        "House House Small Business"
+      ],
+      "R000612": [
+        "House House Agriculture",
+        "House House Financial Services"
+      ],
+      "J000304": [
+        "House House Agriculture",
+        "House House Armed Services",
+        "House House Permanent Intelligence",
+        "House House Foreign Affairs"
+      ],
+      "V000138": [
+        "House House Agriculture",
+        "House House Armed Services"
+      ],
+      "D000594": [
+        "House House Agriculture",
+        "House House Financial Services"
+      ],
+      "N000193": [
+        "House House Agriculture",
+        "House House Financial Services",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "M001231": [
+        "House House Agriculture",
+        "House House Education and Workforce"
+      ],
+      "V000135": [
+        "House House Agriculture",
+        "House House Armed Services",
+        "House House Veterans' Affairs"
+      ],
+      "N000189": [
+        "House House Agriculture",
+        "House House Appropriations",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "P000597": [
+        "House House Agriculture",
+        "House House Appropriations"
+      ],
+      "M001233": [
+        "House House Agriculture",
+        "House House Armed Services",
+        "House House Education and Workforce"
+      ],
+      "H001102": [
+        "House House Agriculture",
+        "House House the Judiciary",
+        "House House Education and Workforce"
+      ],
+      "J000289": [
+        "House House the Judiciary (Chair)",
+        "House House Oversight and Government Reform"
+      ],
+      "R000606": [
+        "House House the Judiciary (Ranking Member)"
+      ],
+      "B001302": [
+        "House House the Judiciary",
+        "House House Oversight and Government Reform"
+      ],
+      "C001068": [
+        "House House the Judiciary",
+        "House House Permanent Intelligence"
+      ],
+      "L000582": [
+        "House House the Judiciary",
+        "House House Foreign Affairs"
+      ],
+      "R000614": [
+        "House House the Judiciary",
+        "House House Rules",
+        "House House the Budget"
+      ],
+      "J000298": [
+        "House House the Judiciary",
+        "House House Foreign Affairs",
+        "House House the Budget"
+      ],
+      "F000471": [
+        "House House the Judiciary",
+        "House House Financial Services"
+      ],
+      "C001110": [
+        "House House the Judiciary",
+        "House House Homeland Security"
+      ],
+      "C001118": [
+        "House House the Judiciary",
+        "House House Appropriations",
+        "House House Permanent Intelligence",
+        "House House the Budget"
+      ],
+      "S001205": [
+        "House House the Judiciary",
+        "House House Rules"
+      ],
+      "G000589": [
+        "House House the Judiciary",
+        "House House Armed Services"
+      ],
+      "M001208": [
+        "House House the Judiciary",
+        "House House Education and Workforce"
+      ],
+      "B001318": [
+        "House House the Judiciary",
+        "House House the Budget"
+      ],
+      "L000597": [
+        "House House the Judiciary",
+        "House House Energy and Commerce",
+        "House House House Administration (Vice Chair)"
+      ],
+      "K000400": [
+        "House House the Judiciary",
+        "House House Foreign Affairs"
+      ],
+      "M001217": [
+        "House House the Judiciary",
+        "House House Foreign Affairs",
+        "House House Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"
+      ],
+      "F000478": [
+        "House House the Judiciary",
+        "House House Energy and Commerce"
+      ],
+      "G000599": [
+        "House House the Judiciary",
+        "House House Homeland Security"
+      ],
+      "C001130": [
+        "House House the Judiciary",
+        "House House Oversight and Government Reform",
+        "House House Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"
+      ],
+      "G000576": [
+        "House House the Judiciary",
+        "House House Oversight and Government Reform",
+        "House House Education and Workforce",
+        "House House the Budget"
+      ],
+      "L000602": [
+        "House House the Judiciary",
+        "House House Education and Workforce"
+      ],
+      "S001228": [
+        "House House the Judiciary",
+        "House House Armed Services",
+        "House House Small Business"
+      ],
+      "G000603": [
+        "House House the Judiciary",
+        "House House Oversight and Government Reform",
+        "House House the Budget"
+      ],
+      "B001322": [
+        "House House the Judiciary",
+        "House House Foreign Affairs",
+        "House House Education and Workforce"
+      ],
+      "R000575": [
+        "House House Armed Services (Chair)"
+      ],
+      "S000510": [
+        "House House Armed Services (Ranking Member)"
+      ],
+      "W000795": [
+        "House House Armed Services",
+        "House House Foreign Affairs",
+        "House House Education and Workforce"
+      ],
+      "C001069": [
+        "House House Armed Services",
+        "House House Education and Workforce"
+      ],
+      "T000463": [
+        "House House Armed Services",
+        "House House Oversight and Government Reform"
+      ],
+      "N000188": [
+        "House House Armed Services",
+        "House House Education and Workforce"
+      ],
+      "S001196": [
+        "House House Armed Services",
+        "House House Permanent Intelligence",
+        "House House Education and Workforce"
+      ],
+      "K000389": [
+        "House House Armed Services",
+        "House House Oversight and Government Reform",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party (Ranking Member)"
+      ],
+      "K000375": [
+        "House House Armed Services",
+        "House House Foreign Affairs"
+      ],
+      "H001085": [
+        "House House Armed Services",
+        "House House Permanent Intelligence"
+      ],
+      "C001121": [
+        "House House Armed Services",
+        "House House Permanent Intelligence"
+      ],
+      "B001301": [
+        "House House Armed Services",
+        "House House Veterans' Affairs",
+        "House House the Budget"
+      ],
+      "J000305": [
+        "House House Armed Services",
+        "House House Foreign Affairs"
+      ],
+      "F000246": [
+        "House House Armed Services",
+        "House House Oversight and Government Reform",
+        "House House Permanent Intelligence"
+      ],
+      "G000593": [
+        "House House Armed Services",
+        "House House Homeland Security",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "M000194": [
+        "House House Armed Services",
+        "House House Oversight and Government Reform",
+        "House House Veterans' Affairs"
+      ],
+      "L000603": [
+        "House House Armed Services",
+        "House House Homeland Security",
+        "House House Veterans' Affairs"
+      ],
+      "M001219": [
+        "House House Armed Services",
+        "House House Foreign Affairs",
+        "House House Education and Workforce"
+      ],
+      "C001123": [
+        "House House Armed Services",
+        "House House Small Business"
+      ],
+      "M001216": [
+        "House House Armed Services",
+        "House House Foreign Affairs"
+      ],
+      "G000604": [
+        "House House Armed Services",
+        "House House Veterans' Affairs",
+        "House House Small Business"
+      ],
+      "H001077": [
+        "House House Armed Services",
+        "House House Oversight and Government Reform",
+        "House House Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"
+      ],
+      "T000491": [
+        "House House Armed Services",
+        "House House Small Business"
+      ],
+      "M001239": [
+        "House House Armed Services",
+        "House House Oversight and Government Reform"
+      ],
+      "B001324": [
+        "House House Armed Services",
+        "House House Oversight and Government Reform",
+        "House House Foreign Affairs"
+      ],
+      "C001136": [
+        "House House Armed Services",
+        "House House Veterans' Affairs"
+      ],
+      "H001098": [
+        "House House Armed Services",
+        "House House Veterans' Affairs"
+      ],
+      "C001053": [
+        "House House Appropriations (Chair)"
+      ],
+      "D000216": [
+        "House House Appropriations (Ranking Member)"
+      ],
+      "R000395": [
+        "House House Appropriations"
+      ],
+      "H000874": [
+        "House House Appropriations"
+      ],
+      "A000055": [
+        "House House Appropriations"
+      ],
+      "K000009": [
+        "House House Appropriations",
+        "House House the Budget"
+      ],
+      "S001148": [
+        "House House Appropriations"
+      ],
+      "C000537": [
+        "House House Appropriations"
+      ],
+      "C001051": [
+        "House House Appropriations"
+      ],
+      "B000490": [
+        "House House Appropriations"
+      ],
+      "C000059": [
+        "House House Appropriations"
+      ],
+      "M001143": [
+        "House House Appropriations"
+      ],
+      "D000600": [
+        "House House Appropriations (Vice Chair)"
+      ],
+      "W000797": [
+        "House House Appropriations",
+        "House House Foreign Affairs"
+      ],
+      "W000809": [
+        "House House Appropriations"
+      ],
+      "C001063": [
+        "House House Appropriations"
+      ],
+      "J000295": [
+        "House House Appropriations",
+        "House House Homeland Security"
+      ],
+      "Q000023": [
+        "House House Appropriations",
+        "House House Permanent Intelligence"
+      ],
+      "H001052": [
+        "House House Appropriations"
+      ],
+      "M001188": [
+        "House House Appropriations"
+      ],
+      "P000607": [
+        "House House Appropriations",
+        "House House Foreign Affairs"
+      ],
+      "A000371": [
+        "House House Appropriations"
+      ],
+      "F000462": [
+        "House House Appropriations"
+      ],
+      "M001194": [
+        "House House Appropriations",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party (Chairman)"
+      ],
+      "W000822": [
+        "House House Appropriations",
+        "House House the Budget"
+      ],
+      "R000609": [
+        "House House Appropriations"
+      ],
+      "T000474": [
+        "House House Appropriations",
+        "House House House Administration"
+      ],
+      "C001055": [
+        "House House Appropriations"
+      ],
+      "R000610": [
+        "House House Appropriations"
+      ],
+      "E000297": [
+        "House House Appropriations"
+      ],
+      "H001091": [
+        "House House Appropriations",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party",
+        "House House Ethics"
+      ],
+      "H001090": [
+        "House House Appropriations"
+      ],
+      "L000595": [
+        "House House Appropriations",
+        "House House Education and Workforce"
+      ],
+      "U000040": [
+        "House House Appropriations"
+      ],
+      "C001115": [
+        "House House Appropriations",
+        "House House Oversight and Government Reform"
+      ],
+      "G000591": [
+        "House House Appropriations",
+        "House House Homeland Security",
+        "House House Ethics (Chair)"
+      ],
+      "Z000018": [
+        "House House Appropriations",
+        "House House Foreign Affairs"
+      ],
+      "L000593": [
+        "House House Appropriations"
+      ],
+      "C001116": [
+        "House House Appropriations",
+        "House House the Budget"
+      ],
+      "D000631": [
+        "House House Appropriations",
+        "House House Foreign Affairs"
+      ],
+      "B000740": [
+        "House House Appropriations",
+        "House House House Administration"
+      ],
+      "E000299": [
+        "House House Appropriations",
+        "House House the Budget"
+      ],
+      "M001214": [
+        "House House Appropriations"
+      ],
+      "E000071": [
+        "House House Appropriations",
+        "House House Small Business"
+      ],
+      "G000600": [
+        "House House Appropriations"
+      ],
+      "C001133": [
+        "House House Appropriations",
+        "House House Veterans' Affairs"
+      ],
+      "I000058": [
+        "House House Appropriations",
+        "House House Ethics"
+      ],
+      "E000246": [
+        "House House Appropriations",
+        "House House the Budget"
+      ],
+      "A000379": [
+        "House House Appropriations",
+        "House House Small Business"
+      ],
+      "L000598": [
+        "House House Appropriations",
+        "House House Homeland Security"
+      ],
+      "S001220": [
+        "House House Appropriations",
+        "House House Homeland Security"
+      ],
+      "M001235": [
+        "House House Appropriations"
+      ],
+      "S001229": [
+        "House House Appropriations"
+      ],
+      "G000597": [
+        "House House Homeland Security (Chair)",
+        "House House Financial Services",
+        "House House Ethics"
+      ],
+      "T000193": [
+        "House House Homeland Security (Ranking Member)"
+      ],
+      "M001157": [
+        "House House Homeland Security (Vice Chair)",
+        "House House Foreign Affairs"
+      ],
+      "P000048": [
+        "House House Homeland Security",
+        "House House Energy and Commerce"
+      ],
+      "R000617": [
+        "House House Homeland Security",
+        "House House Veterans' Affairs"
+      ],
+      "K000402": [
+        "House House Homeland Security",
+        "House House Veterans' Affairs"
+      ],
+      "B001317": [
+        "House House Homeland Security",
+        "House House the Budget"
+      ],
+      "M001229": [
+        "House House Homeland Security",
+        "House House Small Business"
+      ],
+      "C001132": [
+        "House House Homeland Security",
+        "House House Oversight and Government Reform"
+      ],
+      "O000175": [
+        "House House Homeland Security",
+        "House House Financial Services"
+      ],
+      "W000831": [
+        "House House Homeland Security",
+        "House House Oversight and Government Reform"
+      ],
+      "E000300": [
+        "House House Homeland Security",
+        "House House Energy and Commerce"
+      ],
+      "M001246": [
+        "House House Homeland Security",
+        "House House Small Business"
+      ],
+      "M001230": [
+        "House House Homeland Security",
+        "House House Foreign Affairs",
+        "House House Education and Workforce"
+      ],
+      "C001125": [
+        "House House Homeland Security",
+        "House House Energy and Commerce"
+      ],
+      "G000553": [
+        "House House Homeland Security",
+        "House House Financial Services"
+      ],
+      "C001108": [
+        "House House Oversight and Government Reform (Chair)",
+        "House House Education and Workforce"
+      ],
+      "L000562": [
+        "House House Oversight and Government Reform",
+        "House House Financial Services"
+      ],
+      "K000391": [
+        "House House Oversight and Government Reform",
+        "House House Permanent Intelligence",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "F000450": [
+        "House House Oversight and Government Reform",
+        "House House Education and Workforce",
+        "House House Rules (Chair)"
+      ],
+      "M000687": [
+        "House House Oversight and Government Reform",
+        "House House Foreign Affairs"
+      ],
+      "P000609": [
+        "House House Oversight and Government Reform",
+        "House House Energy and Commerce"
+      ],
+      "S000250": [
+        "House House Oversight and Government Reform",
+        "House House Financial Services"
+      ],
+      "C001131": [
+        "House House Oversight and Government Reform",
+        "House House Education and Workforce"
+      ],
+      "D000032": [
+        "House House Oversight and Government Reform",
+        "House House Financial Services"
+      ],
+      "T000480": [
+        "House House Oversight and Government Reform",
+        "House House Financial Services"
+      ],
+      "S001231": [
+        "House House Oversight and Government Reform",
+        "House House Small Business"
+      ],
+      "L000596": [
+        "House House Oversight and Government Reform",
+        "House House Foreign Affairs"
+      ],
+      "L000600": [
+        "House House Oversight and Government Reform",
+        "House House Energy and Commerce",
+        "House House Rules"
+      ],
+      "P000617": [
+        "House House Oversight and Government Reform",
+        "House House Financial Services"
+      ],
+      "T000481": [
+        "House House Oversight and Government Reform",
+        "House House Financial Services"
+      ],
+      "J000311": [
+        "House House Oversight and Government Reform",
+        "House House Small Business",
+        "House House Rules"
+      ],
+      "G000558": [
+        "House House Energy and Commerce (Chair)"
+      ],
+      "P000034": [
+        "House House Energy and Commerce (Ranking Member)"
+      ],
+      "L000566": [
+        "House House Energy and Commerce"
+      ],
+      "D000197": [
+        "House House Energy and Commerce"
+      ],
+      "G000568": [
+        "House House Energy and Commerce",
+        "House House Rules",
+        "House House House Administration",
+        "House House Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"
+      ],
+      "S001145": [
+        "House House Energy and Commerce"
+      ],
+      "B001257": [
+        "House House Energy and Commerce",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "M001163": [
+        "House House Energy and Commerce"
+      ],
+      "H001067": [
+        "House House Energy and Commerce"
+      ],
+      "C001066": [
+        "House House Energy and Commerce",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "C001103": [
+        "House House Energy and Commerce",
+        "House House the Budget"
+      ],
+      "T000469": [
+        "House House Energy and Commerce",
+        "House House the Budget"
+      ],
+      "C001067": [
+        "House House Energy and Commerce"
+      ],
+      "D000628": [
+        "House House Energy and Commerce (Vice Chair)",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "R000599": [
+        "House House Energy and Commerce"
+      ],
+      "C001120": [
+        "House House Energy and Commerce",
+        "House House Permanent Intelligence"
+      ],
+      "P000608": [
+        "House House Energy and Commerce",
+        "House House the Budget"
+      ],
+      "J000302": [
+        "House House Energy and Commerce"
+      ],
+      "V000131": [
+        "House House Energy and Commerce"
+      ],
+      "A000372": [
+        "House House Energy and Commerce",
+        "House House Education and Workforce"
+      ],
+      "K000385": [
+        "House House Energy and Commerce"
+      ],
+      "B001306": [
+        "House House Energy and Commerce"
+      ],
+      "B001300": [
+        "House House Energy and Commerce"
+      ],
+      "S001216": [
+        "House House Energy and Commerce"
+      ],
+      "H001086": [
+        "House House Energy and Commerce"
+      ],
+      "T000482": [
+        "House House Energy and Commerce"
+      ],
+      "M001215": [
+        "House House Energy and Commerce",
+        "House House Veterans' Affairs"
+      ],
+      "F000468": [
+        "House House Energy and Commerce"
+      ],
+      "O000172": [
+        "House House Energy and Commerce"
+      ],
+      "A000148": [
+        "House House Energy and Commerce"
+      ],
+      "J000307": [
+        "House House Energy and Commerce"
+      ],
+      "M001226": [
+        "House House Energy and Commerce"
+      ],
+      "H001093": [
+        "House House Energy and Commerce",
+        "House House Rules",
+        "House House the Budget"
+      ],
+      "M001225": [
+        "House House Energy and Commerce"
+      ],
+      "L000601": [
+        "House House Energy and Commerce"
+      ],
+      "M001227": [
+        "House House Energy and Commerce"
+      ],
+      "K000398": [
+        "House House Energy and Commerce",
+        "House House Foreign Affairs"
+      ],
+      "R000619": [
+        "House House Energy and Commerce",
+        "House House Education and Workforce"
+      ],
+      "G000601": [
+        "House House Energy and Commerce"
+      ],
+      "F000482": [
+        "House House Energy and Commerce"
+      ],
+      "T000460": [
+        "House House Ways and Means"
+      ],
+      "K000376": [
+        "House House Ways and Means"
+      ],
+      "L000557": [
+        "House House Ways and Means"
+      ],
+      "D000096": [
+        "House House Ways and Means"
+      ],
+      "L000585": [
+        "House House Ways and Means",
+        "House House Permanent Intelligence",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "S001156": [
+        "House House Ways and Means"
+      ],
+      "D000617": [
+        "House House Ways and Means"
+      ],
+      "C001080": [
+        "House House Ways and Means",
+        "House House the Budget"
+      ],
+      "H001082": [
+        "House House Ways and Means"
+      ],
+      "M001205": [
+        "House House Ways and Means"
+      ],
+      "B001296": [
+        "House House Ways and Means",
+        "House House the Budget (Ranking Member)"
+      ],
+      "K000392": [
+        "House House Ways and Means"
+      ],
+      "E000296": [
+        "House House Ways and Means"
+      ],
+      "F000466": [
+        "House House Ways and Means",
+        "House House Permanent Intelligence"
+      ],
+      "S001190": [
+        "House House Ways and Means",
+        "House House Foreign Affairs"
+      ],
+      "S001214": [
+        "House House Ways and Means",
+        "House House Permanent Intelligence"
+      ],
+      "P000613": [
+        "House House Ways and Means",
+        "House House the Budget"
+      ],
+      "G000585": [
+        "House House Ways and Means",
+        "House House Permanent Intelligence"
+      ],
+      "F000470": [
+        "House House Ways and Means",
+        "House House Rules"
+      ],
+      "H001066": [
+        "House House Ways and Means"
+      ],
+      "M001213": [
+        "House House Ways and Means",
+        "House House the Budget"
+      ],
+      "P000610": [
+        "House House Ways and Means",
+        "House House Permanent Intelligence",
+        "House House the Budget"
+      ],
+      "V000134": [
+        "House House Ways and Means",
+        "House House Small Business"
+      ],
+      "S001201": [
+        "House House Ways and Means",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "Y000067": [
+        "House House Ways and Means"
+      ],
+      "M001222": [
+        "House House Ways and Means",
+        "House House Foreign Affairs"
+      ],
+      "B001314": [
+        "House House Ways and Means"
+      ],
+      "M001224": [
+        "House House Ways and Means",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party",
+        "House House Ethics"
+      ],
+      "H001047": [
+        "House House Permanent Intelligence (Ranking Member)",
+        "House House Financial Services"
+      ],
+      "C001091": [
+        "House House Permanent Intelligence",
+        "House House Foreign Affairs"
+      ],
+      "B001287": [
+        "House House Permanent Intelligence",
+        "House House Foreign Affairs"
+      ],
+      "H001072": [
+        "House House Permanent Intelligence",
+        "House House Financial Services (Chair)"
+      ],
+      "G000583": [
+        "House House Permanent Intelligence",
+        "House House Financial Services"
+      ],
+      "W000812": [
+        "House House Permanent Intelligence",
+        "House House Financial Services"
+      ],
+      "W000187": [
+        "House House Financial Services (Ranking Member)"
+      ],
+      "V000081": [
+        "House House Financial Services",
+        "House House Small Business (Ranking Member)"
+      ],
+      "S000344": [
+        "House House Financial Services",
+        "House House Foreign Affairs"
+      ],
+      "H001058": [
+        "House House Financial Services",
+        "House House Foreign Affairs"
+      ],
+      "M001137": [
+        "House House Financial Services",
+        "House House Foreign Affairs (Ranking Member)"
+      ],
+      "B001282": [
+        "House House Financial Services",
+        "House House Foreign Affairs",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "W000816": [
+        "House House Financial Services",
+        "House House Small Business (Chair)"
+      ],
+      "C001061": [
+        "House House Financial Services"
+      ],
+      "E000294": [
+        "House House Financial Services"
+      ],
+      "L000583": [
+        "House House Financial Services",
+        "House House House Administration",
+        "House House Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021 (Chair)"
+      ],
+      "D000626": [
+        "House House Financial Services",
+        "House House Foreign Affairs"
+      ],
+      "B001281": [
+        "House House Financial Services"
+      ],
+      "V000130": [
+        "House House Financial Services"
+      ],
+      "G000581": [
+        "House House Financial Services"
+      ],
+      "S001188": [
+        "House House Financial Services",
+        "House House the Budget"
+      ],
+      "N000190": [
+        "House House Financial Services",
+        "House House Rules",
+        "House House the Budget"
+      ],
+      "M001204": [
+        "House House Financial Services",
+        "House House Small Business"
+      ],
+      "K000397": [
+        "House House Financial Services",
+        "House House Foreign Affairs",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "T000486": [
+        "House House Financial Services",
+        "House House the Strategic Competition Between the United States and the Chinese Communist Party"
+      ],
+      "G000587": [
+        "House House Financial Services",
+        "House House Ethics"
+      ],
+      "W000788": [
+        "House House Financial Services"
+      ],
+      "P000620": [
+        "House House Financial Services"
+      ],
+      "F000474": [
+        "House House Financial Services"
+      ],
+      "F000110": [
+        "House House Financial Services"
+      ],
+      "L000599": [
+        "House House Financial Services",
+        "House House Foreign Affairs"
+      ],
+      "B001326": [
+        "House House Financial Services"
+      ],
+      "L000607": [
+        "House House Financial Services"
+      ],
+      "B001328": [
+        "House House Financial Services"
+      ],
+      "M001136": [
+        "House House Financial Services",
+        "House House Education and Workforce"
+      ],
+      "S000168": [
+        "House House Financial Services",
+        "House House Foreign Affairs"
+      ],
+      "M001236": [
+        "House House Financial Services",
+        "House House the Budget"
+      ],
+      "S000522": [
+        "House House Foreign Affairs"
+      ],
+      "L000606": [
+        "House House Foreign Affairs",
+        "House House Small Business"
+      ],
+      "O000176": [
+        "House House Foreign Affairs",
+        "House House Small Business"
+      ],
+      "F000484": [
+        "House House Foreign Affairs",
+        "House House Education and Workforce"
+      ],
+      "T000472": [
+        "House House Veterans' Affairs (Ranking Member)",
+        "House House Education and Workforce"
+      ],
+      "M001220": [
+        "House House Veterans' Affairs",
+        "House House Small Business",
+        "House House the Budget"
+      ],
+      "M001234": [
+        "House House Veterans' Affairs",
+        "House House Small Business"
+      ],
+      "S000185": [
+        "House House Education and Workforce (Ranking Member)",
+        "House House the Budget"
+      ],
+      "O000173": [
+        "House House Education and Workforce",
+        "House House the Budget"
+      ]
+    }
   },
   "recent_purchases": [
     {
@@ -1192,5 +8018,6 @@
       "date": "2026-12-17",
       "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf"
     }
-  ]
+  ],
+  "last_heartbeat_alert_ts": 0
 }
