@@ -2536,7 +2536,7 @@
     "20038106"
   ],
   "legislator_cache": {
-    "updated_at": 1797789407.4922726,
+    "updated_at": 1798399428.3510902,
     "map": {
       "maria cantwell": {
         "party": "D",
@@ -4584,12 +4584,6 @@
         "district": "SC05",
         "bioguide": "N000190"
       },
-      "jimmy gomez": {
-        "party": "D",
-        "chamber": "House",
-        "district": "CA34",
-        "bioguide": "G000585"
-      },
       "john r. curtis": {
         "party": "R",
         "chamber": "Senate",
@@ -5147,12 +5141,6 @@
         "chamber": "House",
         "district": "CA51",
         "bioguide": "J000305"
-      },
-      "lauren boebert": {
-        "party": "R",
-        "chamber": "House",
-        "district": "CO04",
-        "bioguide": "B000825"
       },
       "kat cammack": {
         "party": "R",
@@ -6939,7 +6927,7 @@
     }
   },
   "committee_cache": {
-    "updated_at": 1797789407.4922726,
+    "updated_at": 1798399428.3510902,
     "map": {
       "B001236": [
         "Senate Senate Agriculture, Nutrition, and Forestry (Chairman)",
@@ -7760,10 +7748,6 @@
       "D000635": [
         "House House Natural Resources",
         "House House Veterans' Affairs"
-      ],
-      "B000825": [
-        "House House Natural Resources",
-        "House House Oversight and Government Reform"
       ],
       "H001103": [
         "House House Natural Resources",
@@ -9122,10 +9106,6 @@
       "P000613": [
         "House House Ways and Means",
         "House House the Budget"
-      ],
-      "G000585": [
-        "House House Ways and Means",
-        "House House Permanent Intelligence"
       ],
       "F000470": [
         "House House Ways and Means",
