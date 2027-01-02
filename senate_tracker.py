@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pypdf import PdfReader
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 # --- RUNTIME CONFIGURATION (DIRECT .GOV SOURCES — NO API KEY NEEDED) ---
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "")
@@ -19,8 +21,10 @@ STATE_FILE = "seen_congress_trades.json"
 
 MAX_SEEN_IDS = 2500
 MAX_PROCESSED_HOUSE_DOCS = 1000
-CACHE_TTL_SECONDS = 7 * 24 * 3600  # Refresh official Congress roster & committees every 7 days
-HEARTBEAT_COOLDOWN_SECONDS = 24 * 3600  # At most 1 failure warning per 24h
+CACHE_TTL_SECONDS = 7 * 24 * 3600           # Refresh official Congress roster & committees every 7 days
+SECTOR_CACHE_TTL_SECONDS = 30 * 24 * 3600   # Cache Yahoo Finance sector/industry for 30 days
+SECTOR_CACHE_PRUNE_SECONDS = 90 * 24 * 3600 # Drop unused sector cache entries after 90 days
+HEARTBEAT_COOLDOWN_SECONDS = 24 * 3600      # At most 1 failure warning per 24h
 CLUSTER_WINDOW_DAYS = 30
 CLUSTER_MIN_MEMBERS = 3
 WEEKLY_SUMMARY_DAYS = 7
@@ -38,7 +42,7 @@ WATCHLIST = {
     "tickers": [],            # Empty = all stocks & assets
     "parties": [],            # Empty = all parties (D, R, I)
     "transaction_types": [],  # Empty = all actions (Purchase, Sale, Exchange)
-    "min_amount": 100001,     # Minimum lower-bound trade size in USD ($100,001+ bracket)
+    "min_amount": 50001,      # Minimum lower-bound trade size in USD ($50,001+ bracket)
     "max_filing_lag_days": None,  # Set to e.g. 14 to drop late filings, or None to keep all
     "require_valid_ticker": True,
     "include_scanned_house_pdfs": False,
@@ -70,6 +74,45 @@ COMMITTEE_MEMBERSHIP_URL = (
 SENATE_EFD_HOME = "https://efdsearch.senate.gov/search/home/"
 SENATE_EFD_DATA = "https://efdsearch.senate.gov/search/report/data/"
 
+# Sector/industry keyword mapping to Congressional committee keywords
+COMMITTEE_OVERLAP_MAP = {
+    "armed services": ["defense", "aerospace", "military", "security"],
+    "intelligence": ["defense", "aerospace", "cybersecurity", "semiconductor", "software", "telecom", "cloud"],
+    "energy": ["energy", "oil", "gas", "utility", "utilities", "power", "solar", "nuclear", "semiconductor", "telecom"],
+    "natural resources": ["energy", "oil", "gas", "mining", "metals", "materials"],
+    "financial services": ["financial", "bank", "insurance", "asset management", "capital", "fintech", "crypto"],
+    "banking": ["financial", "bank", "insurance", "asset management", "capital", "real estate", "crypto"],
+    "finance": ["financial", "bank", "healthcare", "pharmaceutical", "biotech", "insurance", "tax"],
+    "ways and means": ["healthcare", "pharmaceutical", "financial", "retail", "trade"],
+    "health": ["healthcare", "health", "biotech", "pharmaceutical", "medical", "drug"],
+    "agriculture": ["agriculture", "farm", "food", "packaged foods", "fertilizer", "consumer defensive"],
+    "commerce": ["technology", "telecom", "communication", "media", "aviation", "airline", "railroad", "shipping"],
+    "transportation": ["airline", "aviation", "railroad", "trucking", "logistics", "infrastructure", "auto"],
+    "science": ["technology", "semiconductor", "software", "aerospace", "biotech"],
+    "judiciary": ["technology", "internet", "software", "media", "entertainment"],
+}
+
+
+# --- SHARED HTTP SESSION WITH AUTOMATIC RETRIES ---
+def build_retry_session(headers: dict | None = None) -> requests.Session:
+    """Create a requests.Session with automatic exponential backoff retries."""
+    session = requests.Session()
+    retry_policy = Retry(
+        total=3,
+        backoff_factor=1,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=frozenset(["GET", "POST"]),
+    )
+    adapter = HTTPAdapter(max_retries=retry_policy)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    if headers:
+        session.headers.update(headers)
+    return session
+
+
+HTTP = build_retry_session({"User-Agent": "Mozilla/5.0 (CongressTradeTracker/1.0)"})
+
 
 # --- STATE MANAGEMENT ---
 def load_state() -> dict:
@@ -78,6 +121,7 @@ def load_state() -> dict:
         "processed_house_doc_ids": [],
         "legislator_cache": {"updated_at": 0, "map": {}},
         "committee_cache": {"updated_at": 0, "map": {}},
+        "sector_cache": {},
         "recent_purchases": [],
         "last_heartbeat_alert_ts": 0,
     }
@@ -95,6 +139,7 @@ def load_state() -> dict:
             default_state["processed_house_doc_ids"] = data.get("processed_house_doc_ids", [])[-MAX_PROCESSED_HOUSE_DOCS:]
             default_state["legislator_cache"] = data.get("legislator_cache", default_state["legislator_cache"])
             default_state["committee_cache"] = data.get("committee_cache", default_state["committee_cache"])
+            default_state["sector_cache"] = data.get("sector_cache", {})
             default_state["recent_purchases"] = data.get("recent_purchases", [])
             default_state["last_heartbeat_alert_ts"] = data.get("last_heartbeat_alert_ts", 0)
             return default_state
@@ -107,6 +152,8 @@ def load_state() -> dict:
 def save_state(state: dict) -> None:
     state["seen_ids"] = state.get("seen_ids", [])[-MAX_SEEN_IDS:]
     state["processed_house_doc_ids"] = state.get("processed_house_doc_ids", [])[-MAX_PROCESSED_HOUSE_DOCS:]
+
+    # Prune old purchases outside cluster window
     cutoff_ts = time.time() - (CLUSTER_WINDOW_DAYS * 86400)
     pruned_purchases = []
     for item in state.get("recent_purchases", []):
@@ -114,6 +161,14 @@ def save_state(state: dict) -> None:
         if dt and dt.timestamp() >= cutoff_ts:
             pruned_purchases.append(item)
     state["recent_purchases"] = pruned_purchases
+
+    # Prune stale sector_cache entries older than 90 days
+    sector_cutoff = time.time() - SECTOR_CACHE_PRUNE_SECONDS
+    state["sector_cache"] = {
+        sym: info
+        for sym, info in state.get("sector_cache", {}).items()
+        if isinstance(info, dict) and info.get("updated_at", 0) >= sector_cutoff
+    }
 
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2)
@@ -179,20 +234,15 @@ def is_excluded_asset(asset_desc: str) -> bool:
 
 
 def detect_option_trade(asset_desc: str) -> str | None:
-    """Detect call/put option contracts from asset description text."""
     text = asset_desc or ""
     lower = text.lower()
     if not any(k in lower for k in ("call", "put", "option", "strike", "exp:")):
         return None
-    # Distinguish standalone "call" / "put" words to avoid false positives like "Capital"
-    has_call = bool(re.search(r"\bcalls?\b", lower))
-    has_put = bool(re.search(r"\bputs?\b", lower))
-    has_option = bool(re.search(r"\boptions?\b|\bstrike\b|\bexp(?:iration)?\b", lower))
-    if has_call:
+    if re.search(r"\bcalls?\b", lower):
         return "CALL Option"
-    if has_put:
+    if re.search(r"\bputs?\b", lower):
         return "PUT Option"
-    if has_option:
+    if re.search(r"\boptions?\b|\bstrike\b|\bexp(?:iration)?\b", lower):
         return "Option Contract"
     return None
 
@@ -216,13 +266,108 @@ def format_compact_usd(value: int) -> str:
     return f"${value:,}"
 
 
+# --- YAHOO FINANCE SESSION (COOKIE + CRUMB FOR ASSET PROFILE) ---
+def init_yahoo_session() -> tuple[requests.Session, str]:
+    """Mint a paired cookie and crumb token for Yahoo Finance quoteSummary."""
+    session = build_retry_session({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+    })
+    crumb = ""
+    try:
+        session.get("https://fc.yahoo.com", timeout=8)
+        c_resp = session.get("https://query1.finance.yahoo.com/v1/test/getcrumb", timeout=8)
+        if c_resp.status_code == 200 and c_resp.text.strip():
+            crumb = c_resp.text.strip()
+    except Exception:
+        pass
+    return session, crumb
+
+
+def fetch_ticker_sector(
+    ticker: str,
+    state: dict,
+    yf_session: requests.Session | None = None,
+    crumb: str = "",
+) -> dict:
+    """Return {"sector": str, "industry": str} cached for 30 days."""
+    if not is_valid_equity_ticker(ticker):
+        return {"sector": "", "industry": ""}
+    cache = state.setdefault("sector_cache", {})
+    entry = cache.get(ticker)
+    now = time.time()
+    if entry and (now - entry.get("updated_at", 0)) < SECTOR_CACHE_TTL_SECONDS:
+        return {"sector": entry.get("sector", ""), "industry": entry.get("industry", "")}
+
+    if not yf_session or not crumb:
+        return {"sector": "", "industry": ""}
+
+    try:
+        url = f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{ticker}?modules=assetProfile&crumb={crumb}"
+        resp = yf_session.get(url, timeout=8)
+        resp.raise_for_status()
+        res = resp.json().get("quoteSummary", {}).get("result", [])
+        if res:
+            profile = res[0].get("assetProfile", {})
+            sector = (profile.get("sector") or "").strip()
+            industry = (profile.get("industry") or "").strip()
+            cache[ticker] = {"sector": sector, "industry": industry, "updated_at": now}
+            return {"sector": sector, "industry": industry}
+    except Exception:
+        pass
+
+    return {"sector": "", "industry": ""}
+
+
+def find_committee_overlaps(committees: list[str], sector: str, industry: str) -> list[str]:
+    """Return committee names whose jurisdiction keywords match the stock's sector or industry."""
+    if not committees or (not sector and not industry):
+        return []
+    stock_text = f"{sector} {industry}".lower()
+    overlaps = []
+    for comm in committees:
+        comm_lower = comm.lower()
+        for comm_kw, sector_kws in COMMITTEE_OVERLAP_MAP.items():
+            if comm_kw in comm_lower and any(sk in stock_text for sk in sector_kws):
+                overlaps.append(comm)
+                break
+    return overlaps
+
+
+def compute_signal_score(
+    lower_usd: int,
+    lag_days: int | None,
+    has_overlap: bool,
+    is_option: bool,
+    is_cluster: bool,
+    is_bipartisan: bool,
+    owner: str,
+    tx_type: str,
+) -> int:
+    """Compute a simple 1–10 conviction/signal score from objective filing attributes."""
+    score = 2
+    if "purchase" in tx_type.lower() or "buy" in tx_type.lower():
+        score += 1
+    if lower_usd >= 500001:
+        score += 2
+    elif lower_usd >= 250001:
+        score += 1
+    if lag_days is not None and lag_days <= 5:
+        score += 1
+    if has_overlap:
+        score += 2
+    if is_option:
+        score += 1
+    if is_cluster:
+        score += 1
+    if is_bipartisan:
+        score += 1
+    if (owner or "").strip().lower() == "self":
+        score += 1
+    return max(1, min(10, score))
+
+
 # --- DYNAMIC CONGRESS ROSTER & COMMITTEE DIRECTORY ---
 def get_congress_directories(state: dict) -> tuple[dict, dict]:
-    """
-    Fetch and cache for 7 days:
-      1) leg_map: lowercase name -> {"party", "chamber", "district", "bioguide"}
-      2) committee_map: bioguide_id -> [short committee names]
-    """
     now = time.time()
     leg_cache = state.get("legislator_cache", {})
     comm_cache = state.get("committee_cache", {})
@@ -232,7 +377,7 @@ def get_congress_directories(state: dict) -> tuple[dict, dict]:
 
     if not leg_map or (now - leg_cache.get("updated_at", 0)) >= CACHE_TTL_SECONDS:
         try:
-            resp = requests.get(LEGISLATORS_CURRENT_URL, timeout=20)
+            resp = HTTP.get(LEGISLATORS_CURRENT_URL, timeout=20)
             resp.raise_for_status()
             legislators = resp.json()
             if isinstance(legislators, list):
@@ -266,9 +411,9 @@ def get_congress_directories(state: dict) -> tuple[dict, dict]:
 
     if not comm_map or (now - comm_cache.get("updated_at", 0)) >= CACHE_TTL_SECONDS:
         try:
-            c_resp = requests.get(COMMITTEES_CURRENT_URL, timeout=20)
+            c_resp = HTTP.get(COMMITTEES_CURRENT_URL, timeout=20)
             c_resp.raise_for_status()
-            m_resp = requests.get(COMMITTEE_MEMBERSHIP_URL, timeout=20)
+            m_resp = HTTP.get(COMMITTEE_MEMBERSHIP_URL, timeout=20)
             m_resp.raise_for_status()
 
             committee_names = {}
@@ -282,7 +427,6 @@ def get_congress_directories(state: dict) -> tuple[dict, dict]:
             membership = m_resp.json()
             comm_map = defaultdict(list)
             for cid, members in membership.items():
-                # Skip subcommittees (longer IDs) so Discord cards stay readable
                 if cid not in committee_names:
                     continue
                 label = committee_names[cid]
@@ -319,14 +463,12 @@ def lookup_committees(member_name: str, leg_map: dict, comm_map: dict) -> list[s
     bio = meta.get("bioguide")
     if not bio:
         return []
-    return comm_map.get(bio, [])[:4]
+    return comm_map.get(bio, [])[:5]
 
 
 # --- OFFICIAL .GOV SCRAPERS (SENATE EFD + CACHED HOUSE CLERK PDF PARSER) ---
 def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports: int = 25) -> tuple[list[dict], bool]:
-    """Query official U.S. Senate eFD PTRs. Returns (trades, success_bool)."""
-    session = requests.Session()
-    session.headers.update({
+    session = build_retry_session({
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
         "Referer": SENATE_EFD_HOME,
     })
@@ -380,7 +522,9 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
             first_name = re.sub(r"<[^>]+>", "", row[0]).strip()
             last_name = re.sub(r"<[^>]+>", "", row[1]).strip()
             member = f"{first_name} {last_name}".strip()
-            href_match = re.search(r'href="([^"]+)"', row[3])
+            raw_link_cell = row[3]
+            is_amended = bool(re.search(r"amend|ptr-?a", raw_link_cell, flags=re.I))
+            href_match = re.search(r'href="([^"]+)"', raw_link_cell)
             rel_link = href_match.group(1) if href_match else ""
             full_link = f"https://efdsearch.senate.gov{rel_link}" if rel_link.startswith("/") else rel_link
             disc_dt = parse_date_safe(row[4])
@@ -403,6 +547,9 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
                         if len(tds) >= 8 and tds[0].isdigit():
                             tx_dt = parse_date_safe(tds[1])
                             tx_date = tx_dt.strftime("%Y-%m-%d") if tx_dt else tds[1]
+                            comment = tds[8].strip() if len(tds) >= 9 else ""
+                            if comment in ("--", "-", "N/A"):
+                                comment = ""
                             extracted_trades.append({
                                 "member": member,
                                 "chamber": "Senate",
@@ -416,6 +563,8 @@ def fetch_senate_efd_trades(leg_map: dict, lookback_days: int = 14, max_reports:
                                 "transactionDate": tx_date,
                                 "disclosureDate": disc_date,
                                 "link": full_link,
+                                "comment": comment,
+                                "is_amended": is_amended,
                             })
                     time.sleep(0.3)
                 except Exception as ptr_err:
@@ -447,6 +596,8 @@ def parse_house_ptr_pdf(
     flat = re.sub(r"\s+", " ", full_text).strip()
     if len(flat) < 40:
         return []
+
+    is_amended = bool(re.search(r"Filing\s*Type:\s*.*Amend|PTR-?A\b|Amended\s*Filing", flat, flags=re.I))
 
     amount_pattern = re.compile(
         r"(\$1,001\s*-\s*\$15,000|\$15,001\s*-\s*\$50,000|\$50,001\s*-\s*\$100,000|"
@@ -516,6 +667,8 @@ def parse_house_ptr_pdf(
             "transactionDate": tx_date,
             "disclosureDate": disc_date,
             "link": ptr_link,
+            "comment": "",
+            "is_amended": is_amended,
         })
 
     return parsed_rows
@@ -528,163 +681,178 @@ def fetch_house_clerk_filings(
     max_pdfs: int = 25,
     ignore_doc_cache: bool = False,
 ) -> tuple[list[dict], bool]:
-    """Download House Clerk XML index and parse only unseen PTR PDFs. Returns (trades, success_bool)."""
-    year = datetime.now(timezone.utc).year
-    url = f"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip"
-    headers = {"User-Agent": "Mozilla/5.0 (CongressTradeTracker/1.0)"}
+    now_utc = datetime.now(timezone.utc)
+    years_to_check = [now_utc.year]
+    if now_utc.month == 1 and now_utc.day <= lookback_days:
+        years_to_check.insert(0, now_utc.year - 1)
 
     processed_docs = set(state.get("processed_house_doc_ids", [])) if not ignore_doc_cache else set()
+    cutoff = now_utc - timedelta(days=lookback_days)
+    recent_reports = []
+    any_year_ok = False
 
-    try:
-        resp = requests.get(url, headers=headers, timeout=25)
-        resp.raise_for_status()
-        with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
-            xml_names = [n for n in zf.namelist() if n.lower().endswith(".xml")]
-            if not xml_names:
-                return [], False
-            xml_bytes = zf.read(xml_names[0])
+    for year in years_to_check:
+        url = f"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip"
+        try:
+            resp = HTTP.get(url, timeout=25)
+            resp.raise_for_status()
+            any_year_ok = True
+            with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
+                xml_names = [n for n in zf.namelist() if n.lower().endswith(".xml")]
+                if not xml_names:
+                    continue
+                xml_bytes = zf.read(xml_names[0])
 
-        root = ET.fromstring(xml_bytes)
-        cutoff = datetime.now(timezone.utc) - timedelta(days=lookback_days)
-        recent_reports = []
+            root = ET.fromstring(xml_bytes)
+            for member_el in root.findall(".//Member"):
+                filing_type = (member_el.findtext("FilingType") or "").strip().upper()
+                if filing_type != "P":
+                    continue
+                filing_date_raw = (member_el.findtext("FilingDate") or "").strip()
+                disc_dt = parse_date_safe(filing_date_raw)
+                if not disc_dt or disc_dt < cutoff:
+                    continue
 
-        for member_el in root.findall(".//Member"):
-            filing_type = (member_el.findtext("FilingType") or "").strip().upper()
-            if filing_type != "P":
-                continue
-            filing_date_raw = (member_el.findtext("FilingDate") or "").strip()
-            disc_dt = parse_date_safe(filing_date_raw)
-            if not disc_dt or disc_dt < cutoff:
-                continue
+                first = (member_el.findtext("First") or "").strip()
+                last = (member_el.findtext("Last") or "").strip()
+                member = f"{first} {last}".strip()
+                doc_id = (member_el.findtext("DocID") or "").strip()
+                state_dst = (member_el.findtext("StateDst") or "").strip()
+                if not doc_id or doc_id in processed_docs:
+                    continue
 
-            first = (member_el.findtext("First") or "").strip()
-            last = (member_el.findtext("Last") or "").strip()
-            member = f"{first} {last}".strip()
-            doc_id = (member_el.findtext("DocID") or "").strip()
-            state_dst = (member_el.findtext("StateDst") or "").strip()
-            if not doc_id or doc_id in processed_docs:
-                continue
+                recent_reports.append({
+                    "member": member,
+                    "doc_id": doc_id,
+                    "year": year,
+                    "state_dst": state_dst,
+                    "disc_date": disc_dt.strftime("%Y-%m-%d"),
+                })
+        except Exception as e:
+            print(f"[!] House Clerk XML fetch failed for {year}: {e}")
 
-            recent_reports.append({
-                "member": member,
-                "doc_id": doc_id,
-                "state_dst": state_dst,
-                "disc_date": disc_dt.strftime("%Y-%m-%d"),
-            })
-
-        recent_reports.sort(key=lambda x: x["disc_date"], reverse=True)
-        target_reports = recent_reports[:max_pdfs]
-        print(f"[✓] House Clerk XML found {len(recent_reports)} new unseen PTR PDF(s); parsing {len(target_reports)}...")
-
-        extracted_trades = []
-        for rep in target_reports:
-            member = rep["member"]
-            doc_id = rep["doc_id"]
-            disc_date = rep["disc_date"]
-            ptr_link = f"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{doc_id}.pdf"
-            meta = lookup_member_meta(member, leg_map)
-            party = meta.get("party", "")
-            district = rep["state_dst"] or meta.get("district", "")
-
-            try:
-                pdf_resp = requests.get(ptr_link, headers=headers, timeout=15)
-                pdf_resp.raise_for_status()
-                pdf_trades = parse_house_ptr_pdf(
-                    pdf_bytes=pdf_resp.content,
-                    member=member,
-                    party=party,
-                    district=district,
-                    disc_date=disc_date,
-                    ptr_link=ptr_link,
-                )
-                if pdf_trades:
-                    extracted_trades.extend(pdf_trades)
-                elif WATCHLIST.get("include_scanned_house_pdfs", False):
-                    extracted_trades.append({
-                        "member": member,
-                        "chamber": "House",
-                        "party": party,
-                        "district": district,
-                        "symbol": "PTR",
-                        "assetDescription": f"Scanned/Handwritten House PTR PDF (Doc #{doc_id})",
-                        "type": "PTR Filing",
-                        "amount": "See PDF",
-                        "owner": "Member/Spouse",
-                        "transactionDate": disc_date,
-                        "disclosureDate": disc_date,
-                        "link": ptr_link,
-                        "is_scanned_pdf": True,
-                    })
-
-                if not ignore_doc_cache:
-                    state.setdefault("processed_house_doc_ids", []).append(doc_id)
-                time.sleep(0.25)
-            except Exception as pdf_err:
-                print(f"[!] Could not download House PDF {ptr_link}: {pdf_err}")
-
-        print(f"[✓] Extracted {len(extracted_trades)} individual House trade row(s) from new PDFs.")
-        return extracted_trades, True
-
-    except Exception as e:
-        print(f"[!] House Clerk XML/PDF fetch failed: {e}")
+    if not any_year_ok:
         return [], False
 
+    recent_reports.sort(key=lambda x: x["disc_date"], reverse=True)
+    target_reports = recent_reports[:max_pdfs]
+    print(f"[✓] House Clerk XML found {len(recent_reports)} new unseen PTR PDF(s); parsing {len(target_reports)}...")
 
-# --- YAHOO FINANCE LIVE + HISTORICAL PRICE SINCE TRADE DATE ---
-def fetch_price_performance(ticker: str, tx_date_str: str = "") -> dict | None:
-    """Return {"current": float, "pct_1d": float, "trade_price": float|None, "pct_since_trade": float|None}."""
-    if not is_valid_equity_ticker(ticker):
-        return None
-    headers = {"User-Agent": "Mozilla/5.0"}
+    extracted_trades = []
+    for rep in target_reports:
+        member = rep["member"]
+        doc_id = rep["doc_id"]
+        disc_date = rep["disc_date"]
+        ptr_link = f"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{rep['year']}/{doc_id}.pdf"
+        meta = lookup_member_meta(member, leg_map)
+        party = meta.get("party", "")
+        district = rep["state_dst"] or meta.get("district", "")
 
-    # Fetch 5-day chart for current price & 1-day move
+        try:
+            pdf_resp = HTTP.get(ptr_link, timeout=15)
+            pdf_resp.raise_for_status()
+            pdf_trades = parse_house_ptr_pdf(
+                pdf_bytes=pdf_resp.content,
+                member=member,
+                party=party,
+                district=district,
+                disc_date=disc_date,
+                ptr_link=ptr_link,
+            )
+            if pdf_trades:
+                extracted_trades.extend(pdf_trades)
+            elif WATCHLIST.get("include_scanned_house_pdfs", False):
+                extracted_trades.append({
+                    "member": member,
+                    "chamber": "House",
+                    "party": party,
+                    "district": district,
+                    "symbol": "PTR",
+                    "assetDescription": f"Scanned/Handwritten House PTR PDF (Doc #{doc_id})",
+                    "type": "PTR Filing",
+                    "amount": "See PDF",
+                    "owner": "Member/Spouse",
+                    "transactionDate": disc_date,
+                    "disclosureDate": disc_date,
+                    "link": ptr_link,
+                    "is_scanned_pdf": True,
+                })
+
+            if not ignore_doc_cache:
+                state.setdefault("processed_house_doc_ids", []).append(doc_id)
+            time.sleep(0.25)
+        except Exception as pdf_err:
+            print(f"[!] Could not download House PDF {ptr_link}: {pdf_err}")
+
+    print(f"[✓] Extracted {len(extracted_trades)} individual House trade row(s) from new PDFs.")
+    return extracted_trades, True
+
+
+# --- YAHOO FINANCE LIVE + HISTORICAL PRICE + SPY ALPHA ---
+def fetch_close_move(ticker: str, tx_date_str: str) -> tuple[float | None, float | None, float | None]:
+    """Return (current_price, trade_date_close, pct_change_since_trade)."""
     current_price = None
-    pct_1d = 0.0
     try:
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=5d&interval=1d"
-        resp = requests.get(url, headers=headers, timeout=8)
+        resp = HTTP.get(url, timeout=8)
         resp.raise_for_status()
         res = resp.json().get("chart", {}).get("result", [])
         if res:
-            meta = res[0].get("meta", {})
-            price = meta.get("regularMarketPrice")
-            prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+            price = res[0].get("meta", {}).get("regularMarketPrice")
             if price is not None:
                 current_price = float(price)
-                pct_1d = ((current_price - prev) / prev * 100) if prev else 0.0
     except Exception:
-        return None
+        return None, None, None
 
     if current_price is None:
+        return None, None, None
+
+    tx_dt = parse_date_safe(tx_date_str)
+    if not tx_dt or (datetime.now(timezone.utc) - tx_dt).days < 2:
+        return current_price, None, None
+
+    try:
+        p1 = int((tx_dt - timedelta(days=2)).timestamp())
+        p2 = int((tx_dt + timedelta(days=4)).timestamp())
+        h_url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={p1}&period2={p2}&interval=1d"
+        h_resp = HTTP.get(h_url, timeout=8)
+        h_resp.raise_for_status()
+        h_res = h_resp.json().get("chart", {}).get("result", [])
+        if h_res:
+            closes = h_res[0].get("indicators", {}).get("quote", [{}])[0].get("close", [])
+            valid_closes = [c for c in closes if c is not None]
+            if valid_closes and valid_closes[0] > 0:
+                trade_price = float(valid_closes[0])
+                pct_since = ((current_price - trade_price) / trade_price) * 100
+                return current_price, trade_price, pct_since
+    except Exception:
+        pass
+
+    return current_price, None, None
+
+
+def fetch_price_and_alpha(ticker: str, tx_date_str: str, spy_cache: dict) -> dict | None:
+    """Return current price, trade-date move, and alpha relative to SPY over the same window."""
+    if not is_valid_equity_ticker(ticker):
+        return None
+    cur, trade_price, pct_since = fetch_close_move(ticker, tx_date_str)
+    if cur is None:
         return None
 
-    # Fetch historical close around transactionDate
-    trade_price = None
-    pct_since_trade = None
-    tx_dt = parse_date_safe(tx_date_str)
-    if tx_dt and (datetime.now(timezone.utc) - tx_dt).days >= 2:
-        try:
-            p1 = int((tx_dt - timedelta(days=2)).timestamp())
-            p2 = int((tx_dt + timedelta(days=4)).timestamp())
-            h_url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={p1}&period2={p2}&interval=1d"
-            h_resp = requests.get(h_url, headers=headers, timeout=8)
-            h_resp.raise_for_status()
-            h_res = h_resp.json().get("chart", {}).get("result", [])
-            if h_res:
-                closes = h_res[0].get("indicators", {}).get("quote", [{}])[0].get("close", [])
-                valid_closes = [c for c in closes if c is not None]
-                if valid_closes:
-                    trade_price = float(valid_closes[0])
-                    if trade_price > 0:
-                        pct_since_trade = ((current_price - trade_price) / trade_price) * 100
-        except Exception:
-            pass
+    alpha_vs_spy = None
+    if pct_since is not None and tx_date_str:
+        if tx_date_str not in spy_cache:
+            _, _, spy_pct = fetch_close_move("SPY", tx_date_str)
+            spy_cache[tx_date_str] = spy_pct
+        spy_pct = spy_cache.get(tx_date_str)
+        if spy_pct is not None:
+            alpha_vs_spy = pct_since - spy_pct
 
     return {
-        "current": current_price,
-        "pct_1d": pct_1d,
+        "current": cur,
         "trade_price": trade_price,
-        "pct_since_trade": pct_since_trade,
+        "pct_since_trade": pct_since,
+        "alpha_vs_spy": alpha_vs_spy,
     }
 
 
@@ -696,7 +864,6 @@ def record_and_check_cluster(
     party_code: str,
     trade_id: str,
 ) -> dict:
-    """Record equity purchases and return cluster stats (count, is_bipartisan, is_dual_chamber)."""
     empty = {"count": 0, "bipartisan": False, "dual_chamber": False}
     ticker = (trade.get("symbol") or "").strip().upper()
     tx_type = (trade.get("type") or "").strip()
@@ -831,7 +998,7 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
             matched_reasons.append(f"Party: {party_code}")
 
     if not active_checks:
-        label = "Scanned House PTR PDF" if is_scanned else f"All {chamber} Equities ($100,001+)"
+        label = "Scanned House PTR PDF" if is_scanned else f"All {chamber} Equities ($50,001+)"
         return True, [label]
 
     if MATCH_MODE.upper() == "ALL":
@@ -841,10 +1008,6 @@ def matches_watchlist(trade: dict) -> tuple[bool, list[str]]:
 
 # --- MULTI-LINE FILING GROUPING ---
 def group_identical_alerts(alert_items: list[dict]) -> list[dict]:
-    """
-    Merge duplicate line items sharing (member, ticker, type, disclosureDate)
-    into one combined Discord alert with aggregated dollar bounds.
-    """
     grouped = defaultdict(list)
     for item in alert_items:
         t = item["trade"]
@@ -892,7 +1055,7 @@ def send_heartbeat_warning(state: dict, message: str) -> None:
         "footer": {"text": "Throttled to at most 1 warning per 24 hours"},
     }
     try:
-        resp = requests.post(
+        resp = HTTP.post(
             DISCORD_WEBHOOK_URL,
             json={"username": "Congress Trade Tracker", "embeds": [embed], "allowed_mentions": {"parse": []}},
             timeout=10,
@@ -906,22 +1069,26 @@ def send_heartbeat_warning(state: dict, message: str) -> None:
 
 def get_embed_color(tx_type: str, is_cluster: bool, is_whale: bool, is_stale: bool) -> int:
     if is_cluster or is_whale:
-        return 0xF1C40F  # Gold for high-priority signals
+        return 0xF1C40F
     if is_stale:
-        return 0x95A5A6  # Muted slate gray for filings >30d old
+        return 0x95A5A6
     lower = tx_type.lower()
     if "purchase" in lower or "buy" in lower:
-        return 0x2ECC71  # Green
+        return 0x2ECC71
     if "sale" in lower or "sell" in lower:
-        return 0xE74C3C  # Red
+        return 0xE74C3C
     return 0x5865F2
 
 
 def send_discord_alert(
     trade: dict,
     reasons: list[str],
+    state: dict,
     leg_map: dict,
     comm_map: dict,
+    spy_cache: dict,
+    yf_session: requests.Session | None = None,
+    crumb: str = "",
     cluster_info: dict | None = None,
     is_test: bool = False,
 ) -> None:
@@ -941,6 +1108,8 @@ def send_discord_alert(
     ticker = (trade.get("symbol") or "N/A").strip().upper()
     asset = (trade.get("assetDescription") or "Unknown Asset")[:200]
     option_tag = detect_option_trade(asset)
+    is_amended = bool(trade.get("is_amended"))
+    comment = (trade.get("comment") or "").strip()
     tx_type = trade.get("type") or "Unknown"
     action_display = f"🎯 {tx_type} ({option_tag})" if option_tag else tx_type
     amount = trade.get("amount") or "Unknown"
@@ -967,33 +1136,60 @@ def send_discord_alert(
     is_dual_chamber = cluster_info.get("dual_chamber", False)
     is_whale = lower_usd >= WHALE_PING_MIN_AMOUNT
 
-    perf = fetch_price_performance(ticker, tx_date)
+    # Sector & Committee Overlap
+    sec_info = fetch_ticker_sector(ticker, state, yf_session=yf_session, crumb=crumb)
+    sector = sec_info.get("sector", "")
+    industry = sec_info.get("industry", "")
+    committees = lookup_committees(politician, leg_map, comm_map)
+    overlaps = find_committee_overlaps(committees, sector, industry)
+    has_overlap = len(overlaps) > 0
+    committee_str = ", ".join(committees) if committees else "No standing committee match"
+    sector_str = f"{sector} / {industry}" if (sector and industry) else (sector or industry or "N/A")
+
+    # Signal Score (1-10)
+    signal_score = compute_signal_score(
+        lower_usd=lower_usd,
+        lag_days=lag_days,
+        has_overlap=has_overlap,
+        is_option=bool(option_tag),
+        is_cluster=is_cluster,
+        is_bipartisan=is_bipartisan,
+        owner=owner,
+        tx_type=tx_type,
+    )
+
+    # Price Performance & Alpha vs. SPY
+    perf = fetch_price_and_alpha(ticker, tx_date, spy_cache)
     if perf:
         cur = perf["current"]
-        pct1 = perf["pct_1d"]
-        s1 = "+" if pct1 >= 0 else ""
         est_sh = ""
         if cur > 0 and lower_usd > 0:
             lo_sh = int(lower_usd / cur)
             hi_sh = int(upper_usd / cur)
             est_sh = f" (~{lo_sh:,}–{hi_sh:,} sh)" if hi_sh > lo_sh else f" (~{lo_sh:,} sh)"
-        price_str = f"${cur:,.2f} ({s1}{pct1:.2f}% 1d){est_sh}"
+        price_str = f"${cur:,.2f}{est_sh}"
 
         if perf["trade_price"] is not None and perf["pct_since_trade"] is not None:
             tp = perf["trade_price"]
             pm = perf["pct_since_trade"]
             sm = "+" if pm >= 0 else ""
             move_str = f"~${tp:,.2f} → ${cur:,.2f} ({sm}{pm:.1f}%)"
+            if perf["alpha_vs_spy"] is not None:
+                al = perf["alpha_vs_spy"]
+                sa = "+" if al >= 0 else ""
+                move_str += f"\nAlpha vs. SPY: {sa}{al:.1f}%"
         else:
             move_str = "Historical close unavailable"
     else:
         price_str = "See PDF filing" if is_scanned else "Quote unavailable"
         move_str = "N/A"
 
-    committees = lookup_committees(politician, leg_map, comm_map)
-    committee_str = ", ".join(committees) if committees else "No standing committee match"
-
+    # Banners
     banners = []
+    if is_amended:
+        banners.append("📝 **AMENDED FILING:** Lawmaker updated a previously filed PTR")
+    if has_overlap:
+        banners.append(f"⚖️ **COMMITTEE OVERLAP:** {', '.join(overlaps[:2])} ↔ `{sector_str}`")
     if option_tag:
         banners.append(f"🎯 **OPTIONS TRADE:** Disclosed `{option_tag}` activity")
     if is_cluster:
@@ -1011,7 +1207,7 @@ def send_discord_alert(
     banner_block = ("\n" + "\n".join(banners)) if banners else ""
 
     prefix = "[TEST] " if is_test else ""
-    print(f"\n{prefix}[ALERT] [{chamber}] {politician} | {ticker} | {action_display} | {amount}")
+    print(f"\n{prefix}[ALERT] [Score {signal_score}/10] [{chamber}] {politician} | {ticker} | {action_display} | {amount}")
 
     if not DISCORD_WEBHOOK_URL:
         print("[!] DISCORD_WEBHOOK_URL is not set; skipping HTTP post.")
@@ -1019,21 +1215,27 @@ def send_discord_alert(
 
     fields = [
         {"name": "Member", "value": f"{politician}{meta_tag}"[:1024], "inline": True},
-        {"name": "Ticker", "value": f"`{ticker}`", "inline": True},
+        {"name": "Ticker / Score", "value": f"`{ticker}` · **{signal_score}/10**", "inline": True},
         {"name": "Action", "value": action_display[:1024], "inline": True},
         {"name": "Amount", "value": amount[:1024], "inline": True},
         {"name": "Live Price / Est. Size", "value": price_str[:1024], "inline": True},
         {"name": "Move Since Trade", "value": move_str[:1024], "inline": True},
         {"name": "Owner", "value": owner[:1024], "inline": True},
         {"name": "Trade → Disclosed", "value": f"{tx_date} → {disc_date} ({lag_badge})"[:1024], "inline": True},
+        {"name": "Sector / Industry", "value": sector_str[:1024], "inline": True},
         {"name": "Key Committees", "value": committee_str[:1024], "inline": False},
         {"name": "Asset", "value": asset[:1024], "inline": False},
     ]
 
+    if comment:
+        fields.append({"name": "Filing Note / Footnote", "value": comment[:1024], "inline": False})
+
     if link:
         fields.append({"name": "Official Filing", "value": f"[View Official {chamber} PTR]({link})", "inline": False})
 
-    title_prefix = "🧪 [TEST] " if is_test else ("🔥 " if (is_cluster or is_whale) else ("🎯 " if option_tag else "🚨 "))
+    title_prefix = "🧪 [TEST] " if is_test else (
+        "📝 " if is_amended else ("🔥 " if (is_cluster or is_whale) else ("🎯 " if option_tag else "🚨 "))
+    )
     footer_suffix = " • Test Alert" if is_test else (" • Stale Filing (>30d)" if is_stale else "")
 
     embed = {
@@ -1057,13 +1259,13 @@ def send_discord_alert(
             ping_reasons.append(label)
         if is_whale:
             ping_reasons.append(f"Trade > $500k ({amount})")
-        payload["content"] = f"<@&{clean_role_id}> **Priority Signal:** {' + '.join(ping_reasons)}"
+        payload["content"] = f"<@&{clean_role_id}> **Priority Signal ({signal_score}/10):** {' + '.join(ping_reasons)}"
         payload["allowed_mentions"] = {"parse": [], "roles": [clean_role_id]}
     else:
         payload["allowed_mentions"] = {"parse": []}
 
     try:
-        resp = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=10)
+        resp = HTTP.post(DISCORD_WEBHOOK_URL, json=payload, timeout=10)
         resp.raise_for_status()
         print("[✓] Discord embed delivered successfully.")
         time.sleep(0.5)
@@ -1075,6 +1277,7 @@ def send_discord_alert(
 def send_weekly_summary(is_test: bool = False) -> None:
     state = load_state()
     leg_map, comm_map = get_congress_directories(state)
+    spy_cache = {}
 
     if not is_test:
         senate_trades, _ = fetch_senate_efd_trades(leg_map, lookback_days=14, max_reports=30)
@@ -1143,7 +1346,7 @@ def send_weekly_summary(is_test: bool = False) -> None:
     for item in top_trades:
         t = item.get("ticker", "")
         if t and t not in quote_cache:
-            quote_cache[t] = fetch_price_performance(t, item.get("tx_date", ""))
+            quote_cache[t] = fetch_price_and_alpha(t, item.get("tx_date", ""), spy_cache)
 
     leaderboard_lines = []
     for idx, item in enumerate(top_trades, start=1):
@@ -1187,7 +1390,7 @@ def send_weekly_summary(is_test: bool = False) -> None:
     }
 
     if DISCORD_WEBHOOK_URL:
-        resp = requests.post(
+        resp = HTTP.post(
             DISCORD_WEBHOOK_URL,
             json={"username": "Congress Trade Tracker", "embeds": [embed], "allowed_mentions": {"parse": []}},
             timeout=10,
@@ -1200,6 +1403,8 @@ def send_weekly_summary(is_test: bool = False) -> None:
 def replay_latest_trades(limit: int = 5) -> None:
     state = load_state()
     leg_map, comm_map = get_congress_directories(state)
+    yf_session, crumb = init_yahoo_session()
+    spy_cache = {}
 
     senate_trades, _ = fetch_senate_efd_trades(leg_map, lookback_days=30, max_reports=30)
     house_trades, _ = fetch_house_clerk_filings(leg_map, state, lookback_days=30, max_pdfs=30, ignore_doc_cache=True)
@@ -1224,34 +1429,48 @@ def replay_latest_trades(limit: int = 5) -> None:
         send_discord_alert(
             trade=item["trade"],
             reasons=item["reasons"],
+            state=state,
             leg_map=leg_map,
             comm_map=comm_map,
+            spy_cache=spy_cache,
+            yf_session=yf_session,
+            crumb=crumb,
             cluster_info=item["cluster"],
         )
+
+    save_state(state)
 
 
 # --- ENTRY POINTS ---
 def run_test_alert() -> None:
     state = load_state()
     leg_map, comm_map = get_congress_directories(state)
+    yf_session, crumb = init_yahoo_session()
+    spy_cache = {}
     sample_trade = {
         "member": "Tommy Tuberville",
         "chamber": "Senate",
         "party": "R",
-        "symbol": "NVDA",
-        "assetDescription": "NVIDIA Corporation - Common Stock Call Option Exp 01/15/2027",
+        "symbol": "LMT",
+        "assetDescription": "Lockheed Martin Corporation - Common Stock Call Option Exp 01/15/2027",
         "type": "Purchase",
         "amount": "$500,001 - $1,000,000",
         "owner": "Self",
         "transactionDate": "2026-12-01",
         "disclosureDate": "2026-12-18",
+        "comment": "Exercised vested contract and rolled position.",
+        "is_amended": True,
         "link": "https://efdsearch.senate.gov/search/",
     }
     send_discord_alert(
         trade=sample_trade,
-        reasons=["All Senate Equities ($100,001+)"],
+        reasons=["All Senate Equities ($50,001+)"],
+        state=state,
         leg_map=leg_map,
         comm_map=comm_map,
+        spy_cache=spy_cache,
+        yf_session=yf_session,
+        crumb=crumb,
         cluster_info={"count": 3, "bipartisan": True, "dual_chamber": True},
         is_test=True,
     )
@@ -1296,14 +1515,21 @@ def check_for_new_trades() -> None:
             pending_alerts.append({"trade": trade, "reasons": reasons, "cluster": cluster_info})
 
     grouped_alerts = group_identical_alerts(pending_alerts)
-    for item in grouped_alerts:
-        send_discord_alert(
-            trade=item["trade"],
-            reasons=item["reasons"],
-            leg_map=leg_map,
-            comm_map=comm_map,
-            cluster_info=item["cluster"],
-        )
+    if grouped_alerts:
+        yf_session, crumb = init_yahoo_session()
+        spy_cache = {}
+        for item in grouped_alerts:
+            send_discord_alert(
+                trade=item["trade"],
+                reasons=item["reasons"],
+                state=state,
+                leg_map=leg_map,
+                comm_map=comm_map,
+                spy_cache=spy_cache,
+                yf_session=yf_session,
+                crumb=crumb,
+                cluster_info=item["cluster"],
+            )
 
     save_state(state)
 
