@@ -9342,48 +9342,6 @@
       "link": "https://efdsearch.senate.gov/search/view/ptr/8025fb1f-7af2-4781-8bfc-4e6baa319996/"
     },
     {
-      "trade_id": "c622d00440d408a169e9285a1708632a1b039782d007c2ae24fbcad68b72bb8a",
-      "ticker": "PEP",
-      "member": "Harriet Hageman",
-      "chamber": "House",
-      "party": "",
-      "amount": "$1,001 - $15,000",
-      "lower_usd": 1001,
-      "upper_usd": 15000,
-      "tx_date": "2026-11-09",
-      "disc_date": "2026-12-03",
-      "date": "2026-12-03",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037952.pdf"
-    },
-    {
-      "trade_id": "cd7bd67548b8f8763062cb7fe6304eeb2daf605b32a6288c653d164eefb10b7d",
-      "ticker": "PEP",
-      "member": "Harriet Hageman",
-      "chamber": "House",
-      "party": "",
-      "amount": "$15,001 - $50,000",
-      "lower_usd": 15001,
-      "upper_usd": 50000,
-      "tx_date": "2026-11-09",
-      "disc_date": "2026-12-03",
-      "date": "2026-12-03",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037952.pdf"
-    },
-    {
-      "trade_id": "1b584eccd8f25607075468e44154dc281a2220dc847e976d32ba9ba33bea92cc",
-      "ticker": "LLY",
-      "member": "Harriet Hageman",
-      "chamber": "House",
-      "party": "",
-      "amount": "$1,001 - $15,000",
-      "lower_usd": 1001,
-      "upper_usd": 15000,
-      "tx_date": "2026-11-17",
-      "disc_date": "2026-12-03",
-      "date": "2026-12-03",
-      "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037952.pdf"
-    },
-    {
       "trade_id": "b10fd90b1cb38ebe93eb136a344ffe460ce9db70fd06461e5ea36f1d96429bb1",
       "ticker": "PG",
       "member": "Lloyd Doggett",
