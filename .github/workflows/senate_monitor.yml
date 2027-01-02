@@ -24,6 +24,11 @@ on:
         type: string
         default: '0'
 
+# Prevent overlapping scheduled/manual runs from colliding on git push
+concurrency:
+  group: congress-trade-tracker
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
